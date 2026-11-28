@@ -46,7 +46,15 @@ jobs:
       - name: Validate Twig templates
         run: php artisan twig:lint -v
       - name: Check coding style
-        run: ./vendor/bin/php-cs-fixer fix --dry-run --stop-on-violation --diff --format=github
+        run: |
+          set +e
+          ./vendor/bin/php-cs-fixer fix --dry-run --diff --format=json > /tmp/style.json
+          rc=$?
+          if [ -s /tmp/style.json ]; then
+            jq -r '.files[]? | "::error file=\(.name)::needs \(.appliedFixers | join(", "))"' /tmp/style.json
+            jq -r '.files[]? | "\(.name): \(.appliedFixers | join(", "))"' /tmp/style.json
+          fi
+          exit $rc
   php:
     name: PHP ${{ matrix.php }} Tests
     runs-on: ubuntu-latest
