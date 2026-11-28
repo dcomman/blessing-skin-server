@@ -247,6 +247,10 @@ general:
   rotation: 旋轉
   pause: 暫停
   reset: 重置
+  playAnimation: 播放動畫
+  pauseAnimation: 暫停動畫
+  switchAnimation: 切換動畫
+  switchCapeElytra: 切換披風 / 鞘翅
   skinlib: 皮膚庫
   wait: 請稍等...
   csrf: 此頁面已過期。請刷新頁面。
