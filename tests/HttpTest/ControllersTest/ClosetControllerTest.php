@@ -327,7 +327,9 @@ class ClosetControllerTest extends TestCase
         Event::fake();
         $user = User::factory()->create();
         $uploader = User::factory()->create(['score' => 5]);
-        $texture = Texture::factory()->create(['uploader' => $uploader->uid]);
+        // This test removes the texture twice, so `likes` must start at 2 or more:
+        // the column is unsigned, and MySQL rejects the resulting -1.
+        $texture = Texture::factory()->create(['uploader' => $uploader->uid, 'likes' => rand(2, 10)]);
         $likes = $texture->likes;
 
         // rename a not-existed texture
