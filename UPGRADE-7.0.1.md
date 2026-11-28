@@ -8,7 +8,7 @@
 | # | 症状 | 根因 | 修复 |
 |---|---|---|---|
 | 1 | 站内「OAuth 应用」页面能打开，但列表为空、创建/改名/删除全部失败（浏览器网络面板里 `GET/POST/PUT/DELETE /oauth/clients` 全是 404） | Passport 13 移除了这四个端点，而前端页面仍按 Passport 11 的接口调用 | 应用层补回四个端点（`OAuthClientController`），复用 Passport 自己的 `ClientRepository`，只允许操作当前用户自己的应用 |
-| 2 | 全新安装后 `php artisan passport:client` 报 `NOT NULL constraint failed: oauth_clients.id`（MySQL 上是 `Field 'id' doesn't have a default value`） | 应用自带的 5 个 oauth 迁移与 Passport 13 的迁移**文件名完全相同**，全新安装实际跑的是 Passport 版（UUID 主键），而配置里 `client_uuids = false` 让模型按自增整型生成 ID | 移除应用侧的 5 个同名迁移副本，建表由 Passport 13 唯一负责；客户端 ID 类型改为**运行时探测**（UUID 列→UUID，整型列→自增） |
+| 2 | 全新安装后 `php artisan passport:client` 报 `NOT NULL constraint failed: oauth_clients.id`（MySQL 上是 `Field 'id' doesn't have a default value`） | 安装向导的 `migrate` 同时指定了 `database/migrations` 与 `vendor/laravel/passport/database/migrations`，**同名文件由后者覆盖**，于是新装拿到的是 Passport 13 的 UUID 表；而 `config/passport.php` 里 `client_uuids = false` 让模型按自增整型生成 ID | 应用自带的 oauth 迁移**升级为 Passport 13 的结构**（文件名不变，老库仍视为已执行）；安装向导只跑 `database/migrations`；客户端 ID 类型改为**运行时探测**（UUID 列→UUID，整型列→自增） |
 | 3 | 6.0.x 时期创建、升级到 7.0.0 的 OAuth 客户端，用原 client secret 换 token 失败（`invalid_client`） | Passport 13 用 `Hash::check()` 校验 secret，而 6.0.x 存的是明文 | 新增迁移把非哈希的 secret 就地用 `Hash::make()` 重写；**客户端拿到的原 secret 不变**，校验透明通过 |
 
 > 修复 2 后的两种库形态：**全新安装** → `oauth_clients.id` 为 UUID（Passport 13 官方结构）；**从 6.0.x 升级** → 保持原整型主键与 `redirect` / `user_id` 列。两种形态都受支持，无需手工改表。
@@ -30,9 +30,22 @@ php artisan config:clear && php artisan view:clear && php artisan route:clear
 
 ## 3. 数据库变更
 
-- **新增 1 条迁移**：`2026_11_29_000000_hash_legacy_oauth_client_secrets`。它只处理「secret 不是哈希值」的行，已是哈希的行原样跳过，可重复执行。
-- **移除 5 个迁移文件**（`2016_06_01_000001` … `000005`）。它们与 Passport 13 的同名文件一直被后者覆盖、从未真正执行过，删除**不会**产生待执行迁移，也不会影响 `migrations` 表里的历史记录。
-- 老库执行 `migrate` 的预期输出：只有上面那 1 条 `DONE`，其余为 `Nothing to migrate`。
+**已有站（6.0.x → 7.0.0 → 7.0.1）**：`php artisan migrate` 只会执行下面 2 条新迁移，其余全部 `Nothing to migrate`。
+
+| 迁移 | 动作 | 说明 |
+|---|---|---|
+| `2024_06_01_000001_create_oauth_device_codes_table` | 新建表 | 设备码授权（RFC 8628）用；此前缺失，建出来即可，不影响既有数据 |
+| `2026_11_29_000000_hash_legacy_oauth_client_secrets` | 数据修正 | 把 6.0.x 遗留的明文 client secret 就地哈希；已是哈希的行跳过，可重复执行 |
+
+**全新安装**：表结构由应用自带的 oauth 迁移创建，已是 Passport 13 结构（`oauth_clients.id` 为 UUID、`owner_type/owner_id`、`redirect_uris`、`grant_types`）。安装向导改为只跑 `database/migrations`，不再把 `vendor/laravel/passport/database/migrations` 一起传给 `migrate`（同名覆盖正是 7.0.0 新装 schema 分叉的来源）。
+
+**表结构变化（只影响全新安装）**：
+
+| 表 | 7.0.0 | 7.0.1 |
+|---|---|---|
+| `oauth_clients` | UUID 主键、`owner_*`、`redirect_uris`、`grant_types`（与配置不一致） | 同上，但配置已一致，`passport:client` 可正常建客户端 |
+| `oauth_auth_codes` / `oauth_access_tokens` | 沿用 6.0.x 的整型 `client_id` | 与 `oauth_clients` 同源（UUID） |
+| `oauth_personal_access_clients` | 存在 | 迁移保留（Passport 13 不再使用该表），旧站可原样保留 |
 
 > 迁移 3 执行后，**数据库里不再保存明文 client secret**。这本身也是一项安全改进。已在用的应用无需重新分发密钥。
 

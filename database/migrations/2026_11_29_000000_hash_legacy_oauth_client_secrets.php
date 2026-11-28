@@ -5,18 +5,15 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Schema;
 
-/**
- * Passport 13 validates client secrets with Hash::check(), while clients created
- * on 6.0.x were stored in plain text (Passport 11 compared them directly). Without
- * this migration those clients can no longer exchange an authorization code for a
- * token — the hash check simply never matches.
- *
- * Existing secrets are hashed in place; users keep using the exact same value.
- */
 return new class extends Migration {
+    /**
+     * Passport 13 validates client secrets with Hash::check(), while clients created
+     * on 6.0.x were stored as plain text. Hash them in place so those clients keep
+     * working with the exact same secret they already have.
+     */
     public function up(): void
     {
-        if (! Schema::hasTable('oauth_clients')) {
+        if (!Schema::hasTable('oauth_clients')) {
             return;
         }
 
@@ -40,6 +37,5 @@ return new class extends Migration {
      */
     public function down(): void
     {
-        //
     }
 };

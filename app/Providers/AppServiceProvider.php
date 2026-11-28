@@ -52,11 +52,11 @@ class AppServiceProvider extends ServiceProvider
         try {
             $schema = Schema::connection(config('passport.connection'));
 
-            if (! $schema->hasTable('oauth_clients')) {
+            if (!$schema->hasTable('oauth_clients')) {
                 return $default;
             }
 
-            return ! str_contains(
+            return !str_contains(
                 strtolower($schema->getColumnType('oauth_clients', 'id')),
                 'int',
             );

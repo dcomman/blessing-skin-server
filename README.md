@@ -98,7 +98,7 @@ php artisan migrate --force
 php artisan config:clear && php artisan view:clear && php artisan route:clear
 ```
 
-老库不会撞表：Passport 的 oauth 迁移文件名与 6.0.x 的迁移记录完全一致，Laravel 视为「已执行」直接跳过，实测输出 `Nothing to migrate`。7.0.1 起应用不再随包附带同名迁移副本（它们本来就永远被 Passport 版覆盖），全新安装改由 Passport 13 的迁移唯一负责建表。
+老库不会撞表：Passport 的 oauth 迁移文件名与 6.0.x 的迁移记录完全一致，Laravel 视为「已执行」直接跳过，实测输出 `Nothing to migrate`。7.0.1 把这组迁移的内容升级为 Passport 13 的结构（UUID 主键、`owner_type/owner_id`、`redirect_uris`、`grant_types`），文件名保持不变——老库不会重跑，全新安装则由它们建表。
 
 **破坏性变更摘要**（完整版见 [UPGRADE-7.0.0.md](./UPGRADE-7.0.0.md)）：
 
@@ -127,7 +127,7 @@ php artisan config:clear && php artisan view:clear && php artisan route:clear
 | 问题 | 修复 |
 |---|---|
 | `/user/oauth/manage` 页面壳能开、但列表/创建/改名/删除全 404（7.0.0 回归） | 应用层补回 `GET/POST/PUT/DELETE /oauth/clients`，复用 Passport 的 `ClientRepository`，只允许操作本人应用 |
-| 全新安装 `php artisan passport:client` 报 `NOT NULL constraint failed: oauth_clients.id` | 移除与 Passport 同名的迁移副本，由 Passport 13 唯一建表；客户端 ID 类型改为运行时探测（新装 UUID / 旧站整型） |
+| 全新安装 `php artisan passport:client` 报 `NOT NULL constraint failed: oauth_clients.id` | 应用自带的 oauth 迁移升级为 Passport 13 结构（UUID 主键），客户端 ID 类型改为运行时探测（新装 UUID / 旧站整型） |
 | 6.0.x 升级站已有 OAuth 客户端换 token 失败 | Passport 13 改用 `Hash::check` 校验密钥，新增迁移把明文密钥就地哈希 |
 
 ## 与上游的已知差异

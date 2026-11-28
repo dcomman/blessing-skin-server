@@ -98,7 +98,7 @@ php artisan migrate --force
 php artisan config:clear && php artisan view:clear && php artisan route:clear
 ```
 
-Existing databases are safe: Passport's oauth migrations use the same file names that 6.0.x already recorded, so Laravel treats them as applied and reports `Nothing to migrate`. Since 7.0.1 the app no longer ships duplicate copies of those migrations (they were always shadowed by Passport's), and fresh installs are created solely by Passport 13's migrations.
+Existing databases are safe: Passport's oauth migrations use the same file names that 6.0.x already recorded, so Laravel treats them as applied and reports `Nothing to migrate`. Since 7.0.1 those migrations carry the Passport 13 schema (UUID primary key, `owner_type/owner_id`, `redirect_uris`, `grant_types`) while keeping their names — legacy databases never re-run them, and fresh installs are created by them.
 
 **Breaking changes** (full list in [UPGRADE-7.0.0.md](./UPGRADE-7.0.0.md)):
 
@@ -127,7 +127,7 @@ What 7.0.1 fixes (details in [UPGRADE-7.0.1.md](./UPGRADE-7.0.1.md)):
 | Symptom | Fix |
 |---|---|
 | `/user/oauth/manage` renders but list/create/rename/delete all 404 (7.0.0 regression) | The app serves `GET/POST/PUT/DELETE /oauth/clients` again on top of Passport's `ClientRepository`, scoped to the current user's own apps |
-| Fresh install fails at `php artisan passport:client` with `NOT NULL constraint failed: oauth_clients.id` | Duplicate same-named migrations are gone; Passport 13 owns the schema, and the client ID type is detected at runtime (UUID for new installs, integer for legacy) |
+| Fresh install fails at `php artisan passport:client` with `NOT NULL constraint failed: oauth_clients.id` | The bundled oauth migrations now carry the Passport 13 schema (UUID primary key), and the client ID type is detected at runtime (UUID for new installs, integer for legacy) |
 | OAuth clients created on 6.0.x can no longer exchange tokens | Passport 13 validates secrets with `Hash::check`; a new migration hashes the legacy plain-text secrets in place |
 
 ## Known differences from upstream
