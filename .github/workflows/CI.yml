@@ -4,15 +4,22 @@ on:
   push:
     branches:
       - dev
+      - 'upgrade/**'
+      - 'security/**'
     paths-ignore:
       - 'resources/lang/**'
       - '**.md'
   pull_request:
     branches:
       - dev
+      - 'upgrade/**'
     paths-ignore:
       - 'resources/lang/**'
       - '**.md'
+  # Manual re-run from the Actions tab. Note: GitHub only exposes the
+  # "Run workflow" button for workflows that already exist on the default
+  # branch (dev here), so this becomes available once this lands on dev.
+  workflow_dispatch:
 
 jobs:
   php-lint:
