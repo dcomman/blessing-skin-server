@@ -1,4 +1,4 @@
-FROM composer:latest as vendor
+FROM composer:2 AS vendor
 
 WORKDIR /app
 
@@ -14,7 +14,7 @@ RUN composer install \
     --no-interaction \
     --ignore-platform-reqs
 
-FROM node:alpine as frontend
+FROM node:22-alpine AS frontend
 
 WORKDIR /app
 
@@ -35,7 +35,7 @@ RUN yarn build && \
       resources/assets/ resources/lang resources/misc resources/misc/backgrounds/ \
       tools/
 
-FROM composer:latest as builder
+FROM composer:2 AS builder
 
 WORKDIR /app
 
@@ -60,18 +60,42 @@ RUN composer dump-autoload -o --no-dev -n && \
     sed 's/DB_CONNECTION=mysql/DB_CONNECTION=sqlite/' -i storage/.env && \
     sed 's/DB_DATABASE=blessingskin/DB_DATABASE=\/app\/storage\/database\.db/' -i storage/.env
 
-FROM php:8-apache
+FROM php:8.5-apache
 
-ADD https://github.com/mlocati/docker-php-extension-installer/releases/latest/download/install-php-extensions /usr/local/bin/
+# 运行期扩展：
+#   gd / zip / pdo_mysql —— 官方 docker-php-ext-install 编译
+#   imagick —— 上传路径（SkinlibController 的 PNG 压缩）硬依赖，composer.json 亦声明 ext-imagick；
+#              这里先用 curl 取源码再本地安装，因为 pecl 客户端直连 pecl.php.net 在本构建网络下会挂死
+# 构建期可选 apt 镜像（默认走官方源；网络受限时用 --build-arg APT_MIRROR=mirrors.ustc.edu.cn）
+ARG APT_MIRROR=
 
-RUN chmod +x /usr/local/bin/install-php-extensions && \
-    install-php-extensions gd zip
+RUN if [ -n "$APT_MIRROR" ]; then \
+        sed -i "s|deb.debian.org|${APT_MIRROR}|g" /etc/apt/sources.list.d/debian.sources; \
+    fi \
+    && apt-get update && apt-get install -y --no-install-recommends \
+        libpng-dev \
+        libjpeg62-turbo-dev \
+        libfreetype6-dev \
+        libzip-dev \
+        libmagickwand-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN docker-php-ext-configure gd --with-freetype --with-jpeg \
+    && docker-php-ext-install -j"$(nproc)" gd zip pdo_mysql \
+    && curl -4 -fsSL --connect-timeout 15 --max-time 180 https://pecl.php.net/get/imagick-3.8.1.tgz -o /tmp/imagick.tgz \
+    && pecl install /tmp/imagick.tgz \
+    && docker-php-ext-enable imagick \
+    && rm -rf /tmp/pear /tmp/imagick.tgz
 
 WORKDIR /app
 
 COPY --from=builder /app ./
 
-ENV APACHE_DOCUMENT_ROOT /app/public
+ENV APACHE_DOCUMENT_ROOT=/app/public
+# 生产 php.ini：错误只进容器日志，不打印到响应（官方镜像默认 display_errors=STDOUT）
+RUN printf 'display_errors=Off\nlog_errors=On\nerror_reporting=E_ALL\nerror_log=/proc/self/fd/2\nexpose_php=Off\n' \
+        > "$PHP_INI_DIR/conf.d/zz-mcss-production.ini"
+
 RUN chown -R www-data:www-data . && \
     sed -ri -e 's!/var/www/html!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/sites-available/*.conf && \
     sed -ri -e 's!/var/www/!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/apache2.conf /etc/apache2/conf-available/*.conf && \

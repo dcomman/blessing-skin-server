@@ -5,36 +5,63 @@ on:
     tags:
       - '*.*.*'
 
+permissions:
+  contents: write
+
 jobs:
   release:
+    name: Build and publish release
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
-      - name: Build and create archive
-        run: ./tools/release.ps1
-        shell: pwsh
-        env:
-          AZURE_TOKEN: ${{ secrets.AZURE_TOKEN }}
-      - name: Create Release
-        id: create_release
-        uses: actions/create-release@v1
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
-          tag_name: ${{ github.ref }}
-          release_name: ${{ github.ref }}
-          prerelease: ${{ contains(github.ref, 'alpha') || contains(github.ref, 'beta') || contains(github.ref, 'rc') }}
-      - name: Get version
-        id: get_version
-        run: echo "VERSION=${GITHUB_REF/refs\/tags\//}" >> $GITHUB_OUTPUT
-      - name: Upload release asset
-        id: upload_release_asset
-        uses: actions/upload-release-asset@v1
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # gh release create --generate-notes walks the tag history.
+          fetch-depth: 0
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
         with:
-          upload_url: ${{ steps.create_release.outputs.upload_url }}
-          asset_path: ./blessing-skin-server-${{ steps.get_version.outputs.VERSION }}.zip
-          asset_name: blessing-skin-server-${{ steps.get_version.outputs.VERSION }}.zip
-          asset_content_type: application/zip
+          php-version: 8.5
+          coverage: none
+          extensions: mbstring, dom, fileinfo, sqlite, gd, zip, imagick
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: |
+          composer install --prefer-dist --no-progress --no-dev --optimize-autoloader
+          yarn install --frozen-lockfile
+
+      - name: Build frontend
+        run: |
+          yarn build
+          cp resources/assets/src/images/bg.webp public/app/
+          cp resources/assets/src/images/favicon.ico public/app/
+
+      - name: Create archive
+        run: |
+          zip -9 -r "mcss-next-${GITHUB_REF_NAME}.zip" \
+            app bootstrap config database plugins public resources/lang \
+            resources/views resources/misc/textures routes storage vendor \
+            .env.example artisan LICENSE README.md README-zh.md index.html
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          # Prefer a versioned upgrade guide as the release body; fall back to
+          # GitHub's generated notes when this tag has none.
+          notes=(--generate-notes)
+          if [ -f "UPGRADE-${GITHUB_REF_NAME}.md" ]; then
+            notes=(--notes-file "UPGRADE-${GITHUB_REF_NAME}.md")
+          fi
+          flags=(--title "$GITHUB_REF_NAME" "${notes[@]}")
+          case "$GITHUB_REF_NAME" in
+            *alpha*|*beta*|*rc*) flags+=(--prerelease) ;;
+          esac
+          gh release create "$GITHUB_REF_NAME" "mcss-next-${GITHUB_REF_NAME}.zip" "${flags[@]}"

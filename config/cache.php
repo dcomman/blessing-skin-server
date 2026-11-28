@@ -17,6 +17,13 @@ return [
     'default' => env('CACHE_DRIVER', 'file'),
 
     /*
+     * L13: defence-in-depth against object injection via cached
+     * payloads after an APP_KEY leak. This project caches scalars/arrays
+     * only, so an empty allow-list is safe (二级等保 入侵防范 direction).
+     */
+    'serializable_classes' => [],
+
+    /*
     |--------------------------------------------------------------------------
     | Cache Stores
     |--------------------------------------------------------------------------

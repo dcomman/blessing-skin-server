@@ -1,5 +1,7 @@
 name: CI
 
+# Fork note: upgrade/* and security/* are covered so release branches get verified.
+
 on:
   push:
     branches:
@@ -16,6 +18,9 @@ on:
     paths-ignore:
       - 'resources/lang/**'
       - '**.md'
+  # Manual re-run from the Actions tab. Note: GitHub only exposes the
+  # "Run workflow" button for workflows that already exist on the default
+  # branch (dev here), so this becomes available once this lands on dev.
   workflow_dispatch:
 
 jobs:
@@ -28,7 +33,7 @@ jobs:
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
-          php-version: 8.3
+          php-version: 8.5
           coverage: none
           extensions: mbstring, dom, fileinfo, gd, imagick
       - name: Install dependencies
@@ -48,20 +53,20 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        php: ['8.2', '8.3']
+        php: ['8.4', '8.5']
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
       - name: Setup PHP only
         uses: shivammathur/setup-php@v2
-        if: matrix.php != '8.3'
+        if: matrix.php != '8.5'
         with:
           php-version: ${{ matrix.php }}
           coverage: none
           extensions: mbstring, dom, fileinfo, sqlite, gd, zip, imagick
       - name: Setup PHP with Xdebug
         uses: shivammathur/setup-php@v2
-        if: matrix.php == '8.3'
+        if: matrix.php == '8.5'
         with:
           php-version: ${{ matrix.php }}
           coverage: xdebug
@@ -75,17 +80,56 @@ jobs:
       - name: Install Composer dependencies
         run: composer install --no-progress --prefer-dist --optimize-autoloader
       - name: Run tests only
-        if: matrix.php != '8.3'
+        if: matrix.php != '8.5'
         run: ./vendor/bin/phpunit
       - name: Run tests with coverage report
-        if: matrix.php == '8.3'
+        if: matrix.php == '8.5'
         run: ./vendor/bin/phpunit --coverage-clover=coverage.xml
       - name: Upload coverage report
         uses: codecov/codecov-action@v1
-        if: matrix.php == '8.3' && success()
+        if: matrix.php == '8.5' && success()
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           name: github-actions
+  php-mysql:
+    name: PHP ${{ matrix.php }} Tests (MySQL 8.4)
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.5']
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: blessing_skin_test
+        ports:
+          - 3307:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -proot"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=12
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+          extensions: mbstring, dom, fileinfo, gd, zip, imagick, pdo_mysql
+      - name: Cache Composer dependencies
+        uses: actions/cache@v3
+        with:
+          path: vendor
+          key: ${{ runner.os }}-composer-${{ hashFiles('composer.lock') }}
+          restore-keys: ${{ runner.os }}-composer-
+      - name: Install Composer dependencies
+        run: composer install --no-progress --prefer-dist --optimize-autoloader
+      - name: Run tests on MySQL
+        run: ./vendor/bin/phpunit -c phpunit.mysql.xml
   lint:
     name: Frontend Linting
     runs-on: ubuntu-latest
@@ -121,7 +165,7 @@ jobs:
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
-          php-version: 8.2
+          php-version: 8.4
           coverage: none
           extensions: mbstring, dom, fileinfo, sqlite, gd, zip, imagick
       - name: Checkout code
@@ -150,10 +194,10 @@ jobs:
       - uses: benjlevesque/short-sha@v3.0
         id: short-sha
       - name: Archive release
-        run: zip -9 -r blessing-skin-server-${{ steps.short-sha.outputs.sha }}.zip app bootstrap config database plugins public resources/lang resources/views resources/misc/textures routes storage vendor .env.example artisan LICENSE README.md README-zh.md index.html
+        run: zip -9 -r mcss-next-${{ steps.short-sha.outputs.sha }}.zip app bootstrap config database plugins public resources/lang resources/views resources/misc/textures routes storage vendor .env.example artisan LICENSE README.md README-zh.md index.html
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
           if-no-files-found: error
-          name: blessing-skin-server-${{ steps.short-sha.outputs.sha }}.zip
-          path: blessing-skin-server-${{ steps.short-sha.outputs.sha }}.zip
+          name: mcss-next-${{ steps.short-sha.outputs.sha }}.zip
+          path: mcss-next-${{ steps.short-sha.outputs.sha }}.zip

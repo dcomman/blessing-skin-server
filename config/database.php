@@ -57,7 +57,11 @@ return [
             'strict' => true,
             'engine' => null,
             'options' => extension_loaded('pdo_mysql') ? array_filter([
-                PDO::MYSQL_ATTR_SSL_CA => env('MYSQL_ATTR_SSL_CA'),
+                // PHP 8.5 起 PDO::MYSQL_ATTR_SSL_CA 已弃用，改用 Pdo\Mysql::ATTR_SSL_CA；
+                // 8.4 及以下没有 Pdo\Mysql 常量，继续用旧常量。
+                (PHP_VERSION_ID >= 80500 && defined('Pdo\Mysql::ATTR_SSL_CA')
+                    ? \Pdo\Mysql::ATTR_SSL_CA
+                    : PDO::MYSQL_ATTR_SSL_CA) => env('MYSQL_ATTR_SSL_CA'),
             ]) : [],
         ],
 

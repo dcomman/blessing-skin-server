@@ -724,7 +724,11 @@ class AuthControllerTest extends TestCase
 
     public function testVerify()
     {
-        $url = URL::signedRoute('auth.verify', ['user' => 1], null, false);
+        // #676 added route model binding (User $user) to verify(); the old
+        // hard-coded user id 1 no longer resolves -> use a real user.
+        $user = User::factory()->create(['verified' => false]);
+        $hash = hash('sha256', $user->email);
+        $url = URL::temporarySignedRoute('auth.verify', Carbon::now()->addHour(), ['user' => $user, 'hash' => $hash], false);
 
         // should be forbidden if account verification is disabled
         option(['require_verification' => false]);
@@ -732,17 +736,15 @@ class AuthControllerTest extends TestCase
         option(['require_verification' => true]);
 
         // invalid link
-        $this->get(route('auth.verify', ['user' => 1]))->assertForbidden();
+        $this->get(route('auth.verify', ['user' => $user, 'hash' => $hash]))->assertForbidden();
 
-        $user = User::factory()->create(['verified' => false]);
-        $url = URL::signedRoute('auth.verify', ['user' => $user], null, false);
         $this->get($url)->assertViewIs('auth.verify');
     }
 
     public function testHandleVerify()
     {
         $user = User::factory()->create(['verified' => false]);
-        $url = URL::signedRoute('auth.verify', ['user' => $user], null, false);
+        $url = URL::temporarySignedRoute('auth.verify', Carbon::now()->addHour(), ['user' => $user, 'hash' => hash('sha256', $user->email)], false);
 
         // empty email
         $this->post($url, [], ['Referer' => $url])->assertRedirect($url);

@@ -18,6 +18,12 @@ return [
     'driver' => env('SESSION_DRIVER', 'file'),
 
     /*
+     * L13: session serialization format (new-skeleton default is json).
+     * Explicit so upgrades keep working sessions.
+     */
+    'serialization' => 'json',
+
+    /*
     |--------------------------------------------------------------------------
     | Session Lifetime
     |--------------------------------------------------------------------------

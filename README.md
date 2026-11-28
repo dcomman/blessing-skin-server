@@ -11,6 +11,11 @@
 <a href="https://discord.com/invite/QAsyEyt"><img alt="Discord" src="https://discord.com/api/guilds/761226550921658380/widget.png"></a>
 </p>
 
+> **MCSS NEXT** is a fork of [Blessing Skin Server](https://github.com/bs-community/blessing-skin-server) 6.0.3.
+> It keeps the upstream MIT license and copyright, and adds the security fixes (#685 / #676)
+> together with an upgrade to Laravel 13 / PHP 8.3-8.5. See [UPGRADE-7.0.0.md](./UPGRADE-7.0.0.md)
+> for the upgrade guide. The rest of this document is inherited from upstream.
+
 Puzzled by losing your custom skins in Minecraft servers runing in offline mode? Now you can easily get them back with the help of Blessing Skin!
 
 Blessing Skin is a web application where you can upload, manage and share your custom skins & capes! Unlike modifying a resource pack, everyone in the game will see the different skins of each other (of course they should register at the same website too).

@@ -133,9 +133,9 @@ class UserController extends Controller
             return json(trans('user.sign-success', ['score' => $acquiredScore]), 0, [
                 'score' => $user->score,
             ]);
-        } else {
-            return json('', 1);
         }
+
+        return json('', 1);
     }
 
     public function sendVerificationEmail()
@@ -157,7 +157,7 @@ class UserController extends Controller
             return json(trans('user.verification.verified'), 1);
         }
 
-        $url = URL::signedRoute('auth.verify', ['user' => $user], null, false);
+        $url = URL::temporarySignedRoute('auth.verify', Carbon::now()->addHour(), ['user' => $user, 'hash' => hash('sha256', $user->email)], false);
 
         try {
             Mail::to($user->email)->send(new EmailVerification(url($url)));
@@ -343,9 +343,9 @@ class UserController extends Controller
             $dispatcher->dispatch('user.avatar.updated', [$user, $tid]);
 
             return json(trans('user.profile.avatar.success'), 0);
-        } else {
-            return json(trans('skinlib.non-existent'), 1);
         }
+
+        return json(trans('skinlib.non-existent'), 1);
     }
 
     public function toggleDarkMode()

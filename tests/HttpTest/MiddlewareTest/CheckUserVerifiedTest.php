@@ -30,9 +30,12 @@ class CheckUserVerifiedTest extends TestCase
 
         $user = User::factory()->create(['verified' => false]);
         $this->actingAs($user)->get('/user/oauth/manage')->assertForbidden();
-        $this->getJson('/oauth/clients')->assertForbidden();
         $user->verified = true;
         $user->save();
-        $this->getJson('/oauth/clients')->assertSuccessful();
+        $this->actingAs($user)->get('/user/oauth/manage')->assertSuccessful();
+
+        // NOTE: Passport 13 removed the /oauth/clients route that used to be
+        // asserted here; verified-middleware coverage is kept via the app's
+        // own /user/oauth/manage route above.
     }
 }

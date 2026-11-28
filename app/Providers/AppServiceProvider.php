@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
+use Laravel\Passport\Passport;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -20,6 +21,18 @@ class AppServiceProvider extends ServiceProvider
     public function boot(Request $request): void
     {
         Paginator::useBootstrap();
+
+        // Passport 13 defaults to UUID client IDs, but the published (Passport 11 era)
+        // oauth_clients migration declares a big integer primary key and existing 6.0.x
+        // installs already hold integer client IDs. Keep integer IDs unless explicitly
+        // opted into UUIDs, otherwise creating an OAuth client fails with a datatype
+        // mismatch (SQLSTATE 20 on SQLite / 1366 on MySQL).
+        Passport::$clientUuids = (bool) config('passport.client_uuids', false);
+
+        // Passport 13 ships no bundled consent view; the AuthorizationController resolves
+        // Laravel\Passport\Contracts\AuthorizationViewResponse from the container, so the
+        // app has to register its own view or /oauth/authorize ends up with a 500.
+        Passport::authorizationView('oauth.authorize');
 
         $this->configureUrlGenerator($request);
     }

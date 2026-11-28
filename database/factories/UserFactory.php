@@ -22,8 +22,8 @@ class UserFactory extends Factory
             'ip' => $this->faker->ipv4,
             'permission' => 0,
             'verified' => true,
-            'last_sign_at' => $this->faker->dateTime->format('d-M-Y H:i:s'),
-            'register_at' => $this->faker->dateTime->format('d-M-Y H:i:s'),
+            'last_sign_at' => $this->faker->dateTime->format('Y-m-d H:i:s'),
+            'register_at' => $this->faker->dateTime->format('Y-m-d H:i:s'),
         ];
     }
 
