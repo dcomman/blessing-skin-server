@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Texture;
 use App\Models\User;
+use App\Services\ImageCompat;
 use Blessing\Filter;
 use Blessing\Rejection;
 use Illuminate\Contracts\Events\Dispatcher;
@@ -15,7 +16,6 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
-use App\Services\ImageCompat;
 use League\CommonMark\GithubFlavoredMarkdownConverter;
 
 class SkinlibController extends Controller

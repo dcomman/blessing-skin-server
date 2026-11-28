@@ -5,12 +5,12 @@ namespace App\Http\Controllers;
 use App\Models\Player;
 use App\Models\Texture;
 use App\Models\User;
+use App\Services\ImageCompat;
 use Blessing\Minecraft;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
-use App\Services\ImageCompat;
 
 class TextureController extends Controller
 {
@@ -73,6 +73,7 @@ class TextureController extends Controller
 
                 // TODO: refactor
                 $fmt = $usePNG ? 'png' : 'webp';
+
                 return response(ImageCompat::encodeBytes(ImageCompat::makeGd($image), $fmt), 200)
                     ->header('Content-Type', ImageCompat::mediaType($fmt))
                     ->setLastModified(Carbon::createFromTimestamp($lastModified));
@@ -149,6 +150,7 @@ class TextureController extends Controller
         if (is_null($texture) || $disk->missing($texture->hash)) {
             // TODO: refactor
             $fmt = $usePNG ? 'png' : 'webp';
+
             return response(ImageCompat::encodeBytes(
                 ImageCompat::makeGd(resource_path("misc/textures/avatar$mode.png"))->resize($size, $size),
                 $fmt
@@ -172,6 +174,7 @@ class TextureController extends Controller
 
                 // TODO: refactor
                 $fmt = $usePNG ? 'png' : 'webp';
+
                 return response(ImageCompat::encodeBytes(
                     ImageCompat::makeGd($image)->resize($size, $size), $fmt
                 ), 200)

@@ -53,5 +53,4 @@ class Kernel extends ConsoleKernel
 
         return $this->artisan;
     }
-
 }

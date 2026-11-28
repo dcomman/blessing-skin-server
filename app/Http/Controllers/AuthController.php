@@ -106,15 +106,14 @@ class AuthController extends Controller
             return json(trans('auth.login.success'), 0, [
                 'redirectTo' => $request->session()->pull('last_requested_path', url('/user')),
             ]);
-        } else {
-            $loginFails++;
-            Cache::put($loginFailsCacheKey, $loginFails, 3600);
-            $dispatcher->dispatch('auth.login.failed', [$user, $loginFails]);
-
-            return json(trans('auth.validation.password'), 1, [
-                'login_fails' => $loginFails,
-            ]);
         }
+        $loginFails++;
+        Cache::put($loginFailsCacheKey, $loginFails, 3600);
+        $dispatcher->dispatch('auth.login.failed', [$user, $loginFails]);
+
+        return json(trans('auth.validation.password'), 1, [
+            'login_fails' => $loginFails,
+        ]);
     }
 
     public function logout(Dispatcher $dispatcher)
@@ -239,9 +238,8 @@ class AuthController extends Controller
                     'invisible' => (bool) option('recaptcha_invisible'),
                 ],
             ]);
-        } else {
-            throw new PrettyPageException(trans('auth.forgot.disabled'), 8);
         }
+        throw new PrettyPageException(trans('auth.forgot.disabled'), 8);
     }
 
     public function handleForgot(
@@ -350,14 +348,14 @@ class AuthController extends Controller
             throw new PrettyPageException(trans('user.verification.disabled'), 1);
         }
 
-        abort_unless($request->hasValidSignature(false) && hash_equals((string)$request->route('hash'), hash('sha256', $user->email)), 403, trans('auth.verify.invalid'));
+        abort_unless($request->hasValidSignature(false) && hash_equals((string) $request->route('hash'), hash('sha256', $user->email)), 403, trans('auth.verify.invalid'));
 
         return view('auth.verify');
     }
 
     public function handleVerify(Request $request, User $user)
     {
-        abort_unless($request->hasValidSignature(false) && hash_equals((string)$request->route('hash'), hash('sha256', $user->email)), 403, trans('auth.verify.invalid'));
+        abort_unless($request->hasValidSignature(false) && hash_equals((string) $request->route('hash'), hash('sha256', $user->email)), 403, trans('auth.verify.invalid'));
 
         ['email' => $email] = $request->validate(['email' => 'required|email']);
 
