@@ -1,13 +1,13 @@
 name: CI
 
-# Fork note: upgrade/* and security/* are covered so release branches get verified.
-
+# Fork note: upgrade/*, security/* and release/* are covered so release branches get verified.
 on:
   push:
     branches:
       - dev
       - 'upgrade/**'
       - 'security/**'
+      - 'release/**'
     paths-ignore:
       - 'resources/lang/**'
       - '**.md'
@@ -15,6 +15,7 @@ on:
     branches:
       - dev
       - 'upgrade/**'
+      - 'release/**'
     paths-ignore:
       - 'resources/lang/**'
       - '**.md'
@@ -252,7 +253,9 @@ jobs:
       - uses: benjlevesque/short-sha@v3.0
         id: short-sha
       - name: Archive release
-        run: zip -9 -r mcss-next-${{ steps.short-sha.outputs.sha }}.zip app bootstrap config database plugins public resources/lang resources/views resources/misc/textures routes storage vendor .env.example artisan LICENSE README.md README-en.md UPGRADE-*.md index.html
+        run: zip -9 -r mcss-next-${{ steps.short-sha.outputs.sha }}.zip app bootstrap config database plugins public resources/lang resources/views resources/misc/textures routes storage vendor .env.example artisan server.php LICENSE README.md README-en.md UPGRADE-*.md index.html
+      - name: Verify the archive ships server.php
+        run: unzip -l mcss-next-${{ steps.short-sha.outputs.sha }}.zip | grep -Eq '^\s+[0-9]+\s+.* server\.php$'
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:

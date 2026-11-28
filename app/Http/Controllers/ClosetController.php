@@ -184,7 +184,9 @@ class ClosetController extends Controller
         }
 
         $texture = Texture::find($tid);
-        $texture->likes--;
+        // `likes` is unsigned: a stray decrement below zero aborts the whole
+        // request on MySQL, turning a stale counter into a 500.
+        $texture->likes = max(0, $texture->likes - 1);
         $texture->save();
 
         $dispatcher->dispatch('closet.removed', [$texture, $user]);

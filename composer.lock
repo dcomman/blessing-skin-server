@@ -4,7 +4,7 @@
     "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
     "This file is @generated automatically"
   ],
-  "content-hash": "8a2686be9ca61274076cf8441a8e71ca",
+  "content-hash": "8a53beb5cb971550ebb0e8deb6cef64d",
   "packages": [
     {
       "name": "blessing/filter",
