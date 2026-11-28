@@ -3,7 +3,6 @@
 namespace App\Http\Middleware;
 
 use Illuminate\Http\Request;
-use Illuminate\Http\Response;
 use Illuminate\Support\Arr;
 
 class DetectLanguagePrefer
@@ -32,9 +31,16 @@ class DetectLanguagePrefer
 
         app()->setLocale($locale);
 
-        /** @var Response */
         $response = $next($request);
-        if (!in_array('api', optional($request->route())->middleware() ?? [])) {
+
+        // Not every response is an Illuminate response: Passport 13 returns a
+        // Responsable (rendered by the router after this middleware runs), and the
+        // HTTP kernel may hand back a plain Symfony response. Only persist the
+        // preference when the response actually supports queueing a cookie.
+        if (
+            method_exists($response, 'cookie')
+            && !in_array('api', optional($request->route())->middleware() ?? [])
+        ) {
             $response->cookie('locale', $locale, 120);
         }
 
