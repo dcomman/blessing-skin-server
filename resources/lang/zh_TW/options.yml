@@ -145,6 +145,21 @@ meta:
   meta_extras:
     title: 其他自訂<meta>標簽
 recaptcha:
+  captcha_provider:
+    title: 認證方式
+    description: 選擇人機驗證服務的提供方。若從舊版升級且已設定 reCAPTCHA，即使此處保持「內建圖片驗證碼」，reCAPTCHA 也會繼續生效。
+  provider_builtin: 內建圖片驗證碼
+  provider_recaptcha: Google reCAPTCHA
+  provider_tcaptcha: 騰訊雲驗證碼（TCaptcha）
+  provider_necaptcha: 網易易盾驗證碼
+  provider_turnstile: Cloudflare Turnstile
+  tcaptcha_app_id: TCaptcha AppID
+  tcaptcha_secret_key: TCaptcha AppSecretKey
+  necaptcha_captcha_id: 易盾 captchaId
+  necaptcha_secret_id: 易盾 SecretId
+  necaptcha_secret_key: 易盾 SecretKey
+  turnstile_sitekey: Turnstile sitekey
+  turnstile_secretkey: Turnstile secretkey
   recaptcha_invisible:
     title: 隱式驗證
     label: 啓用隱式 reCAPTCHA 驗證

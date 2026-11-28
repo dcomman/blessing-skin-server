@@ -2,6 +2,8 @@
 auth:
   login: 登入
   loggingIn: 正在登入
+  captcha-verify-button: 點擊完成人機驗證
+  captcha-verified: 驗證已通過
   tooManyFails:
     captcha: 嘗試次數過多，請輸入驗證碼。
     recaptcha: 嘗試次數過多，請輸入驗證碼。

@@ -145,6 +145,21 @@ meta:
   meta_extras:
     title: 其它自定义 <meta> 标签
 recaptcha:
+  captcha_provider:
+    title: 认证方式
+    description: 选择人机验证服务的提供方。若从旧版升级且已配置 reCAPTCHA，即使此处保持「内置图片验证码」，reCAPTCHA 也会继续生效。
+  provider_builtin: 内置图片验证码
+  provider_recaptcha: Google reCAPTCHA
+  provider_tcaptcha: 腾讯云验证码（TCaptcha）
+  provider_necaptcha: 网易易盾验证码
+  provider_turnstile: Cloudflare Turnstile
+  tcaptcha_app_id: TCaptcha AppID
+  tcaptcha_secret_key: TCaptcha AppSecretKey
+  necaptcha_captcha_id: 易盾 captchaId
+  necaptcha_secret_id: 易盾 SecretId
+  necaptcha_secret_key: 易盾 SecretKey
+  turnstile_sitekey: Turnstile sitekey
+  turnstile_secretkey: Turnstile secretkey
   recaptcha_invisible:
     title: 隐藏
     label: 开启隐藏式人机验证模式

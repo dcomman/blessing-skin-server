@@ -155,13 +155,35 @@ class OptionsControllerTest extends BrowserKitTestCase
             ->see('<meta>');
 
         $this->visit('/admin/options')
+            ->select('tcaptcha', 'captcha_provider')
             ->type('key', 'recaptcha_sitekey')
             ->type('secret', 'recaptcha_secretkey')
             ->check('recaptcha_invisible')
+            ->type('tapp', 'tcaptcha_app_id')
+            ->type('tsec', 'tcaptcha_secret_key')
+            ->type('necid', 'necaptcha_captcha_id')
+            ->type('nesid', 'necaptcha_secret_id')
+            ->type('nesec', 'necaptcha_secret_key')
+            ->type('tssite', 'turnstile_sitekey')
+            ->type('tssecret', 'turnstile_secretkey')
             ->press('submit_recaptcha');
+        $this->assertEquals('tcaptcha', option('captcha_provider'));
         $this->assertEquals('key', option('recaptcha_sitekey'));
         $this->assertEquals('secret', option('recaptcha_secretkey'));
         $this->assertTrue(option('recaptcha_invisible'));
+        $this->assertEquals('tapp', option('tcaptcha_app_id'));
+        $this->assertEquals('tsec', option('tcaptcha_secret_key'));
+        $this->assertEquals('necid', option('necaptcha_captcha_id'));
+        $this->assertEquals('nesid', option('necaptcha_secret_id'));
+        $this->assertEquals('nesec', option('necaptcha_secret_key'));
+        $this->assertEquals('tssite', option('turnstile_sitekey'));
+        $this->assertEquals('tssecret', option('turnstile_secretkey'));
+
+        // Options of unselected providers should be saved as-is.
+        $this->visit('/admin/options')
+            ->select('builtin', 'captcha_provider')
+            ->press('submit_recaptcha');
+        $this->assertEquals('builtin', option('captcha_provider'));
     }
 
     public function testResource()

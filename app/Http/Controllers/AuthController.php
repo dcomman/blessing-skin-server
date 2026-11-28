@@ -22,6 +22,28 @@ use Vectorface\Whip\Whip;
 
 class AuthController extends Controller
 {
+    /**
+     * Extra data about the captcha provider for auth views.
+     */
+    protected function captchaExtra()
+    {
+        $provider = option('captcha_provider', 'builtin');
+        // Legacy compatibility: sites upgraded from older versions only
+        // configured reCAPTCHA and never set "captcha_provider".
+        if ($provider == 'builtin' && option('recaptcha_secretkey')) {
+            $provider = 'recaptcha';
+        }
+
+        return [
+            'captcha_provider' => $provider,
+            'recaptcha' => option('recaptcha_sitekey'),
+            'invisible' => (bool) option('recaptcha_invisible'),
+            'tcaptcha' => option('tcaptcha_app_id'),
+            'necaptcha' => option('necaptcha_captcha_id'),
+            'turnstile' => option('turnstile_sitekey'),
+        ];
+    }
+
     public function login(Filter $filter)
     {
         $whip = new Whip();
@@ -38,11 +60,9 @@ class AuthController extends Controller
 
         return view('auth.login', [
             'rows' => $rows,
-            'extra' => [
+            'extra' => array_merge($this->captchaExtra(), [
                 'tooManyFails' => cache(sha1('login_fails_'.$ip)) > 3,
-                'recaptcha' => option('recaptcha_sitekey'),
-                'invisible' => (bool) option('recaptcha_invisible'),
-            ],
+            ]),
         ]);
     }
 
@@ -138,11 +158,9 @@ class AuthController extends Controller
         return view('auth.register', [
             'site_name' => option_localized('site_name'),
             'rows' => $rows,
-            'extra' => [
+            'extra' => array_merge($this->captchaExtra(), [
                 'player' => (bool) option('register_with_player_name'),
-                'recaptcha' => option('recaptcha_sitekey'),
-                'invisible' => (bool) option('recaptcha_invisible'),
-            ],
+            ]),
         ]);
     }
 
@@ -233,10 +251,7 @@ class AuthController extends Controller
     {
         if (config('mail.default') != '') {
             return view('auth.forgot', [
-                'extra' => [
-                    'recaptcha' => option('recaptcha_sitekey'),
-                    'invisible' => (bool) option('recaptcha_invisible'),
-                ],
+                'extra' => $this->captchaExtra(),
             ]);
         }
         throw new PrettyPageException(trans('auth.forgot.disabled'), 8);

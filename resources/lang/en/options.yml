@@ -162,6 +162,21 @@ meta:
     title: Other Custom <meta> Tags
 
 recaptcha:
+  captcha_provider:
+    title: Provider
+    description: Choose the human-verification provider. If you upgraded from an old version with reCAPTCHA configured, reCAPTCHA keeps working even when this stays "Built-in".
+  provider_builtin: Built-in image captcha
+  provider_recaptcha: Google reCAPTCHA
+  provider_tcaptcha: Tencent Cloud Captcha (TCaptcha)
+  provider_necaptcha: NetEase Yidun Captcha
+  provider_turnstile: Cloudflare Turnstile
+  tcaptcha_app_id: TCaptcha AppID
+  tcaptcha_secret_key: TCaptcha AppSecretKey
+  necaptcha_captcha_id: Yidun captchaId
+  necaptcha_secret_id: Yidun SecretId
+  necaptcha_secret_key: Yidun SecretKey
+  turnstile_sitekey: Turnstile sitekey
+  turnstile_secretkey: Turnstile secretkey
   recaptcha_invisible:
     title: Invisible
     label: Enable Invisible Mode

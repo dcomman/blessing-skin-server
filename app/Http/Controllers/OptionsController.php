@@ -211,9 +211,25 @@ class OptionsController extends Controller
         })->handle();
 
         $recaptcha = Option::form('recaptcha', 'reCAPTCHA', function ($form) {
+            $form->select('captcha_provider')
+                ->option('builtin', trans('options.recaptcha.provider_builtin'))
+                ->option('recaptcha', trans('options.recaptcha.provider_recaptcha'))
+                ->option('tcaptcha', trans('options.recaptcha.provider_tcaptcha'))
+                ->option('necaptcha', trans('options.recaptcha.provider_necaptcha'))
+                ->option('turnstile', trans('options.recaptcha.provider_turnstile'))
+                ->description();
+
             $form->text('recaptcha_sitekey', 'sitekey');
             $form->text('recaptcha_secretkey', 'secretkey');
             $form->checkbox('recaptcha_invisible')->label();
+
+            $form->text('tcaptcha_app_id');
+            $form->text('tcaptcha_secret_key');
+            $form->text('necaptcha_captcha_id');
+            $form->text('necaptcha_secret_id');
+            $form->text('necaptcha_secret_key');
+            $form->text('turnstile_sitekey');
+            $form->text('turnstile_secretkey');
         })->handle();
 
         return view('admin.options')

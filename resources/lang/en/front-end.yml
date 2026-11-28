@@ -3,7 +3,9 @@ auth:
   loggingIn: Logging In
   tooManyFails:
     captcha: You fails too many times! Please enter the CAPTCHA.
-    recaptcha: You fails too many times! Please pass the reCAPTCHA challenge.
+    recaptcha: You fails too many times! Please pass the CAPTCHA challenge.
+  captcha-verify-button: Complete the CAPTCHA challenge
+  captcha-verified: Verified
   emptyEmail: Empty email address.
   invalidConfirmPwd: Confirming password is not equal with password.
   emptyNickname: Empty nickname.
