@@ -21,7 +21,18 @@ const Row: React.FC<Props> = (props) => {
         <div>
           <b>{plugin.title}</b>
         </div>
-        <div>{plugin.name}</div>
+        <div>
+          {plugin.name}
+          {!!plugin.vendor && plugin.vendor.length > 0 && (
+            <span
+              className="badge badge-warning ml-1"
+              title={plugin.vendor.join(', ')}
+            >
+              <i className="fas fa-exclamation-triangle mr-1"></i>
+              {t('admin.plugins.vendor.bundled')}
+            </span>
+          )}
+        </div>
       </td>
       <td style={{ width: '37%' }}>{plugin.description}</td>
       <td>{plugin.author}</td>

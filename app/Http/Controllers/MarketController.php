@@ -11,6 +11,7 @@ use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 
 class MarketController extends Controller
@@ -26,6 +27,13 @@ class MarketController extends Controller
             } else {
                 $item['installed'] = false;
             }
+
+            // Vendor scan results recorded by previous download attempts
+            // (empty array = never scanned or scanned clean).
+            $item['vendor'] = Cache::get(
+                $this->marketVendorCacheKey($item['name'], $item['version']),
+                []
+            );
 
             $requirements = Arr::get($item, 'require', []);
             unset($item['require']);
@@ -59,6 +67,15 @@ class MarketController extends Controller
             return json(trans('admin.plugins.market.unresolved'), 1, compact('reason'));
         }
 
+        // A previously recorded scan of this exact package already found
+        // bundled framework components — reject without downloading again.
+        $cached = Cache::get($this->marketVendorCacheKey($name, $metadata['version']));
+        if (is_array($cached) && $cached !== []) {
+            return json(trans('admin.plugins.vendor.blocked', [
+                'packages' => implode(', ', $cached),
+            ]), 1);
+        }
+
         $path = tempnam(sys_get_temp_dir(), $name);
         $response = Http::withOptions([
             'sink' => $path,
@@ -67,6 +84,7 @@ class MarketController extends Controller
 
         if ($response->ok()) {
             $packages = $unzip->frameworkPackagesInArchive($path);
+            Cache::forever($this->marketVendorCacheKey($name, $metadata['version']), $packages);
             if ($packages !== []) {
                 unlink($path);
 
@@ -81,6 +99,11 @@ class MarketController extends Controller
         }
 
         return json(trans('admin.download.errors.download', ['error' => $response->status()]), 1);
+    }
+
+    protected function marketVendorCacheKey(string $name, string $version): string
+    {
+        return "market-vendor:$name:$version";
     }
 
     protected function fetch(): Collection

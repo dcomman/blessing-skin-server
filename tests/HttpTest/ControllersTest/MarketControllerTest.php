@@ -6,6 +6,7 @@ use App\Models\User;
 use App\Services\Plugin;
 use App\Services\PluginManager;
 use App\Services\Unzip;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 
 class MarketControllerTest extends TestCase
@@ -81,6 +82,8 @@ class MarketControllerTest extends TestCase
                 'code' => 0,
                 'message' => trans('admin.plugins.market.install-success'),
             ]);
+        // A clean scan is also recorded, so the market list can trust it.
+        $this->assertEquals([], Cache::get('market-vendor:fake:0.0.0'));
     }
 
     public function testDownloadBlockedByBundledVendor()
@@ -114,6 +117,86 @@ class MarketControllerTest extends TestCase
                     'packages' => 'symfony/http-foundation',
                 ]),
             ]);
+
+        // The scan result is recorded for the market list and future
+        // downloads of the same package version.
+        $this->assertEquals(
+            ['symfony/http-foundation'],
+            Cache::get('market-vendor:bad:1.0.0')
+        );
+    }
+
+    public function testDownloadWithCachedVendorSkipsFetch()
+    {
+        Cache::forever('market-vendor:bad:1.0.0', ['symfony/http-foundation']);
+
+        $registryUrl = str_replace('{lang}', 'en', config('plugins.registry'));
+        Http::fake([
+            $registryUrl => Http::response([
+                'version' => 1,
+                'packages' => [[
+                    'name' => 'bad',
+                    'version' => '1.0.0',
+                    'dist' => ['url' => 'http://nowhere.test/p.zip', 'shasum' => 'x'],
+                ]],
+            ]),
+        ]);
+
+        $this->postJson('/admin/plugins/market/download', ['name' => 'bad'])
+            ->assertJson([
+                'code' => 1,
+                'message' => trans('admin.plugins.vendor.blocked', [
+                    'packages' => 'symfony/http-foundation',
+                ]),
+            ]);
+
+        // The dist archive is not downloaded again.
+        Http::assertNotSent(function ($request) {
+            return str_contains($request->url(), 'nowhere.test/p.zip');
+        });
+    }
+
+    public function testMarketDataExposesCachedVendor()
+    {
+        $registryUrl = str_replace('{lang}', 'en', config('plugins.registry'));
+        $registry = [
+            'version' => 1,
+            'packages' => [
+                [
+                    'name' => 'bad',
+                    'title' => 'Bad',
+                    'version' => '1.0.0',
+                    'description' => '',
+                    'author' => '',
+                    'dist' => [],
+                    'require' => [],
+                ],
+                [
+                    'name' => 'good',
+                    'title' => 'Good',
+                    'version' => '2.0.0',
+                    'description' => '',
+                    'author' => '',
+                    'dist' => [],
+                    'require' => [],
+                ],
+            ],
+        ];
+
+        Http::fake([$registryUrl => Http::response($registry)]);
+
+        Cache::forever('market-vendor:bad:1.0.0', ['illuminate/http']);
+
+        $this->mock(PluginManager::class, function ($mock) {
+            $mock->shouldReceive('get')->andReturn(null);
+            $mock->shouldReceive('getUnsatisfied')->atLeast()->once()->andReturn(collect());
+        });
+
+        $response = $this->getJson('/admin/plugins/market/list')
+            ->assertOk();
+        $packages = $response->json();
+        $this->assertEquals(['illuminate/http'], $packages[0]['vendor']);
+        $this->assertEquals([], $packages[1]['vendor']);
     }
 
     public function testMarketData()
@@ -172,6 +255,7 @@ class MarketControllerTest extends TestCase
                     'description',
                     'author',
                     'dist',
+                    'vendor',
                     'dependencies',
                 ],
             ]);
@@ -188,6 +272,7 @@ class MarketControllerTest extends TestCase
                     'description',
                     'author',
                     'dist',
+                    'vendor',
                     'dependencies',
                 ],
             ]);

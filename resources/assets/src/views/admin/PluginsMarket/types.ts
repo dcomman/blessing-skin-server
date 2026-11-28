@@ -6,6 +6,7 @@ export type Plugin = {
   author: string
   installed: string | false
   can_update?: boolean
+  vendor?: string[]
   dependencies: {
     all: Record<string, string>
     unsatisfied: Record<string, string>
