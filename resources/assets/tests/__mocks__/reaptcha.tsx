@@ -1,7 +1,10 @@
 import React from 'react'
-import type { ReaptchaProps } from 'reaptcha'
 
-class Reaptcha extends React.Component<ReaptchaProps, {}> {
+interface ReaptchaProps {
+  onVerify: (token: string) => void
+}
+
+class Reaptcha extends React.Component<ReaptchaProps> {
   execute() {
     this.props.onVerify('token')
   }

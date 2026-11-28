@@ -30,8 +30,9 @@ if (route) {
         </React.Suspense>
       </React.StrictMode>
     )
+    const target: string | Element = route.el
     const c =
-      typeof route.el === 'string' ? document.querySelector(route.el) : route.el
+      typeof target === 'string' ? document.querySelector(target) : target
     ReactDOM.render(<Root />, c)
   }
 }
