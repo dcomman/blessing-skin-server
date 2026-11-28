@@ -58,7 +58,7 @@ class AppServiceProvider extends ServiceProvider
 
             return ! str_contains(
                 strtolower($schema->getColumnType('oauth_clients', 'id')),
-                'int'
+                'int',
             );
         } catch (Throwable) {
             return $default;

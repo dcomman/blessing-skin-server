@@ -23,7 +23,7 @@ return new class extends Migration
 
         DB::table('oauth_clients')
             ->whereNotNull('secret')
-            ->chunkById(200, function ($clients): void {
+            ->chunkById(200, static function ($clients): void {
                 foreach ($clients as $client) {
                     if (Hash::isHashed($client->secret)) {
                         continue;

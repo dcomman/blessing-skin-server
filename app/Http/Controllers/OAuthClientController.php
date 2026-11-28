@@ -19,8 +19,11 @@ use Laravel\Passport\ClientRepository;
  */
 class OAuthClientController extends Controller
 {
-    public function __construct(protected ClientRepository $clients)
+    protected ClientRepository $clients;
+
+    public function __construct(ClientRepository $clients)
     {
+        $this->clients = $clients;
     }
 
     /**
@@ -46,7 +49,7 @@ class OAuthClientController extends Controller
             $data['name'],
             [$data['redirect']],
             true,
-            $request->user()
+            $request->user(),
         );
 
         // The plain secret is only available on the instance that created it.
@@ -91,7 +94,7 @@ class OAuthClientController extends Controller
     }
 
     /**
-     * @return array{name: string, redirect: string}
+     * Validate the payload shared by create and update.
      */
     protected function validateClient(Request $request): array
     {
@@ -103,8 +106,6 @@ class OAuthClientController extends Controller
 
     /**
      * Shape a client for the single-callback UI used by the manage page.
-     *
-     * @return array{id: string|int, name: string, secret: string|null, redirect: string}
      */
     protected function present(Client $client, bool $withSecret = false): array
     {

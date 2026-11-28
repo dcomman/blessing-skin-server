@@ -5,19 +5,20 @@ namespace Tests;
 use App\Models\User;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\DB;
+use Laravel\Passport\Client;
 use Laravel\Passport\ClientRepository;
 
 class OAuthClientControllerTest extends TestCase
 {
     use DatabaseTransactions;
 
-    protected function createClientFor(User $user, string $name = 'App'): \Laravel\Passport\Client
+    protected function createClientFor(User $user, string $name = 'App'): Client
     {
         return app(ClientRepository::class)->createAuthorizationCodeGrantClient(
             $name,
             ['https://app.test/callback'],
             true,
-            $user
+            $user,
         );
     }
 
