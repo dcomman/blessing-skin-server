@@ -155,6 +155,9 @@ plugins:
     connection-error: Unable to connect to the plugins registry. :error
     non-existent: The plugin :plugin does not exist.
     install-success: Plugin was installed.
+  vendor:
+    bundled: Bundled vendor
+    blocked: 'The plugin bundles framework components that conflict with the host application: :packages. Installation is denied.'
 
 update:
   complete: Update completed

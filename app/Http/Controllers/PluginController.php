@@ -64,7 +64,11 @@ class PluginController extends Controller
                     if ($result === true) {
                         return json(trans('admin.plugins.operations.enabled', ['plugin' => $plugin->title]), 0);
                     }
-                    $reason = $plugins->formatUnresolved($result['unsatisfied'], $result['conflicts']);
+                    $reason = $plugins->formatUnresolved(
+                        $result['unsatisfied'],
+                        $result['conflicts'],
+                        $result['vendor'] ?? null,
+                    );
 
                     return json(trans('admin.plugins.operations.unsatisfied.notice'), 1, compact('reason'));
 
@@ -98,6 +102,7 @@ class PluginController extends Controller
                     'enabled' => $plugin->isEnabled(),
                     'readme' => (bool) $plugin->getReadme(),
                     'config' => $plugin->hasConfig(),
+                    'vendor' => $plugin->bundledVendorPackages(),
                     'icon' => array_merge(
                         ['fa' => 'plug', 'faType' => 'fas', 'bg' => 'navy'],
                         $plugin->getManifestAttr('enchants.icon', [])
@@ -112,6 +117,13 @@ class PluginController extends Controller
         $request->validate(['file' => 'required|file|mimetypes:application/zip']);
 
         $path = $request->file('file')->getPathname();
+        $packages = $unzip->frameworkPackagesInArchive($path);
+        if ($packages !== []) {
+            return json(trans('admin.plugins.vendor.blocked', [
+                'packages' => implode(', ', $packages),
+            ]), 1);
+        }
+
         $unzip->extract($path, $manager->getPluginsDirs()->first());
 
         return json(trans('admin.plugins.market.install-success'), 0);
@@ -128,6 +140,15 @@ class PluginController extends Controller
         ])->get($data['url']);
 
         if ($response->ok()) {
+            $packages = $unzip->frameworkPackagesInArchive($path);
+            if ($packages !== []) {
+                unlink($path);
+
+                return json(trans('admin.plugins.vendor.blocked', [
+                    'packages' => implode(', ', $packages),
+                ]), 1);
+            }
+
             $unzip->extract($path, $manager->getPluginsDirs()->first());
 
             return json(trans('admin.plugins.market.install-success'), 0);

@@ -156,7 +156,7 @@ class PluginControllerTest extends TestCase
                 ->once()
                 ->andReturn($unresolvedInfo);
             $mock->shouldReceive('formatUnresolved')
-                ->with($unresolvedInfo['unsatisfied'], $unresolvedInfo['conflicts'])
+                ->with($unresolvedInfo['unsatisfied'], $unresolvedInfo['conflicts'], null)
                 ->once()
                 ->andReturn(['dep', 'whatever', 'conf']);
 
@@ -286,6 +286,7 @@ class PluginControllerTest extends TestCase
         // Success.
         $file = UploadedFile::fake()->create('plugin.zip', 0, 'application/zip');
         $this->mock(Unzip::class, function (MockInterface $mock) {
+            $mock->shouldReceive('frameworkPackagesInArchive')->andReturn([]);
             $mock->shouldReceive('extract')->withArgs(function ($path, $dest) {
                 $this->assertEquals(
                     resolve(PluginManager::class)->getPluginsDirs()->first(),
@@ -300,6 +301,26 @@ class PluginControllerTest extends TestCase
                 'code' => 0,
                 'message' => trans('admin.plugins.market.install-success'),
             ]);
+    }
+
+    public function testUploadBlockedByBundledVendor()
+    {
+        $zipPath = sys_get_temp_dir().'/mcss-block-'.uniqid().'.zip';
+        $zip = new \ZipArchive();
+        $zip->open($zipPath, \ZipArchive::CREATE | \ZipArchive::OVERWRITE);
+        $zip->addFromString('oauth/vendor/illuminate/http/Response.php', '<?php');
+        $zip->addFromString('oauth/package.json', '{}');
+        $zip->close();
+
+        $file = new UploadedFile($zipPath, 'plugin.zip', 'application/zip', null, true);
+        $this->postJson('/admin/plugins/upload', ['file' => $file])
+            ->assertJson([
+                'code' => 1,
+                'message' => trans('admin.plugins.vendor.blocked', [
+                    'packages' => 'illuminate/http',
+                ]),
+            ]);
+        unlink($zipPath);
     }
 
     public function testWget()
@@ -320,6 +341,7 @@ class PluginControllerTest extends TestCase
             ]);
 
         $this->mock(Unzip::class, function (MockInterface $mock) {
+            $mock->shouldReceive('frameworkPackagesInArchive')->andReturn([]);
             $mock->shouldReceive('extract')->withArgs(function ($path, $dest) {
                 $this->assertEquals(
                     resolve(PluginManager::class)->getPluginsDirs()->first(),

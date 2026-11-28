@@ -66,6 +66,15 @@ class MarketController extends Controller
         ])->get($metadata['dist']['url']);
 
         if ($response->ok()) {
+            $packages = $unzip->frameworkPackagesInArchive($path);
+            if ($packages !== []) {
+                unlink($path);
+
+                return json(trans('admin.plugins.vendor.blocked', [
+                    'packages' => implode(', ', $packages),
+                ]), 1);
+            }
+
             $unzip->extract($path, $manager->getPluginsDirs()->first());
 
             return json(trans('admin.plugins.market.install-success'), 0);

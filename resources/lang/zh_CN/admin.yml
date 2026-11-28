@@ -147,6 +147,9 @@ plugins:
     connection-error: 无法连接至插件市场源，错误信息：:error
     non-existent: 插件 :plugin 不存在
     install-success: 插件安装成功
+  vendor:
+    bundled: 自带 vendor
+    blocked: 该插件自带的 vendor 与主程序组件冲突（:packages），为避免全站故障已拒绝安装。
 update:
   complete: 更新完成
   info:

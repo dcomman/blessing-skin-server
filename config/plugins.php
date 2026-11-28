@@ -25,6 +25,21 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Legacy Version Bridge
+    |--------------------------------------------------------------------------
+    |
+    | Plugins written for the 4.x-6.x era declare version constraints that
+    | can never match the 7.x application version. Since compatibility is
+    | now enforced by the vendor check (framework components bundled by a
+    | plugin are blocked at install and enabling time), the version wall is
+    | bridged: a constraint is also considered satisfied if it matches this
+    | legacy target version. Set to `null` to restore strict checking.
+    |
+    */
+    'legacy_target' => '6.0.2',
+
+    /*
+    |--------------------------------------------------------------------------
     | Plugins Market Source
     |--------------------------------------------------------------------------
     |

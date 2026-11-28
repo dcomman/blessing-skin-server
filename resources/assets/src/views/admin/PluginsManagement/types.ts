@@ -6,5 +6,6 @@ export type Plugin = {
   enabled: boolean
   config: boolean
   readme: boolean
+  vendor: string[]
   icon: { fa: string; faType: 'fas' | 'fab'; bg: string }
 }

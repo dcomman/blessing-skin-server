@@ -569,6 +569,74 @@ class PluginManagerTest extends TestCase
         $this->assertEquals($expected, $received);
     }
 
+    public function testLegacyVersionBridge()
+    {
+        $manager = resolve(PluginManager::class);
+
+        // A 6.x-era constraint matches the legacy target, so it is treated
+        // as satisfied on 7.x — compatibility is enforced by the vendor
+        // check instead of the version wall.
+        config(['plugins.legacy_target' => '6.0.2']);
+
+        $plugin = new Plugin('', ['require' => ['blessing-skin-server' => '^5|^6']]);
+        $this->assertFalse($manager->getUnsatisfied($plugin)->has('blessing-skin-server'));
+
+        $plugin = new Plugin('', ['require' => ['blessing-skin-server' => '^6']]);
+        $this->assertFalse($manager->getUnsatisfied($plugin)->has('blessing-skin-server'));
+
+        // Constraints that exclude the legacy target stay unsatisfied.
+        $plugin = new Plugin('', ['require' => ['blessing-skin-server' => '~6.1.0']]);
+        $this->assertTrue($manager->getUnsatisfied($plugin)->has('blessing-skin-server'));
+
+        // Disabling the bridge restores strict checking.
+        config(['plugins.legacy_target' => null]);
+        $plugin = new Plugin('', ['require' => ['blessing-skin-server' => '^5|^6']]);
+        $this->assertTrue($manager->getUnsatisfied($plugin)->has('blessing-skin-server'));
+
+        // But the real version always satisfies itself.
+        $version = config('app.version');
+        $plugin = new Plugin('', ['require' => ['blessing-skin-server' => $version]]);
+        $this->assertFalse($manager->getUnsatisfied($plugin)->has('blessing-skin-server'));
+    }
+
+    public function testVendorConflictsBlockEnable()
+    {
+        Event::fake();
+        app()->forgetInstance(PluginManager::class);
+
+        $dir = sys_get_temp_dir().'/mcss-vendor-test-'.uniqid();
+        mkdir("$dir/vendor/illuminate/http", 0777, true);
+        $plugin = new Plugin($dir, ['name' => 'bad', 'version' => '1.0.0']);
+
+        $this->assertEquals(['illuminate/http'], $plugin->bundledVendorPackages());
+        $this->assertTrue($plugin->hasBundledVendor());
+
+        $manager = resolve(PluginManager::class);
+        $reflection = new ReflectionClass($manager);
+        $property = $reflection->getProperty('plugins');
+        $property->setAccessible(true);
+        $property->setValue($manager, collect(['bad' => $plugin]));
+
+        $result = $manager->enable('bad');
+        $this->assertIsArray($result);
+        $this->assertEquals(['illuminate/http'], $result['vendor']->all());
+
+        $reason = $manager->formatUnresolved($result['unsatisfied'], $result['conflicts'], $result['vendor']);
+        $this->assertEquals([
+            trans('admin.plugins.vendor.blocked', ['packages' => 'illuminate/http']),
+        ], $reason);
+
+        // Plugins without a vendor directory are unaffected.
+        $clean = new Plugin($dir, ['name' => 'clean', 'version' => '1.0.0']);
+        rmdir("$dir/vendor/illuminate/http");
+        rmdir("$dir/vendor/illuminate");
+        $this->assertEquals([], $manager->getVendorConflicts($clean)->all());
+        $this->assertTrue($manager->enable($clean));
+        Event::assertDispatched(Events\PluginWasEnabled::class);
+
+        (new Filesystem())->deleteDirectory($dir);
+    }
+
     public function testEnable()
     {
         Event::fake();

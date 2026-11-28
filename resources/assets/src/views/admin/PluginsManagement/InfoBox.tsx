@@ -89,6 +89,14 @@ const InfoBox: React.FC<Props> = (props) => {
             <span className="d-none d-sm-inline-block text-gray">
               v{plugin.version}
             </span>
+            {plugin.vendor.length > 0 && (
+              <span
+                className="badge badge-warning d-none d-sm-inline-block ml-1"
+                title={plugin.vendor.join(', ')}
+              >
+                {t('admin.plugins.vendor.bundled')}
+              </span>
+            )}
           </Header>
           <div>
             {plugin.readme && (

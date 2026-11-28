@@ -75,7 +75,10 @@ class PluginManager
 
                 $plugin = new Plugin($directory, $manifest);
                 $plugins->put($name, $plugin);
-                if ($this->getUnsatisfied($plugin)->isNotEmpty() || $this->getConflicts($plugin)->isNotEmpty()) {
+                if ($this->getUnsatisfied($plugin)->isNotEmpty()
+                    || $this->getConflicts($plugin)->isNotEmpty()
+                    || $this->getVendorConflicts($plugin)->isNotEmpty()
+                ) {
                     $this->disable($plugin);
                 }
                 if ($this->enabled->has($name)) {
@@ -257,8 +260,9 @@ class PluginManager
 
         $unsatisfied = $this->getUnsatisfied($plugin);
         $conflicts = $this->getConflicts($plugin);
-        if ($unsatisfied->isNotEmpty() || $conflicts->isNotEmpty()) {
-            return compact('unsatisfied', 'conflicts');
+        $vendor = $this->getVendorConflicts($plugin);
+        if ($unsatisfied->isNotEmpty() || $conflicts->isNotEmpty() || $vendor->isNotEmpty()) {
+            return compact('unsatisfied', 'conflicts', 'vendor');
         }
 
         $this->enabled->put($plugin->name, ['version' => $plugin->version]);
@@ -326,9 +330,19 @@ class PluginManager
                 if ($name == 'blessing-skin-server') {
                     $version = config('app.version');
 
-                    return (!Semver::satisfies($version, $constraint))
-                        ? [$name => compact('version', 'constraint')]
-                        : [];
+                    // Version bridge: plugins written for the 4.x-6.x era are
+                    // allowed on 7.x (they must declare a constraint covering
+                    // the legacy target), since compatibility is now enforced
+                    // by the vendor check instead of the version wall. See
+                    // `legacy_target` in config/plugins.php.
+                    if (!Semver::satisfies($version, $constraint)) {
+                        $legacy = config('plugins.legacy_target');
+                        if (!$legacy || !Semver::satisfies($legacy, $constraint)) {
+                            return [$name => compact('version', 'constraint')];
+                        }
+                    }
+
+                    return [];
                 } elseif ($name == 'php') {
                     preg_match('/(\d+\.\d+\.\d+)/', PHP_VERSION, $matches);
                     $version = $matches[1];
@@ -361,11 +375,24 @@ class PluginManager
     }
 
     /**
+     * Framework packages the plugin bundles in its own vendor directory.
+     *
+     * Loading such components from a plugin collides with the host
+     * application's classes and takes the whole site down, so they are
+     * blocked from installation and enabling.
+     */
+    public function getVendorConflicts(Plugin $plugin): Collection
+    {
+        return collect($plugin->bundledVendorPackages());
+    }
+
+    /**
      * Format the "unresolved" information into human-readable text.
      */
     public function formatUnresolved(
         Collection $unsatisfied,
         Collection $conflicts,
+        Collection $vendor = null,
     ): array {
         $unsatisfied = $unsatisfied->map(function ($detail, $name) {
             if ($name === 'blessing-skin-server') {
@@ -390,7 +417,11 @@ class PluginManager
             return trans('admin.plugins.operations.unsatisfied.conflict', compact('title'));
         })->values()->all();
 
-        return array_merge($unsatisfied, $conflicts);
+        $vendor = collect($vendor ?? [])
+            ->map(fn ($package) => trans('admin.plugins.vendor.blocked', ['packages' => $package]))
+            ->values()->all();
+
+        return array_merge($unsatisfied, $conflicts, $vendor);
     }
 
     public function getPluginsDirs(): Collection

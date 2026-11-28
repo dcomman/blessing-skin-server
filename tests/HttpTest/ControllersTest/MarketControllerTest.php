@@ -73,12 +73,46 @@ class MarketControllerTest extends TestCase
             ->assertJson(['code' => 1]);
 
         $this->mock(Unzip::class, function ($mock) {
+            $mock->shouldReceive('frameworkPackagesInArchive')->andReturn([]);
             $mock->shouldReceive('extract')->once();
         });
         $this->postJson('/admin/plugins/market/download', ['name' => 'fake'])
             ->assertJson([
                 'code' => 0,
                 'message' => trans('admin.plugins.market.install-success'),
+            ]);
+    }
+
+    public function testDownloadBlockedByBundledVendor()
+    {
+        $zipPath = sys_get_temp_dir().'/mcss-market-block-'.uniqid().'.zip';
+        $zip = new \ZipArchive();
+        $zip->open($zipPath, \ZipArchive::CREATE | \ZipArchive::OVERWRITE);
+        $zip->addFromString('p/vendor/symfony/http-foundation/Response.php', '<?php');
+        $zip->addFromString('p/package.json', '{}');
+        $zip->close();
+        $content = file_get_contents($zipPath);
+        unlink($zipPath);
+
+        $registryUrl = str_replace('{lang}', 'en', config('plugins.registry'));
+        Http::fake([
+            $registryUrl => Http::response([
+                'version' => 1,
+                'packages' => [[
+                    'name' => 'bad',
+                    'version' => '1.0.0',
+                    'dist' => ['url' => 'http://nowhere.test/p.zip', 'shasum' => 'x'],
+                ]],
+            ]),
+            'http://nowhere.test/p.zip' => Http::response($content, 200),
+        ]);
+
+        $this->postJson('/admin/plugins/market/download', ['name' => 'bad'])
+            ->assertJson([
+                'code' => 1,
+                'message' => trans('admin.plugins.vendor.blocked', [
+                    'packages' => 'symfony/http-foundation',
+                ]),
             ]);
     }
 

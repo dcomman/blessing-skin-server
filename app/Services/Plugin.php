@@ -111,4 +111,37 @@ class Plugin
     {
         return $this->path;
     }
+
+    /**
+     * Framework packages bundled in the plugin's own vendor directory.
+     *
+     * Bundling framework components (illuminate/*, symfony/*, laravel/*)
+     * collides with the host application's classes and takes the whole site
+     * down at boot time (observed with the "oauth" plugin on Laravel 13:
+     * its old Illuminate\Http\Response made every request 500). Such
+     * packages are detected at scan time and blocked at install/enable
+     * time — see PluginManager::getVendorConflicts().
+     *
+     * @return list<string> package names, e.g. ["illuminate/http"]
+     */
+    public function bundledVendorPackages(): array
+    {
+        if ($this->path === '' || !is_dir($this->path.'/vendor')) {
+            return [];
+        }
+
+        $packages = [];
+        foreach (['illuminate', 'symfony', 'laravel'] as $vendor) {
+            foreach (glob($this->path."/vendor/$vendor/*", GLOB_ONLYDIR) ?: [] as $dir) {
+                $packages[] = "$vendor/".basename($dir);
+            }
+        }
+
+        return $packages;
+    }
+
+    public function hasBundledVendor(): bool
+    {
+        return $this->path !== '' && is_dir($this->path.'/vendor');
+    }
 }
