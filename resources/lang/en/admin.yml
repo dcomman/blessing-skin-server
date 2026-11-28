@@ -68,6 +68,45 @@ i18n:
   key: Key
   text: Text
   tip: How can I use this page?
+  confirmDelete: Are you sure to delete this language line?
+  locales:
+    added_title: Added Languages
+    available_title: Available Languages
+    name: Language
+    code: Code
+    coverage: Coverage
+    status: Status
+    actions: Actions
+    default: Default
+    status_enabled: Enabled
+    status_disabled: Disabled
+    lines: Edit Lines
+    lines_hint: Entries here override the shipped language pack for this language and take effect immediately. The group/key pair must match the original string, e.g. group "general" and key "no_permission".
+    back: Back
+    enable: Enable
+    disable: Disable
+    add: Add
+    remove: Remove
+    delete: Delete
+    empty: No language lines yet.
+    no_available: All installed language packs are already on the list.
+    confirm_remove: Remove ":name" from the language list? The pack files stay on disk, so it can be added back later.
+    cannot_disable: ":name cannot be disabled — it is the default language or the last enabled one."
+    cannot_remove: ":name cannot be removed — it is the default language or the last enabled one."
+    hint: Toggle a language to enable or disable it; "Remove" only takes it off the list without deleting any file. Upload a zip to install a new language pack (a single top-level directory like ja_JP, or .yml files at the archive root with an optional info.yml).
+    text_hint: This override applies to ":name" only and wins over the shipped pack.
+    upload_title: Upload Language Pack
+    upload_file: Pack file (.zip)
+    upload_choose: Choose file
+    upload_locale: Locale id (optional)
+    upload_locale_hint: Auto-detected when the archive has a single top-level directory (e.g. ja_JP); fill in when the .yml files sit at the archive root.
+    upload: Upload
+    upload_unrecognised: Cannot recognise the language pack layout. Expected a top-level directory of .yml files, or .yml files at the archive root.
+    uploaded: Language pack ":name" installed and enabled.
+    added: Language ":name" added.
+    enabled: Language ":name" enabled.
+    disabled: Language ":name" disabled.
+    removed: Language ":name" removed.
 
 status:
   info: Information

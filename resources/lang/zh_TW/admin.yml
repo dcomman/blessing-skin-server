@@ -64,6 +64,45 @@ i18n:
   key: 鍵
   text: 文本
   tip: 如何使用這個頁面？
+  confirmDelete: 確定要刪除這條文本覆蓋嗎？
+  locales:
+    added_title: 已添加的語言
+    available_title: 可添加的語言
+    name: 語言
+    code: 代碼
+    coverage: 翻譯進度
+    status: 狀態
+    actions: 操作
+    default: 預設
+    status_enabled: 已啟用
+    status_disabled: 已停用
+    lines: 編輯詞條
+    lines_hint: 這裡維護的是對語言包原文的覆蓋，保存後立即生效。分組與鍵名需與原文對應，例如分組 general、鍵 no_permission。
+    back: 返回
+    enable: 啟用
+    disable: 停用
+    add: 添加
+    remove: 移除
+    delete: 刪除
+    empty: 暫無詞條。
+    no_available: 已安裝的語言包都已添加。
+    confirm_remove: 確定將「:name」從語言列表移除嗎？語言包檔案仍保留在磁碟上，之後可重新添加。
+    cannot_disable: 無法停用「:name」，它是預設語言或最後一種已啟用的語言。
+    cannot_remove: 無法移除「:name」，它是預設語言或最後一種已啟用的語言。
+    hint: 使用開關按鈕啟用或停用語言；「移除」只是把語言從列表中去掉，不會刪除語言包檔案。右側可上傳 zip 安裝新的語言包（支援 ja_JP/*.yml 目錄結構，或壓縮檔根目錄直接放 .yml 檔案並附 info.yml）。
+    text_hint: 該詞條覆蓋只對「:name」生效，優先級高於語言包原文。
+    upload_title: 上傳語言包
+    upload_file: 語言包檔案（.zip）
+    upload_choose: 選擇檔案
+    upload_locale: 語言代碼（可選）
+    upload_locale_hint: 壓縮檔包含單個頂層目錄（如 ja_JP）時可自動識別，否則請填寫語言代碼。
+    upload: 上傳
+    upload_unrecognised: 無法識別語言包結構，請確認壓縮檔內是語言目錄或 .yml 檔案。
+    uploaded: 語言包「:name」已安裝並啟用。
+    added: 語言「:name」已添加。
+    enabled: 語言「:name」已啟用。
+    disabled: 語言「:name」已停用。
+    removed: 語言「:name」已移除。
 status:
   info: 資訊
   health: 運行狀態

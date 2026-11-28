@@ -17,7 +17,7 @@ class TranslationsControllerTest extends TestCase
         $this->actingAs(User::factory()->admin()->create());
     }
 
-    public function testList()
+    public function testIndex()
     {
         $line = LanguageLine::create([
             'group' => 'general',
@@ -25,37 +25,41 @@ class TranslationsControllerTest extends TestCase
             'text' => ['en' => 'submit'],
         ]);
 
-        $this->getJson('/admin/i18n/list')
-            ->assertJson(['data' => [$line->toArray()]]);
+        $this->get('/admin/i18n/en/lines')
+            ->assertOk()
+            ->assertSee('general')
+            ->assertSee('submit');
+    }
+
+    public function testIndexUnknownLocaleAborts404()
+    {
+        $this->get('/admin/i18n/xx_NOT_INSTALLED/lines')->assertNotFound();
     }
 
     public function testCreate()
     {
         // Request validation
-        $this->post('/admin/i18n', [])->assertRedirect('/');
-        $this->post('/admin/i18n', ['group' => 'general'])
-            ->assertRedirect('/');
-        $this->post('/admin/i18n', ['group' => 'general', 'key' => 'submit'])
-            ->assertRedirect('/');
+        $this->post('/admin/i18n/en/lines', [])->assertSessionHasErrors(['group', 'key', 'text']);
+        $this->post('/admin/i18n/en/lines', ['group' => 'general'])->assertSessionHasErrors(['key', 'text']);
+        $this->post('/admin/i18n/en/lines', ['group' => 'general', 'key' => 'submit'])
+            ->assertSessionHasErrors(['text']);
 
+        // Only front-end lines need the compiled JS cache reset.
         $this->spy(JavaScript::class, function ($spy) {
             $spy->shouldReceive('resetTime')->with('en')->once();
         });
 
-        $this->post('/admin/i18n', [
+        $this->post('/admin/i18n/en/lines', [
             'group' => 'front-end',
             'key' => 'general.submit',
             'text' => 'submit',
-        ])->assertRedirect('/admin/i18n')->assertSessionHas('success', true);
+        ])->assertRedirect('/admin/i18n/en/lines')->assertSessionHas('success');
 
-        $this->post('/admin/i18n', [
-            'group' => 'general',
-            'key' => 'submit',
-            'text' => 'submit',
-        ])->assertRedirect('/admin/i18n');
-        $this->get('/admin/i18n')
-            ->assertSee(trans('admin.i18n.added'))
-            ->assertSessionMissing('success');
+        $this->assertEquals('submit', trans('front-end.general.submit'));
+
+        $line = LanguageLine::where('group', 'front-end')->where('key', 'general.submit')->first();
+        $this->assertNotNull($line);
+        $this->assertEquals('submit', $line->getTranslation('en'));
     }
 
     public function testUpdate()
@@ -63,25 +67,33 @@ class TranslationsControllerTest extends TestCase
         $this->spy(JavaScript::class, function ($spy) {
             $spy->shouldReceive('resetTime')->with('en')->once();
         });
-        $line1 = LanguageLine::create([
-            'group' => 'general',
-            'key' => 'submit',
-            'text' => ['en' => 'submit'],
-        ]);
-        $line2 = LanguageLine::create([
+
+        $line = LanguageLine::create([
             'group' => 'front-end',
             'key' => 'general.submit',
             'text' => ['en' => 'submit'],
         ]);
 
-        $this->putJson('/admin/i18n/'.$line1->id)
+        $this->putJson('/admin/i18n/en/lines/'.$line->id)
             ->assertJsonValidationErrors('text');
-        $this->putJson('/admin/i18n/'.$line1->id, ['id' => 1, 'text' => 's'])
-            ->assertJson(['code' => 0, 'message' => trans('admin.i18n.updated')]);
-        $this->putJson('/admin/i18n/'.$line2->id, ['id' => 2, 'text' => 's'])
-            ->assertJson(['code' => 0, 'message' => trans('admin.i18n.updated')]);
-        $this->assertEquals('s', trans('general.submit'));
+
+        $this->putJson('/admin/i18n/en/lines/'.$line->id, ['text' => 's'])
+            ->assertRedirect('/admin/i18n/en/lines')
+            ->assertSessionHas('success');
+
         $this->assertEquals('s', trans('front-end.general.submit'));
+    }
+
+    public function testUpdateUnknownLocaleAborts404()
+    {
+        $line = LanguageLine::create([
+            'group' => 'general',
+            'key' => 'submit',
+            'text' => ['en' => 'submit'],
+        ]);
+
+        $this->putJson('/admin/i18n/xx_NOT_INSTALLED/lines/'.$line->id, ['text' => 's'])
+            ->assertNotFound();
     }
 
     public function testDelete()
@@ -89,22 +101,18 @@ class TranslationsControllerTest extends TestCase
         $this->spy(JavaScript::class, function ($spy) {
             $spy->shouldReceive('resetTime')->with('en')->once();
         });
-        $line1 = LanguageLine::create([
-            'group' => 'general',
-            'key' => 'submit',
-            'text' => ['en' => 'submit'],
-        ]);
-        $line2 = LanguageLine::create([
+
+        $line = LanguageLine::create([
             'group' => 'front-end',
             'key' => 'general.submit',
             'text' => ['en' => 'submit'],
         ]);
 
-        $this->deleteJson('/admin/i18n/'.$line1->id)
-            ->assertJson(['code' => 0, 'message' => trans('admin.i18n.deleted')]);
-        $this->deleteJson('/admin/i18n/'.$line2->id)
-            ->assertJson(['code' => 0, 'message' => trans('admin.i18n.deleted')]);
-        $this->assertEquals('Submit', trans('general.submit'));
+        $this->deleteJson('/admin/i18n/en/lines/'.$line->id)
+            ->assertRedirect('/admin/i18n/en/lines')
+            ->assertSessionHas('success');
+
+        $this->assertNull(LanguageLine::find($line->id));
         $this->assertEquals('Submit', trans('front-end.general.submit'));
     }
 }

@@ -3,60 +3,218 @@
 {% block title %}{{ trans('general.i18n') }}{% endblock %}
 
 {% block content %}
+  {% set success = session_pull('success') %}
+  {% if success %}
+    <div class="alert alert-success alert-dismissible">
+      <i class="icon fas fa-check"></i>
+      {{ success }}
+    </div>
+  {% endif %}
+
+  {% set failure = session_pull('error') %}
+  {% if failure %}
+    <div class="alert alert-danger alert-dismissible">
+      <i class="icon fas fa-exclamation-triangle"></i>
+      {{ failure }}
+    </div>
+  {% endif %}
+
   <div class="row">
-    <div class="col-lg-8"><div class="card" id="table"></div></div>
+    <div class="col-lg-8">
+
+      <div class="card card-primary card-outline">
+        <div class="card-header">
+          <h3 class="card-title">{{ trans('admin.i18n.locales.added_title') }}</h3>
+          <div class="card-tools">
+            <span class="badge badge-light">{{ added|length }}</span>
+          </div>
+        </div>
+        <div class="card-body p-0">
+          <table class="table table-striped table-hover mb-0">
+            <thead>
+              <tr>
+                <th>{{ trans('admin.i18n.locales.name') }}</th>
+                <th class="d-none d-sm-table-cell">{{ trans('admin.i18n.locales.code') }}</th>
+                <th>{{ trans('admin.i18n.locales.coverage') }}</th>
+                <th>{{ trans('admin.i18n.locales.status') }}</th>
+                <th class="text-right">{{ trans('admin.i18n.locales.actions') }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for item in added %}
+                <tr>
+                  <td>
+                    <a href="{{ route('admin.i18n.lines.view', {locale: item.id}) }}">{{ item.name }}</a>
+                    {% if item.id == fallback %}
+                      <span class="badge badge-info ml-1">{{ trans('admin.i18n.locales.default') }}</span>
+                    {% endif %}
+                  </td>
+                  <td class="d-none d-sm-table-cell"><code>{{ item.short_name }}</code></td>
+                  <td>
+                    <div class="progress progress-xs mt-2" style="width: 80px">
+                      <div
+                        class="progress-bar bg-success"
+                        style="width: {{ item.coverage }}%"
+                        title="{{ item.coverage }}%"
+                      ></div>
+                    </div>
+                  </td>
+                  <td>
+                    {% if item.enabled %}
+                      <span class="badge badge-success">{{ trans('admin.i18n.locales.status_enabled') }}</span>
+                    {% else %}
+                      <span class="badge badge-secondary">{{ trans('admin.i18n.locales.status_disabled') }}</span>
+                    {% endif %}
+                  </td>
+                  <td class="text-right text-nowrap">
+                    <a
+                      href="{{ route('admin.i18n.lines.view', {locale: item.id}) }}"
+                      class="btn btn-xs btn-outline-primary"
+                      title="{{ trans('admin.i18n.locales.lines') }}"
+                    >
+                      <i class="fas fa-pen"></i>
+                    </a>
+
+                    {% if item.enabled %}
+                      <form
+                        action="{{ route('admin.i18n.disable', {locale: item.id}) }}"
+                        method="post"
+                        class="d-inline"
+                      >
+                        <input type="hidden" name="_token" value="{{ csrf_token() }}">
+                        <input type="hidden" name="_method" value="PUT">
+                        <button
+                          class="btn btn-xs btn-outline-warning"
+                          {% if not item.can_disable %}disabled title="{{ trans('admin.i18n.locales.cannot_disable', {name: item.name}) }}"{% else %}title="{{ trans('admin.i18n.locales.disable') }}"{% endif %}
+                        >
+                          <i class="fas fa-toggle-on"></i>
+                        </button>
+                      </form>
+                    {% else %}
+                      <form
+                        action="{{ route('admin.i18n.enable', {locale: item.id}) }}"
+                        method="post"
+                        class="d-inline"
+                      >
+                        <input type="hidden" name="_token" value="{{ csrf_token() }}">
+                        <input type="hidden" name="_method" value="PUT">
+                        <button class="btn btn-xs btn-outline-success" title="{{ trans('admin.i18n.locales.enable') }}">
+                          <i class="fas fa-toggle-off"></i>
+                        </button>
+                      </form>
+                    {% endif %}
+
+                    <form
+                      action="{{ route('admin.i18n.remove', {locale: item.id}) }}"
+                      method="post"
+                      class="d-inline"
+                      onsubmit="return confirm('{{ trans('admin.i18n.locales.confirm_remove', {name: item.name})|e('js') }}')"
+                    >
+                      <input type="hidden" name="_token" value="{{ csrf_token() }}">
+                      <input type="hidden" name="_method" value="DELETE">
+                      <button
+                        class="btn btn-xs btn-outline-danger"
+                        {% if not item.can_disable %}disabled title="{{ trans('admin.i18n.locales.cannot_remove', {name: item.name}) }}"{% else %}title="{{ trans('admin.i18n.locales.remove') }}"{% endif %}
+                      >
+                        <i class="fas fa-trash"></i>
+                      </button>
+                    </form>
+                  </td>
+                </tr>
+              {% else %}
+                <tr>
+                  <td colspan="5" class="text-center text-muted py-4">
+                    {{ trans('admin.i18n.locales.empty') }}
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card card-outline card-secondary">
+        <div class="card-header">
+          <h3 class="card-title">{{ trans('admin.i18n.locales.available_title') }}</h3>
+          <div class="card-tools">
+            <span class="badge badge-light">{{ available|length }}</span>
+          </div>
+        </div>
+        <div class="card-body p-0">
+          <table class="table table-sm mb-0">
+            <tbody>
+              {% for item in available %}
+                <tr>
+                  <td>{{ item.name }}</td>
+                  <td class="d-none d-sm-table-cell"><code>{{ item.short_name }}</code></td>
+                  <td style="width: 120px">
+                    <div class="progress progress-xs mt-2">
+                      <div class="progress-bar bg-success" style="width: {{ item.coverage }}%"></div>
+                    </div>
+                  </td>
+                  <td class="text-right">
+                    <form
+                      action="{{ route('admin.i18n.add', {locale: item.id}) }}"
+                      method="post"
+                      class="d-inline"
+                    >
+                      <input type="hidden" name="_token" value="{{ csrf_token() }}">
+                      <button class="btn btn-xs btn-outline-primary">
+                        <i class="fas fa-plus"></i> {{ trans('admin.i18n.locales.add') }}
+                      </button>
+                    </form>
+                  </td>
+                </tr>
+              {% else %}
+                <tr>
+                  <td class="text-center text-muted py-3">
+                    {{ trans('admin.i18n.locales.no_available') }}
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+
     <div class="col-lg-4">
-      <form action="{{ url('/admin/i18n') }}" method="post">
+      <form action="{{ route('admin.i18n.upload') }}" method="post" enctype="multipart/form-data">
         <div class="card card-primary">
           <div class="card-header">
-            <h3 class="card-title">{{ trans('admin.i18n.add') }}</h3>
+            <h3 class="card-title">{{ trans('admin.i18n.locales.upload_title') }}</h3>
           </div>
-          <div class="card-body p-0">
-            {% if errors.any %}
-              <div class="alert alert-danger m-3">
-                <i class="icon fas fa-exclamation-triangle"></i>
-                {{ errors.first }}
+          <div class="card-body">
+            <input type="hidden" name="_token" value="{{ csrf_token() }}">
+
+            <div class="form-group">
+              <label>{{ trans('admin.i18n.locales.upload_file') }}</label>
+              <div class="custom-file">
+                <input type="file" class="custom-file-input" name="file" accept=".zip" required>
+                <label class="custom-file-label">{{ trans('admin.i18n.locales.upload_choose') }}</label>
               </div>
-            {% elseif session_pull('success') %}
-              <div class="alert alert-success m-3">
-                <i class="icon fas fa-check"></i>
-                {{ trans('admin.i18n.added') }}
-              </div>
-            {% endif %}
-            {{ csrf_field() }}
-            <div class="container-fluid my-4 px-4">
-              <div class="row mb-3">
-                <div class="col-sm-3">{{ trans('admin.i18n.group') }}</div>
-                <div class="col-sm-9">
-                  <input type="text" class="form-control" name="group" required>
-                </div>
-              </div>
-              <div class="row my-3">
-                <div class="col-sm-3">{{ trans('admin.i18n.key') }}</div>
-                <div class="col-sm-9">
-                  <input type="text" class="form-control" name="key" required>
-                </div>
-              </div>
-              <div class="row mt-3">
-                <div class="col-sm-3">{{ trans('admin.i18n.text') }}</div>
-                <div class="col-sm-9">
-                  <input type="text" class="form-control" name="text" required>
-                </div>
-              </div>
+            </div>
+
+            <div class="form-group mb-0">
+              <label>{{ trans('admin.i18n.locales.upload_locale') }}</label>
+              <input type="text" class="form-control" name="locale" placeholder="ja_JP">
+              <small class="form-text text-muted">
+                {{ trans('admin.i18n.locales.upload_locale_hint') }}
+              </small>
             </div>
           </div>
           <div class="card-footer">
-            <input
-              type="submit"
-              value="{{ trans('general.submit') }}"
-              class="btn btn-primary"
-            >
+            <button class="btn btn-primary">
+              <i class="fas fa-upload"></i> {{ trans('admin.i18n.locales.upload') }}
+            </button>
           </div>
         </div>
       </form>
-      <a class="btn btn-block btn-outline-info" href="https://blessing.netlify.com/ui-text.html" target="_blank">
-        {{ trans('admin.i18n.tip') }}
-      </a>
+
+      <div class="callout callout-info">
+        <p class="mb-0">{{ trans('admin.i18n.locales.hint') }}</p>
+      </div>
     </div>
   </div>
 {% endblock %}

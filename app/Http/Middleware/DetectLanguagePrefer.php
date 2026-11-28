@@ -2,32 +2,32 @@
 
 namespace App\Http\Middleware;
 
+use App\Services\LocaleRegistry;
 use Illuminate\Http\Request;
-use Illuminate\Support\Arr;
 
 class DetectLanguagePrefer
 {
+    public function __construct(protected LocaleRegistry $registry)
+    {
+    }
+
     public function handle(Request $request, \Closure $next)
     {
-        $available = config('locales', []);
-
-        $locale = $request->input('lang')
+        $preferred = $request->input('lang')
             ?? $request->cookie('locale')
             ?? $request->getPreferredLanguage();
 
-        // Match a literal key, not a dot path. Arr::has() would resolve
-        // "zh_CN.name" to config('locales')['zh_CN']['name'] and accept it,
-        // which then breaks every page render (see #684).
-        if (is_string($locale) && array_key_exists($locale, $available)) {
-            $info = $available[$locale];
-            $alias = is_array($info) ? Arr::get($info, 'alias') : null;
-
-            if (is_string($alias) && array_key_exists($alias, $available)) {
-                $locale = $alias;
-            }
-        } else {
-            $locale = config('app.fallback_locale');
+        // "?lang[]=x" yields an array; resolve() takes a string only, so keep
+        // the type safe instead of leaking a TypeError as a 500.
+        if (!is_string($preferred)) {
+            $preferred = null;
         }
+
+        // resolve() follows aliases (zh-HK → zh_TW) and refuses anything the
+        // administrator has not enabled, which is what keeps an uninstalled or
+        // switched-off locale from being injected through ?lang= and breaking
+        // every later filemtime() call. See #684.
+        $locale = $this->registry->resolve($preferred) ?? $this->registry->fallback();
 
         app()->setLocale($locale);
 

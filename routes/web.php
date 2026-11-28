@@ -179,12 +179,23 @@ Route::prefix('admin')
             Route::get('list', 'ReportController@manage')->name('list');
         });
 
+        // Language management. The admin panel used to show a table of database
+        // translation overrides here and call it "i18n"; it now lists the
+        // language packs, and the overrides live under each language.
         Route::prefix('i18n')->name('i18n.')->group(function () {
-            Route::view('', 'admin.i18n')->name('view');
-            Route::get('list', 'TranslationsController@list')->name('list');
-            Route::post('', 'TranslationsController@create')->name('create');
-            Route::put('{line}', 'TranslationsController@update')->name('update');
-            Route::delete('{line}', 'TranslationsController@delete')->name('delete');
+            Route::get('', 'LocaleController@index')->name('view');
+            Route::post('upload', 'LocaleController@upload')->name('upload');
+            Route::post('{locale}', 'LocaleController@add')->name('add');
+            Route::put('{locale}/enable', 'LocaleController@enable')->name('enable');
+            Route::put('{locale}/disable', 'LocaleController@disable')->name('disable');
+            Route::delete('{locale}', 'LocaleController@remove')->name('remove');
+
+            Route::prefix('{locale}/lines')->name('lines.')->group(function () {
+                Route::get('', 'TranslationsController@index')->name('view');
+                Route::post('', 'TranslationsController@create')->name('create');
+                Route::put('{line}', 'TranslationsController@update')->name('update');
+                Route::delete('{line}', 'TranslationsController@delete')->name('delete');
+            });
         });
 
         Route::prefix('plugins')->name('plugins.')->group(function () {
