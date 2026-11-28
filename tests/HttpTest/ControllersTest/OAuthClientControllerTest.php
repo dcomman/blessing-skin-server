@@ -49,7 +49,7 @@ class OAuthClientControllerTest extends TestCase
             'redirect' => 'https://new.test/callback',
         ]);
 
-        $response->assertOk()
+        $response->assertCreated()
             ->assertJsonPath('name', 'New App')
             ->assertJsonPath('redirect', 'https://new.test/callback');
 

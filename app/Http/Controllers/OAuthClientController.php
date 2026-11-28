@@ -53,7 +53,7 @@ class OAuthClientController extends Controller
         );
 
         // The plain secret is only available on the instance that created it.
-        return response()->json($this->present($client, withSecret: true));
+        return response()->json($this->present($client, withSecret: true), 201);
     }
 
     /**
