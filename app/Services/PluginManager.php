@@ -68,6 +68,17 @@ class PluginManager
                     true
                 );
 
+                // A broken manifest (invalid JSON, or no usable "name" field)
+                // must not take the whole site down — skip the plugin and
+                // report it instead.
+                if (!is_array($manifest) || !isset($manifest['name']) || !is_string($manifest['name'])) {
+                    report(new \RuntimeException(
+                        "Skipping plugin at [$directory]: package.json is missing, unreadable or not a valid manifest."
+                    ));
+
+                    return;
+                }
+
                 $name = $manifest['name'];
                 if ($plugins->has($name)) {
                     throw new PrettyPageException(trans('errors.plugins.duplicate', ['dir1' => $plugins->get($name)->getPath(), 'dir2' => $directory]), 5);
@@ -83,7 +94,7 @@ class PluginManager
                 }
                 if ($this->enabled->has($name)) {
                     $plugin->setEnabled(true);
-                    if (Comparator::notEqualTo(
+                    if (isset($manifest['version']) && Comparator::notEqualTo(
                         $manifest['version'],
                         $this->enabled->get($name)['version']
                     )) {

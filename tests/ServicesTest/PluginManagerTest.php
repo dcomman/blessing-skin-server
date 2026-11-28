@@ -110,6 +110,99 @@ class PluginManagerTest extends TestCase
         resolve(PluginManager::class)->boot();
     }
 
+    public function testSkipBrokenManifest()
+    {
+        Event::fake();
+        app()->forgetInstance(PluginManager::class);
+
+        // A broken manifest must be reported, not thrown.
+        $this->instance(\Illuminate\Contracts\Debug\ExceptionHandler::class, \Mockery::mock(\Illuminate\Contracts\Debug\ExceptionHandler::class, function ($mock) {
+            $mock->shouldReceive('report')->twice();
+        }));
+
+        $this->mock(Option::class, function ($mock) {
+            $mock->shouldReceive('get')->with('plugins_enabled', '[]')->andReturn('[]');
+        });
+        $this->mock(Filesystem::class, function ($mock) {
+            $mock->shouldReceive('directories')
+                ->with(base_path('plugins'))
+                ->once()
+                ->andReturn(collect(['/broken', '/noname', '/good']));
+
+            foreach (['/broken', '/noname', '/good'] as $dir) {
+                $mock->shouldReceive('exists')
+                    ->with($dir.DIRECTORY_SEPARATOR.'package.json')
+                    ->once()
+                    ->andReturn(true);
+            }
+
+            $mock->shouldReceive('get')
+                ->with('/broken'.DIRECTORY_SEPARATOR.'package.json')
+                ->once()
+                ->andReturn('{ invalid json');
+
+            $mock->shouldReceive('get')
+                ->with('/noname'.DIRECTORY_SEPARATOR.'package.json')
+                ->once()
+                ->andReturn(json_encode(['version' => '1.0.0']));
+
+            $mock->shouldReceive('get')
+                ->with('/good'.DIRECTORY_SEPARATOR.'package.json')
+                ->once()
+                ->andReturn(json_encode(['name' => 'good', 'version' => '1.0.0']));
+        });
+
+        resolve(PluginManager::class)->boot();
+
+        $plugins = resolve(PluginManager::class)->all();
+        $this->assertCount(1, $plugins);
+        $this->assertEquals('good', $plugins->keys()->first());
+    }
+
+    public function testEnabledPluginWithMissingVersionDoesNotCrash()
+    {
+        Event::fake();
+        app()->forgetInstance(PluginManager::class);
+
+        $this->mock(Option::class, function ($mock) {
+            $mock->shouldReceive('get')
+                ->with('plugins_enabled', '[]')
+                ->andReturn(json_encode([['name' => 'mayaka', 'version' => '0.0.0']]));
+            // Without a version in the manifest there is no version change,
+            // so plugins_enabled must stay untouched.
+            $mock->shouldNotReceive('set');
+        });
+        $this->mock(Filesystem::class, function ($mock) {
+            $mock->shouldReceive('directories')
+                ->with(base_path('plugins'))
+                ->once()
+                ->andReturn(collect(['/mayaka']));
+
+            $mock->shouldReceive('exists')
+                ->with('/mayaka'.DIRECTORY_SEPARATOR.'package.json')
+                ->once()
+                ->andReturn(true);
+
+            $mock->shouldReceive('get')
+                ->with('/mayaka'.DIRECTORY_SEPARATOR.'package.json')
+                ->once()
+                ->andReturn(json_encode(['name' => 'mayaka']));
+
+            $mock->shouldReceive('exists')
+                ->with('/mayaka/vendor/autoload.php')
+                ->once()
+                ->andReturn(false);
+            $mock->shouldReceive('exists')
+                ->with('/mayaka/bootstrap.php')
+                ->once()
+                ->andReturn(false);
+        });
+
+        resolve(PluginManager::class)->boot();
+        Event::assertNotDispatched('plugin.versionChanged');
+        $this->assertTrue(resolve(PluginManager::class)->getEnabledPlugins()->has('mayaka'));
+    }
+
     public function testDetectVersionChanged()
     {
         Event::fake();
