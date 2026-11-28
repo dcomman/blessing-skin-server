@@ -48,12 +48,20 @@ jobs:
       - name: Check coding style
         run: |
           set +e
-          ./vendor/bin/php-cs-fixer fix --dry-run --diff --format=txt > /tmp/style.txt 2>&1
+          ./vendor/bin/php-cs-fixer fix --dry-run --diff --format=checkstyle > /tmp/style.xml
           rc=$?
-          cat /tmp/style.txt
-          grep -E '^[[:space:]]+[0-9]+\) ' /tmp/style.txt | sed -E 's/^[[:space:]]+[0-9]+\) //' | while IFS= read -r file; do
-            echo "::error file=${file}::php-cs-fixer wants changes in this file"
-          done
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          try:
+              root = ET.parse('/tmp/style.xml').getroot()
+          except Exception:
+              raise SystemExit(0)
+          for node in root:
+              path = node.get('name', '')
+              for err in node:
+                  print('::error file=%s,line=%s::%s' % (
+                      path, err.get('line', '0'), err.get('message', '')))
+          PY
           exit $rc
   php:
     name: PHP ${{ matrix.php }} Tests

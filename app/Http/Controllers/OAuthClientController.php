@@ -100,7 +100,7 @@ class OAuthClientController extends Controller
     {
         return $request->validate([
             'name' => ['required', 'string', 'max:255'],
-            'redirect' => ['required', 'string', 'max:2048', 'url:http,https'],
+            'redirect' => ['required', 'string', 'max:2048', 'url', 'starts_with:http://,https://'],
         ]);
     }
 
