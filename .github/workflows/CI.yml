@@ -48,12 +48,12 @@ jobs:
       - name: Check coding style
         run: |
           set +e
-          ./vendor/bin/php-cs-fixer fix --dry-run --diff --format=json > /tmp/style.json
+          ./vendor/bin/php-cs-fixer fix --dry-run --diff --format=txt > /tmp/style.txt 2>&1
           rc=$?
-          if [ -s /tmp/style.json ]; then
-            jq -r '.files[]? | "::error file=\(.name)::needs \(.appliedFixers | join(", "))"' /tmp/style.json
-            jq -r '.files[]? | "\(.name): \(.appliedFixers | join(", "))"' /tmp/style.json
-          fi
+          cat /tmp/style.txt
+          grep -E '^[[:space:]]+[0-9]+\) ' /tmp/style.txt | sed -E 's/^[[:space:]]+[0-9]+\) //' | while IFS= read -r file; do
+            echo "::error file=${file}::php-cs-fixer wants changes in this file"
+          done
           exit $rc
   php:
     name: PHP ${{ matrix.php }} Tests
@@ -89,7 +89,16 @@ jobs:
         run: composer install --no-progress --prefer-dist --optimize-autoloader
       - name: Run tests only
         if: matrix.php != '8.5'
-        run: ./vendor/bin/phpunit
+        run: |
+          set +e
+          ./vendor/bin/phpunit > /tmp/phpunit.txt 2>&1
+          rc=$?
+          if [ $rc -ne 0 ]; then
+            grep -E '^[0-9]+\) |^Tests: |^FAILURES|^ERRORS' -A2 /tmp/phpunit.txt | head -80 | while IFS= read -r line; do
+              echo "::error ::$line"
+            done
+          fi
+          exit $rc
       - name: Run tests with coverage report
         if: matrix.php == '8.5'
         run: ./vendor/bin/phpunit --coverage-clover=coverage.xml
