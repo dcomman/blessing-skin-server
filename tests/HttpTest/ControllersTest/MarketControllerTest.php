@@ -6,8 +6,10 @@ use App\Models\User;
 use App\Services\Plugin;
 use App\Services\PluginManager;
 use App\Services\Unzip;
+use App\Services\VendorMap;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
 
 class MarketControllerTest extends TestCase
 {
@@ -15,6 +17,13 @@ class MarketControllerTest extends TestCase
     {
         parent::setUp();
         $this->actingAs(User::factory()->superAdmin()->create());
+    }
+
+    protected function useVendorMap(array $map): void
+    {
+        $path = sys_get_temp_dir().'/vendor-map-'.uniqid().'.json';
+        file_put_contents($path, json_encode($map));
+        $this->app->instance(VendorMap::class, new VendorMap($path));
     }
 
     public function testDownload()
@@ -199,6 +208,157 @@ class MarketControllerTest extends TestCase
         $this->assertEquals([], $packages[1]['vendor']);
     }
 
+    public function testDownloadRejectsRegisteredVendorBeforeFetching()
+    {
+        $this->useVendorMap([
+            'bad' => ['1.0.0' => ['sha256' => 'abc', 'vendor' => ['illuminate/http']]],
+        ]);
+
+        $registryUrl = str_replace('{lang}', 'en', config('plugins.registry'));
+        Http::fake([
+            $registryUrl => Http::response([
+                'version' => 1,
+                'packages' => [[
+                    'name' => 'bad',
+                    'version' => '1.0.0',
+                    'dist' => ['url' => 'http://nowhere.test/p.zip', 'shasum' => 'x'],
+                ]],
+            ]),
+        ]);
+
+        $this->postJson('/admin/plugins/market/download', ['name' => 'bad'])
+            ->assertJson([
+                'code' => 1,
+                'message' => trans('admin.plugins.vendor.blocked', [
+                    'packages' => 'illuminate/http',
+                ]),
+            ]);
+
+        // The dist archive is never fetched for a pre-registered verdict.
+        Http::assertNotSent(function ($request) {
+            return str_contains($request->url(), 'nowhere.test/p.zip');
+        });
+    }
+
+    public function testDownloadWarnsWhenArchiveDiffersFromRegisteredRelease()
+    {
+        $this->useVendorMap([
+            'fake' => ['0.0.0' => ['sha256' => 'not-the-real-hash', 'vendor' => []]],
+        ]);
+
+        $registryUrl = str_replace('{lang}', 'en', config('plugins.registry'));
+        Http::fake([
+            $registryUrl => Http::response([
+                'version' => 1,
+                'packages' => [[
+                    'name' => 'fake',
+                    'version' => '0.0.0',
+                    'dist' => ['url' => 'http://nowhere.test/p.zip', 'shasum' => 'x'],
+                ]],
+            ]),
+            'http://nowhere.test/p.zip' => Http::response('archive-bytes', 200),
+        ]);
+        Log::spy();
+
+        $this->mock(Unzip::class, function ($mock) {
+            $mock->shouldReceive('frameworkPackagesInArchive')->andReturn([]);
+            $mock->shouldReceive('extract')->once();
+        });
+
+        // The scan gate is authoritative: a clean scan still installs,
+        // but the content mismatch is reported.
+        $this->postJson('/admin/plugins/market/download', ['name' => 'fake'])
+            ->assertJson(['code' => 0]);
+
+        Log::shouldHaveReceived('warning')->once()->with(
+            'Market archive differs from the registered release.',
+            \Mockery::on(function ($context) {
+                return ($context['expected'] ?? null) === 'not-the-real-hash'
+                    && isset($context['actual']);
+            })
+        );
+    }
+
+    public function testMarketDataExposesRegisteredFlagAndMapVendor()
+    {
+        $this->useVendorMap([
+            'good' => ['2.0.0' => ['sha256' => 'h', 'vendor' => []]],
+        ]);
+
+        $registryUrl = str_replace('{lang}', 'en', config('plugins.registry'));
+        $registry = [
+            'version' => 1,
+            'packages' => [
+                [
+                    'name' => 'unknown',
+                    'title' => 'Unknown',
+                    'version' => '9.9.9',
+                    'description' => '',
+                    'author' => '',
+                    'dist' => [],
+                    'require' => [],
+                ],
+                [
+                    'name' => 'good',
+                    'title' => 'Good',
+                    'version' => '2.0.0',
+                    'description' => '',
+                    'author' => '',
+                    'dist' => [],
+                    'require' => [],
+                ],
+            ],
+        ];
+
+        Http::fake([$registryUrl => Http::response($registry)]);
+
+        $this->mock(PluginManager::class, function ($mock) {
+            $mock->shouldReceive('get')->andReturn(null);
+            $mock->shouldReceive('getUnsatisfied')->atLeast()->once()->andReturn(collect());
+        });
+
+        $packages = $this->getJson('/admin/plugins/market/list')
+            ->assertOk()
+            ->json();
+        $this->assertFalse($packages[0]['registered']);
+        $this->assertEquals([], $packages[0]['vendor']);
+        $this->assertTrue($packages[1]['registered']);
+        $this->assertEquals([], $packages[1]['vendor']);
+    }
+
+    public function testMarketDataPrefersRuntimeScanOverCleanMapVerdict()
+    {
+        $this->useVendorMap([
+            'bad' => ['1.0.0' => ['sha256' => 'h', 'vendor' => []]],
+        ]);
+
+        $registryUrl = str_replace('{lang}', 'en', config('plugins.registry'));
+        Http::fake([$registryUrl => Http::response([
+            'version' => 1,
+            'packages' => [[
+                'name' => 'bad',
+                'title' => 'Bad',
+                'version' => '1.0.0',
+                'description' => '',
+                'author' => '',
+                'dist' => [],
+                'require' => [],
+            ]],
+        ])]);
+
+        Cache::forever('market-vendor:bad:1.0.0', ['illuminate/http']);
+
+        $this->mock(PluginManager::class, function ($mock) {
+            $mock->shouldReceive('get')->andReturn(null);
+            $mock->shouldReceive('getUnsatisfied')->atLeast()->once()->andReturn(collect());
+        });
+
+        $packages = $this->getJson('/admin/plugins/market/list')
+            ->assertOk()
+            ->json();
+        $this->assertEquals(['illuminate/http'], $packages[0]['vendor']);
+    }
+
     public function testMarketData()
     {
         $registry = [
@@ -256,6 +416,7 @@ class MarketControllerTest extends TestCase
                     'author',
                     'dist',
                     'vendor',
+                    'registered',
                     'dependencies',
                 ],
             ]);
@@ -273,6 +434,7 @@ class MarketControllerTest extends TestCase
                     'author',
                     'dist',
                     'vendor',
+                    'registered',
                     'dependencies',
                 ],
             ]);

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Services\Plugin;
 use App\Services\PluginManager;
 use App\Services\Unzip;
+use App\Services\VendorMap;
 use Composer\CaBundle\CaBundle;
 use Composer\Semver\Comparator;
 use Exception;
@@ -13,12 +14,13 @@ use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
 
 class MarketController extends Controller
 {
-    public function marketData(PluginManager $manager)
+    public function marketData(PluginManager $manager, VendorMap $vendorMap)
     {
-        $plugins = $this->fetch()->map(function ($item) use ($manager) {
+        $plugins = $this->fetch()->map(function ($item) use ($manager, $vendorMap) {
             $plugin = $manager->get($item['name']);
 
             if ($plugin) {
@@ -28,12 +30,19 @@ class MarketController extends Controller
                 $item['installed'] = false;
             }
 
-            // Vendor scan results recorded by previous download attempts
-            // (empty array = never scanned or scanned clean).
-            $item['vendor'] = Cache::get(
+            $registered = $vendorMap->for($item['name'], $item['version']);
+            $item['registered'] = $registered !== null;
+
+            // A verdict from the built-in vendor map (generated when the
+            // release was prepared) wins, unless a runtime scan of the
+            // downloaded archive has already flagged bundled components.
+            $cached = Cache::get(
                 $this->marketVendorCacheKey($item['name'], $item['version']),
                 []
             );
+            $item['vendor'] = is_array($cached) && $cached !== []
+                ? $cached
+                : ($registered['vendor'] ?? []);
 
             $requirements = Arr::get($item, 'require', []);
             unset($item['require']);
@@ -48,7 +57,7 @@ class MarketController extends Controller
         return $plugins;
     }
 
-    public function download(Request $request, PluginManager $manager, Unzip $unzip)
+    public function download(Request $request, PluginManager $manager, Unzip $unzip, VendorMap $vendorMap)
     {
         $name = $request->input('name');
         $plugins = $this->fetch();
@@ -76,6 +85,15 @@ class MarketController extends Controller
             ]), 1);
         }
 
+        // The built-in vendor map pins registered releases: a package known
+        // to bundle framework components is rejected before any download.
+        $registered = $vendorMap->for($name, $metadata['version']);
+        if ($registered !== null && ($registered['vendor'] ?? []) !== []) {
+            return json(trans('admin.plugins.vendor.blocked', [
+                'packages' => implode(', ', $registered['vendor']),
+            ]), 1);
+        }
+
         $path = tempnam(sys_get_temp_dir(), $name);
         $response = Http::withOptions([
             'sink' => $path,
@@ -83,6 +101,22 @@ class MarketController extends Controller
         ])->get($metadata['dist']['url']);
 
         if ($response->ok()) {
+            // Tamper check: the archive of a registered release should match
+            // the pinned content. A mismatch only warns — the scan below is
+            // the authoritative safety gate.
+            $sha = hash_file('sha256', $path);
+            if ($registered !== null
+                && isset($registered['sha256'])
+                && !hash_equals($registered['sha256'], $sha)
+            ) {
+                Log::warning('Market archive differs from the registered release.', [
+                    'name' => $name,
+                    'version' => $metadata['version'],
+                    'expected' => $registered['sha256'],
+                    'actual' => $sha,
+                ]);
+            }
+
             $packages = $unzip->frameworkPackagesInArchive($path);
             Cache::forever($this->marketVendorCacheKey($name, $metadata['version']), $packages);
             if ($packages !== []) {

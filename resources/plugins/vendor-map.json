@@ -1,0 +1,320 @@
+{
+    "204-for-unexisted-players": {
+        "0.1.4": {
+            "sha256": "c35455e80cf1ef6483dd7063d870f7cb329cb4de4a17d32644396b51eaae7b4c",
+            "vendor": []
+        }
+    },
+    "authme-integration": {
+        "2.4.3": {
+            "sha256": "4f5cd66cc55be367e69c2b05b61d44e3c8c383da77ebd19c1ad4e866398df062",
+            "vendor": []
+        }
+    },
+    "batch-import": {
+        "4.1.2": {
+            "sha256": "7ddd516aa57aa78929db77df1237d1779b88c5e3a4bfcdd4c9a9cb474c792161",
+            "vendor": []
+        }
+    },
+    "config-generator": {
+        "3.2.2": {
+            "sha256": "4097af14dd9ee914419f933103ec6f815373591484065576dc0d147a9a443e39",
+            "vendor": []
+        }
+    },
+    "disable-registration": {
+        "1.0.3": {
+            "sha256": "abe7174eaea4e988a417bc4f4bf3e444c24de54f132822bee0edc15667749889",
+            "vendor": []
+        }
+    },
+    "embedded-comment": {
+        "1.0.4": {
+            "sha256": "3383f56b72fe302549732f939375551d7f2f601535eb356511498441bdd75997",
+            "vendor": []
+        }
+    },
+    "eruda": {
+        "1.0.1": {
+            "sha256": "b7eb6bd484e9f24ad84eed347197006000a798e4a3a147763d4e65c74e31f427",
+            "vendor": []
+        }
+    },
+    "fast-login": {
+        "0.1.3": {
+            "sha256": "cf88ab720ef2da6aaf09bffee20febdc3e6834d84d0fb1bbffbd114635b79813",
+            "vendor": []
+        }
+    },
+    "fix-v4-update": {
+        "0.2.1": {
+            "sha256": "bd6b1ea3a1d578c8beffaee076bbdf3dda252114368dfc3fae179dd7689f64ed",
+            "vendor": []
+        }
+    },
+    "forum-integration": {
+        "4.1.1": {
+            "sha256": "f5b50de419b9955c89e619266f53b78dfdf6c0a8e4be1ee7bfd80c591c5c61b8",
+            "vendor": []
+        }
+    },
+    "google-adsense": {
+        "0.0.1": {
+            "sha256": "c9e605467f9c47710a6590b22d4307209eaa693d7d624bd73f5ed6bd591511f2",
+            "vendor": []
+        }
+    },
+    "gravatar": {
+        "0.1.3": {
+            "sha256": "2dfc38395cf6557d36e1ec6e7b7bc3cb2eae53d0e3db8ffbedbbae518e87bc35",
+            "vendor": []
+        }
+    },
+    "gtag-js": {
+        "0.1.2": {
+            "sha256": "d42f4e9809bfdfd18789a53df196284d4dbe8c94b369d853179cee9ff5f52a70",
+            "vendor": []
+        }
+    },
+    "hello-dolly": {
+        "1.3.0": {
+            "sha256": "a8358343d104b9df96643b2f55812ea26b82eed468549366552dfb2dfeced3d6",
+            "vendor": []
+        }
+    },
+    "hide-advanced-menu": {
+        "1.0.1": {
+            "sha256": "ee6ca1eb247f20d9e4c6872d199ea633ac6850aa05da4752b7f6921d1f4b9f21",
+            "vendor": []
+        }
+    },
+    "hitokoto": {
+        "1.3.0": {
+            "sha256": "2adbb14d71ef8687b19cc538df01f5392a6b1748cf22b30d3dcf2c2c82a25f6b",
+            "vendor": []
+        }
+    },
+    "insane-profile-cache": {
+        "4.0.3": {
+            "sha256": "5f765bf3bc09c36433c03387110a0436b350a1baeb5995b74828d103a2f91484",
+            "vendor": []
+        }
+    },
+    "insider": {
+        "1.0.2": {
+            "sha256": "6b43f4df5addfc086be3af62b5fb12d65a811e1d4daf3f6f250a5d8a25904a46",
+            "vendor": []
+        }
+    },
+    "invitation-codes": {
+        "3.1.2": {
+            "sha256": "f9560e2d1163cf64570df827c8d03378972fad093d6d7aad5a55a291c1645a4f",
+            "vendor": []
+        }
+    },
+    "legacy-api": {
+        "1.1.3": {
+            "sha256": "f3c851e7f033361925c025155d08b02651dc3699d5de26ad0dc69b6740f66fb3",
+            "vendor": []
+        }
+    },
+    "mojang-verification": {
+        "2.0.0": {
+            "sha256": "b62dccca268ec4dfa568e2810d3a836778d0ea4950dbd7b8137299f69f9f90d0",
+            "vendor": []
+        }
+    },
+    "oauth": {
+        "1.0.6": {
+            "sha256": "e2780842f9406eef4aa265fcbb26ca3369ee7d934796c0362542ca097d8a3414",
+            "vendor": [
+                "illuminate/contracts",
+                "illuminate/collections",
+                "illuminate/support",
+                "illuminate/session",
+                "illuminate/macroable",
+                "illuminate/http",
+                "illuminate/filesystem",
+                "laravel/socialite"
+            ]
+        }
+    },
+    "oauth-github": {
+        "0.2.5": {
+            "sha256": "9f9fd74565d94e14940cb80123ac9f105b5109dccaaa59b9c7ff4df7d44c9918",
+            "vendor": [
+                "illuminate/contracts",
+                "illuminate/collections",
+                "illuminate/support",
+                "illuminate/session",
+                "illuminate/macroable",
+                "illuminate/http",
+                "illuminate/filesystem",
+                "laravel/socialite"
+            ]
+        }
+    },
+    "oauth-google": {
+        "0.1.5": {
+            "sha256": "661d0ec2812d05c1e1e261a41472aac388c8d7815dbc365b7d2259001745bc0d",
+            "vendor": [
+                "laravel/socialite",
+                "illuminate/session",
+                "illuminate/contracts",
+                "illuminate/macroable",
+                "illuminate/support",
+                "illuminate/collections",
+                "illuminate/http",
+                "illuminate/conditionable",
+                "illuminate/filesystem"
+            ]
+        }
+    },
+    "oauth-littleskin": {
+        "0.2.6": {
+            "sha256": "af34e8de9587a733a8e6f7e0de2822081f5c47d4d99b9271dcd6219bd574c2a2",
+            "vendor": [
+                "illuminate/contracts",
+                "illuminate/http",
+                "illuminate/filesystem",
+                "illuminate/support",
+                "illuminate/session",
+                "illuminate/macroable",
+                "illuminate/collections",
+                "laravel/socialite"
+            ]
+        }
+    },
+    "oauth-microsoft-live": {
+        "0.2.6": {
+            "sha256": "aea23c5f4294cf068a4f73c59f1402420c2ac291a7b276a9abda94efead310fe",
+            "vendor": [
+                "illuminate/contracts",
+                "illuminate/collections",
+                "illuminate/support",
+                "illuminate/session",
+                "illuminate/macroable",
+                "illuminate/http",
+                "illuminate/filesystem",
+                "laravel/socialite"
+            ]
+        }
+    },
+    "password-algorithm-transition": {
+        "2.2.1": {
+            "sha256": "d80ace621393f0e21be22269818590c87187ce018d4aada8279b73ea44df5bfa",
+            "vendor": []
+        }
+    },
+    "pray-for-kyoto-animation": {
+        "1.0.3": {
+            "sha256": "c678392663fba7a24b17c2cc24a97d2c4fad2c1eec13ed1497d3c3c3558ead7f",
+            "vendor": []
+        }
+    },
+    "predis": {
+        "1.0.1": {
+            "sha256": "fa95b3b0b512987dc676bc01e19173f8274ab3c4ea9def82c4dbee3bf39a805f",
+            "vendor": []
+        }
+    },
+    "purge-azure-global-cdn": {
+        "1.1.2": {
+            "sha256": "d089c75c0c72811b6e652d6f4faf4facf2cfd332bf7ff9a2605573748aa578d7",
+            "vendor": []
+        }
+    },
+    "refresh-ali-cdn": {
+        "1.0.1": {
+            "sha256": "5de9f1e99dd4c1cbb928fbd38bf1766511c9505a08e5d0f9153f842c519404a0",
+            "vendor": []
+        }
+    },
+    "refresh-qcloud-cdn": {
+        "2.1.3": {
+            "sha256": "c23332faa5690069981197e7590a8b4ad1a46a511f49272d80be6557900cfe87",
+            "vendor": []
+        }
+    },
+    "remote-addr": {
+        "0.1.1": {
+            "sha256": "c9d89e26c01f6f8a7e2ebe6c3e09774a53e588f515b2e090cef779e36d302248",
+            "vendor": []
+        }
+    },
+    "restricted-email-domains": {
+        "0.3.0": {
+            "sha256": "5c4127426207296b7f467a832146d2d6e1750b98bd83363a462d7e5c00584be6",
+            "vendor": []
+        }
+    },
+    "share-registration-link": {
+        "2.0.2": {
+            "sha256": "8b439b792d57a6cd412152ebc3ef01114fa7053f2a6c02a64da3834970df9d5f",
+            "vendor": []
+        }
+    },
+    "single-player-limit": {
+        "3.0.4": {
+            "sha256": "2e088e9356d3187e302e61216b610ce7d3e4dcef46f422d8e9102625c6a92d12",
+            "vendor": []
+        }
+    },
+    "texture-description": {
+        "1.3.2": {
+            "sha256": "fd7bbc1f7f500f4d8465d799aebe23941d0b8a99d0ca31744f987e1f345ff26b",
+            "vendor": []
+        }
+    },
+    "texture-type-cast": {
+        "0.4.0": {
+            "sha256": "dabc31d2ba34f18f85086bbf9ae60f87e39201282524e50d4d3bc704ed077b4c",
+            "vendor": []
+        }
+    },
+    "textures-aliyun-oss": {
+        "2.0.6": {
+            "sha256": "12984fd4bcfd9d9e8c1ff88b9ac6f704a175443f8c6f68b85379538bc7ba26b2",
+            "vendor": []
+        }
+    },
+    "textures-qcloud-cos": {
+        "2.0.5": {
+            "sha256": "bf1409dfb0b350acaf85fd4a6aaa9c724cf1a340d99b92c924c1c33a85497ad0",
+            "vendor": []
+        }
+    },
+    "textures-qiniu-storage": {
+        "2.0.5": {
+            "sha256": "ef8792e456eebb0f335430733d5cf798870e8117532dbeb71821ffa822d6d5d6",
+            "vendor": []
+        }
+    },
+    "trust-proxies": {
+        "0.1.3": {
+            "sha256": "8220d36b4095cbef094037de4a488f798bead12e81fe0426ec985980c42c9d8f",
+            "vendor": [
+                "illuminate/contracts"
+            ]
+        }
+    },
+    "usm-api": {
+        "1.2.3": {
+            "sha256": "4e8866efdedb1759100d9b356c2b5e19b5d0d425f1fa11a7afa32f2fd7b30757",
+            "vendor": []
+        }
+    },
+    "yggdrasil-api": {
+        "5.2.1": {
+            "sha256": "3be3f8ab3998cdafcacaafd919afa37f9d73e1337fb88f156f275e7896cc61aa",
+            "vendor": []
+        }
+    },
+    "yggdrasil-connect": {
+        "6.2.0": {
+            "sha256": "977fd49053325a12fe5995aada7bb9c637e70e02e01bddfb9f0c8b478ee57f0b",
+            "vendor": []
+        }
+    }
+}

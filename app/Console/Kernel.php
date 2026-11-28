@@ -9,6 +9,7 @@ class Kernel extends ConsoleKernel
     protected $commands = [
         \Laravel\Passport\Console\KeysCommand::class,
         Commands\BsInstallCommand::class,
+        Commands\GenerateVendorMap::class,
         Commands\OptionsCacheCommand::class,
         Commands\PluginDisableCommand::class,
         Commands\PluginEnableCommand::class,
