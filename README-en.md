@@ -24,7 +24,9 @@ It is an open-source project written in PHP, which means you can deploy it freel
 |---|---|---|---|---|
 | `6.0.3` | Laravel 10 | `^8.1` | MySQL / SQLite | Security-fix-only release |
 | `7.0.0` | Laravel 13.44.1 | `^8.3` | MySQL 8.4 / SQLite | First Laravel 13 release; the OAuth client page is broken (fixed in 7.0.1) |
-| **`7.0.1`** | **Laravel 13.44.1** | **`^8.3`** | MySQL 8.4 / SQLite | **Current mainline**: restores OAuth client management, fixes fresh-install schema conflict and legacy client secret validation |
+| **`7.0.1`** | **Laravel 13.44.1** | **`^8.3`** | MySQL 8.4 / SQLite | Restores OAuth client management, fixes fresh-install schema conflict and legacy client secret validation |
+| `7.0.2` | Laravel 13.44.1 | `^8.3` | MySQL 8.4 / SQLite | Clamps the like counter to 0 (no more 500 on MySQL unsigned columns), `POST /oauth/clients` back to 201, ships `server.php` |
+| **`7.1.0`** | **Laravel 13.44.1** | **`^8.3`** | MySQL 8.4 / SQLite | **Current mainline**: reports its real version (7.1.0) instead of 6.0.2, restores i18n on the OAuth consent page, guards language-key parity |
 
 ## Features
 
