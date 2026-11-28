@@ -10,7 +10,7 @@ use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
-use Intervention\Image\Facades\Image;
+use App\Services\ImageCompat;
 
 class TextureController extends Controller
 {
@@ -72,8 +72,9 @@ class TextureController extends Controller
                 $lastModified = $disk->lastModified($hash);
 
                 // TODO: refactor
-                return \Intervention\Image\ImageManagerStatic::configure(['driver' => 'gd'])->make($image)
-                    ->response($usePNG ? 'png' : 'webp', 100)
+                $fmt = $usePNG ? 'png' : 'webp';
+                return response(ImageCompat::encodeBytes(ImageCompat::makeGd($image), $fmt), 200)
+                    ->header('Content-Type', ImageCompat::mediaType($fmt))
                     ->setLastModified(Carbon::createFromTimestamp($lastModified));
             }
         );
@@ -147,9 +148,11 @@ class TextureController extends Controller
         $disk = Storage::disk('textures');
         if (is_null($texture) || $disk->missing($texture->hash)) {
             // TODO: refactor
-            return \Intervention\Image\ImageManagerStatic::configure(['driver' => 'gd'])->make(resource_path("misc/textures/avatar$mode.png"))
-                ->resize($size, $size)
-                ->response($usePNG ? 'png' : 'webp', 100);
+            $fmt = $usePNG ? 'png' : 'webp';
+            return response(ImageCompat::encodeBytes(
+                ImageCompat::makeGd(resource_path("misc/textures/avatar$mode.png"))->resize($size, $size),
+                $fmt
+            ), 200)->header('Content-Type', ImageCompat::mediaType($fmt));
         }
 
         $hash = $texture->hash;
@@ -168,9 +171,11 @@ class TextureController extends Controller
                 $lastModified = Carbon::createFromTimestamp($disk->lastModified($hash));
 
                 // TODO: refactor
-                return \Intervention\Image\ImageManagerStatic::configure(['driver' => 'gd'])->make($image)
-                    ->resize($size, $size)
-                    ->response($usePNG ? 'png' : 'webp', 100)
+                $fmt = $usePNG ? 'png' : 'webp';
+                return response(ImageCompat::encodeBytes(
+                    ImageCompat::makeGd($image)->resize($size, $size), $fmt
+                ), 200)
+                    ->header('Content-Type', ImageCompat::mediaType($fmt))
                     ->setLastModified($lastModified);
             }
         );

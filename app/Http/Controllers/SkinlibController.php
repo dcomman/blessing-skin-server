@@ -15,7 +15,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
-use Intervention\Image\Facades\Image;
+use App\Services\ImageCompat;
 use League\CommonMark\GithubFlavoredMarkdownConverter;
 
 class SkinlibController extends Controller
@@ -264,16 +264,16 @@ class SkinlibController extends Controller
             }
         }
 
-        $image = Image::make($file);
-        $imagick = $image->getCore();
+        $image = ImageCompat::makeImagick($file);
+        $imagick = $image->core()->native();
         $imagick->setOption('png:compression-filter', '0');
         $imagick->setOption('png:compression-level', '9');
         $imagick->setOption('png:compression-strategy', '0');
         $imagick->setOption('png:exclude-chunk', 'all');
         $imagick->stripImage();
-        $sanitized = $image->encode('png')->getEncoded();
+        $sanitized = ImageCompat::encodeBytes($image, 'png');
 
-        $hash = hash('sha256', $image->encoded);
+        $hash = hash('sha256', $sanitized);
         $hash = $filter->apply('uploaded_texture_hash', $hash, [$image]);
 
         /** @var User */
