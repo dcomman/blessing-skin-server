@@ -41,7 +41,7 @@ return [
     |
     */
 
-    'name' => env('APP_NAME', 'blessing_skin'),
+    'name' => env('APP_NAME', 'MCSS NEXT'),
 
     /*
     |--------------------------------------------------------------------------

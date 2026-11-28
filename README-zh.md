@@ -11,6 +11,10 @@
 <a href="https://discord.com/invite/QAsyEyt"><img alt="Discord" src="https://discord.com/api/guilds/761226550921658380/widget.png"></a>
 </p>
 
+> **MCSS NEXT** 是 [Blessing Skin Server](https://github.com/bs-community/blessing-skin-server) 6.0.3 的衍生版本（fork），
+> 保留上游 MIT 许可与版权声明，并在其上完成安全修复（#685 / #676）与 Laravel 13 / PHP 8.3–8.5 升级。
+> 升级步骤见 [UPGRADE-7.0.0.md](./UPGRADE-7.0.0.md)；本文档其余内容沿用上游。
+
 优雅的开源 Minecraft 皮肤站，现在，回应您的等待。
 
 Blessing Skin 是一款能让您上传、管理和分享您的 Minecraft 皮肤和披风的 Web 应用程序。与修改游戏材质包不同的是，所有人都能在游戏中看到各自的皮肤和披风（当然，前提是玩家们要使用同一个皮肤站）。

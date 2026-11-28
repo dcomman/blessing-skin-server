@@ -2,7 +2,7 @@
 
 return [
     'site_url' => '',
-    'site_name' => 'Blessing Skin',
+    'site_name' => 'MCSS NEXT',
     'site_description' => 'Open-source PHP Minecraft Skin Hosting Service',
     'register_with_player_name' => 'true',
     'require_verification' => 'false',
