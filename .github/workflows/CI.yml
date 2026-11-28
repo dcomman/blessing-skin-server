@@ -1,5 +1,7 @@
 name: CI
 
+# Fork note: upgrade/* and security/* are covered so release branches get verified.
+
 on:
   push:
     branches:
