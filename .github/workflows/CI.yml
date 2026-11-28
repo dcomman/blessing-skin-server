@@ -102,9 +102,14 @@ jobs:
           ./vendor/bin/phpunit > /tmp/phpunit.txt 2>&1
           rc=$?
           if [ $rc -ne 0 ]; then
-            grep -E '^[0-9]+\) |^Tests: |^FAILURES|^ERRORS' -A2 /tmp/phpunit.txt | head -80 | while IFS= read -r line; do
-              echo "::error ::$line"
-            done
+            python3 - <<'PY'
+          import re
+          raw = open('/tmp/phpunit.txt', encoding='utf-8', errors='replace').read()
+          m = re.search(r'(?m)^\d+\) ', raw)
+          block = (raw[m.start():][:12000] if m else raw[-12000:])
+          msg = (block + '\n--- tail ---\n' + raw[-1500:]).replace('%', '%25').replace('\r', '').replace('\n', '%0A')
+          print('::error title=phpunit::' + msg)
+          PY
           fi
           exit $rc
       - name: Run tests with coverage report
@@ -154,7 +159,21 @@ jobs:
       - name: Install Composer dependencies
         run: composer install --no-progress --prefer-dist --optimize-autoloader
       - name: Run tests on MySQL
-        run: ./vendor/bin/phpunit -c phpunit.mysql.xml
+        run: |
+          set +e
+          ./vendor/bin/phpunit -c phpunit.mysql.xml > /tmp/phpunit-mysql.txt 2>&1
+          rc=$?
+          if [ $rc -ne 0 ]; then
+            python3 - <<'PY'
+          import re
+          raw = open('/tmp/phpunit-mysql.txt', encoding='utf-8', errors='replace').read()
+          m = re.search(r'(?m)^\d+\) ', raw)
+          block = (raw[m.start():][:12000] if m else raw[-12000:])
+          msg = (block + '\n--- tail ---\n' + raw[-1500:]).replace('%', '%25').replace('\r', '').replace('\n', '%0A')
+          print('::error title=phpunit-mysql::' + msg)
+          PY
+          fi
+          exit $rc
   lint:
     name: Frontend Linting
     runs-on: ubuntu-latest
