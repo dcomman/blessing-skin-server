@@ -54,8 +54,14 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          args=(--title "$GITHUB_REF_NAME" --generate-notes)
+          # Prefer a versioned upgrade guide as the release body; fall back to
+          # GitHub's generated notes when this tag has none.
+          notes=(--generate-notes)
+          if [ -f "UPGRADE-${GITHUB_REF_NAME}.md" ]; then
+            notes=(--notes-file "UPGRADE-${GITHUB_REF_NAME}.md")
+          fi
+          flags=(--title "$GITHUB_REF_NAME" "${notes[@]}")
           case "$GITHUB_REF_NAME" in
-            *alpha*|*beta*|*rc*) args+=(--prerelease) ;;
+            *alpha*|*beta*|*rc*) flags+=(--prerelease) ;;
           esac
-          gh release create "$GITHUB_REF_NAME" "mcss-next-${GITHUB_REF_NAME}.zip" "${args[@]}"
+          gh release create "$GITHUB_REF_NAME" "mcss-next-${GITHUB_REF_NAME}.zip" "${flags[@]}"
