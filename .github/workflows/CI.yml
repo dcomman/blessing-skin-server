@@ -1,13 +1,13 @@
 name: CI
 
-# Fork note: upgrade/* and security/* are covered so release branches get verified.
-
+# Fork note: upgrade/*, security/* and release/* are covered so release branches get verified.
 on:
   push:
     branches:
       - dev
       - 'upgrade/**'
       - 'security/**'
+      - 'release/**'
     paths-ignore:
       - 'resources/lang/**'
       - '**.md'
@@ -15,6 +15,7 @@ on:
     branches:
       - dev
       - 'upgrade/**'
+      - 'release/**'
     paths-ignore:
       - 'resources/lang/**'
       - '**.md'
