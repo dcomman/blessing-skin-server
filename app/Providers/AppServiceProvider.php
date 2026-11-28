@@ -5,9 +5,11 @@ namespace App\Providers;
 use App\Services;
 use Illuminate\Http\Request;
 use Illuminate\Pagination\Paginator;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 use Laravel\Passport\Passport;
+use Throwable;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -22,12 +24,12 @@ class AppServiceProvider extends ServiceProvider
     {
         Paginator::useBootstrap();
 
-        // Passport 13 defaults to UUID client IDs, but the published (Passport 11 era)
-        // oauth_clients migration declares a big integer primary key and existing 6.0.x
-        // installs already hold integer client IDs. Keep integer IDs unless explicitly
-        // opted into UUIDs, otherwise creating an OAuth client fails with a datatype
-        // mismatch (SQLSTATE 20 on SQLite / 1366 on MySQL).
-        Passport::$clientUuids = (bool) config('passport.client_uuids', false);
+        // Installations upgraded from 6.0.x still carry the Passport 11 era
+        // oauth_clients table (big integer ID), while fresh installs are created by
+        // Passport 13's own migrations (UUID ID). Both shapes are supported by the
+        // client repository, but the client model must know which key type to
+        // generate, otherwise inserts fail with a datatype mismatch.
+        Passport::$clientUuids = $this->usesUuidClientIds();
 
         // Passport 13 ships no bundled consent view; the AuthorizationController resolves
         // Laravel\Passport\Contracts\AuthorizationViewResponse from the container, so the
@@ -35,6 +37,32 @@ class AppServiceProvider extends ServiceProvider
         Passport::authorizationView('oauth.authorize');
 
         $this->configureUrlGenerator($request);
+    }
+
+    /**
+     * Whether the oauth_clients table stores client IDs as UUIDs.
+     *
+     * Falls back to config('passport.client_uuids') when the table is absent,
+     * which happens before migrations run (fresh installs, test bootstrap).
+     */
+    protected function usesUuidClientIds(): bool
+    {
+        $default = (bool) config('passport.client_uuids', true);
+
+        try {
+            $schema = Schema::connection(config('passport.connection'));
+
+            if (!$schema->hasTable('oauth_clients')) {
+                return $default;
+            }
+
+            return !str_contains(
+                strtolower($schema->getColumnType('oauth_clients', 'id')),
+                'int',
+            );
+        } catch (Throwable) {
+            return $default;
+        }
     }
 
     /**

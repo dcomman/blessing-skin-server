@@ -114,13 +114,12 @@ class SetupController extends Controller
 
         $artisan->call('passport:keys', ['--no-interaction' => true]);
 
-        // Create tables
+        // Create tables. The bundled oauth migrations mirror Passport 13's own, so
+        // running the vendor copies as well only shadowed the app's files and left
+        // fresh installs with a schema that disagreed with passport.client_uuids.
         $artisan->call('migrate', [
             '--force' => true,
-            '--path' => [
-                'database/migrations',
-                'vendor/laravel/passport/database/migrations',
-            ],
+            '--path' => ['database/migrations'],
         ]);
 
         $siteUrl = url('/');

@@ -133,10 +133,7 @@ class SetupControllerTest extends TestCase
             $spy->shouldReceive('call')
                 ->with('migrate', [
                     '--force' => true,
-                    '--path' => [
-                        'database/migrations',
-                        'vendor/laravel/passport/database/migrations',
-                    ],
+                    '--path' => ['database/migrations'],
                 ])
                 ->once();
         });
