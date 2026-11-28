@@ -327,9 +327,9 @@ class ClosetControllerTest extends TestCase
         Event::fake();
         $user = User::factory()->create();
         $uploader = User::factory()->create(['score' => 5]);
-        // This test removes the texture twice, so `likes` must start at 2 or more:
-        // the column is unsigned, and MySQL rejects the resulting -1.
-        $texture = Texture::factory()->create(['uploader' => $uploader->uid, 'likes' => rand(2, 10)]);
+        // `likes` starts at 2 so both removals below stay in range: the column
+        // is unsigned, and MySQL rejects a negative value outright.
+        $texture = Texture::factory()->create(['uploader' => $uploader->uid, 'likes' => 2]);
         $likes = $texture->likes;
 
         // rename a not-existed texture
@@ -404,6 +404,27 @@ class ClosetControllerTest extends TestCase
             ->assertJson(['code' => 0]);
         $this->assertEquals($likes - 1, Texture::find($texture->tid)->likes);
         $this->assertEquals($score, $user->score);
+        $this->assertEquals(0, $user->closet()->count());
+    }
+
+    public function testRemoveKeepsLikeCounterAtZero()
+    {
+        Event::fake();
+        option(['return_score' => false, 'score_award_per_like' => 0]);
+
+        $user = User::factory()->create();
+        $uploader = User::factory()->create(['score' => 0]);
+        $texture = Texture::factory()->create(['uploader' => $uploader->uid, 'likes' => 0]);
+
+        $user->closet()->attach($texture->tid, ['item_name' => 'name']);
+
+        // A stale counter must not decrement below zero: the column is
+        // unsigned, and MySQL would abort the request instead of clamping.
+        $this->actingAs($user)
+            ->deleteJson(route('user.closet.remove', ['tid' => $texture->tid]))
+            ->assertJson(['code' => 0]);
+
+        $this->assertEquals(0, Texture::find($texture->tid)->likes);
         $this->assertEquals(0, $user->closet()->count());
     }
 }
