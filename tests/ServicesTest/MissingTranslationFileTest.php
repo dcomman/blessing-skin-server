@@ -4,7 +4,7 @@ namespace Tests;
 
 use App\Services\Translations\Yaml;
 
-class YamlTest extends TestCase
+class MissingTranslationFileTest extends TestCase
 {
     // #685: missing locale file must return [] instead of throwing
     public function testMissingFileReturnsEmptyArray()

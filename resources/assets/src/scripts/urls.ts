@@ -25,7 +25,7 @@ export default {
     logout: () => '/auth/logout' as const,
     register: () => '/auth/register' as const,
     reset: (uid: number) => `/auth/reset/${uid}`,
-    verify: (uid: number) => `/auth/verify/${uid}`,
+    verify: (uid: number, hash: string) => `/auth/verify/${uid}/${hash}`,
   },
   skinlib: {
     home: () => '/skinlib' as const,

@@ -11,23 +11,19 @@ class EmailVerificationHardeningTest extends TestCase
 {
     use DatabaseTransactions;
 
-    protected function setUp(): void
-    {
-        parent::setUp();
-        // The signature guard in AuthController::verify() sits behind this
-        // option; the default is false, which would render a 200 notice page.
-        option(['require_verification' => true]);
-    }
-
     protected function tearDown(): void
     {
         Carbon::setTestNow();
+        // Restore the default so this class never leaks state into
+        // AuthControllerTest::testVerify (which asserts the disabled branch).
+        option(['require_verification' => 'false']);
         parent::tearDown();
     }
 
     // R6: a signed link expires after one hour
     public function testSignedLinkExpiresAfterOneHour()
     {
+        option(['require_verification' => true]);
         $user = User::factory()->create(['verified' => false]);
         $url = URL::temporarySignedRoute(
             'auth.verify', Carbon::now()->addHour(),
@@ -41,6 +37,7 @@ class EmailVerificationHardeningTest extends TestCase
     // R7: tampering with the hash segment invalidates the link
     public function testTamperedHashIsForbidden()
     {
+        option(['require_verification' => true]);
         $user = User::factory()->create(['verified' => false]);
         $url = URL::temporarySignedRoute(
             'auth.verify', Carbon::now()->addHour(),
@@ -55,6 +52,7 @@ class EmailVerificationHardeningTest extends TestCase
     // R8: changing the email invalidates an already-issued link
     public function testChangedEmailInvalidatesOldLink()
     {
+        option(['require_verification' => true]);
         $user = User::factory()->create(['verified' => false]);
         $url = URL::temporarySignedRoute(
             'auth.verify', Carbon::now()->addHour(),
