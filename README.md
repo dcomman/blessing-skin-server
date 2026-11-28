@@ -10,7 +10,7 @@
 
 > **MCSS NEXT** 是 [Blessing Skin Server](https://github.com/bs-community/blessing-skin-server) **6.0.3** 的衍生版（fork）：保留上游 MIT 许可与版权署名，并在其上完成两项安全修复（[#685](https://github.com/bs-community/blessing-skin-server/pull/685) / [#676](https://github.com/bs-community/blessing-skin-server/pull/676)）与 **Laravel 13 / PHP 8.3–8.5** 升级。
 >
-> **从 6.0.x 升级前请先读 [UPGRADE-7.0.0.md](./UPGRADE-7.0.0.md)** —— 破坏性变更、迁移步骤与回滚方式都在那里。已在 **7.0.0** 上的站升级到 **7.0.1** 只需替换代码并跑一次 `php artisan migrate`，见 [UPGRADE-7.0.1.md](./UPGRADE-7.0.1.md)。
+> **从 6.0.x 升级前请先读 [UPGRADE-7.0.0.md](./UPGRADE-7.0.0.md)** —— 破坏性变更、迁移步骤与回滚方式都在那里。已在 **7.0.x** 上的站升级到 **7.1.0** 只需替换代码、清缓存并跑一次 `php artisan update`，见 [UPGRADE-7.1.0.md](./UPGRADE-7.1.0.md)。
 
 优雅的开源 Minecraft 皮肤站，现在，回应您的等待。
 

@@ -10,7 +10,7 @@
 
 > **MCSS NEXT** is a fork of [Blessing Skin Server](https://github.com/bs-community/blessing-skin-server) **6.0.3**: it keeps the upstream MIT license and copyright, and adds two security fixes ([#685](https://github.com/bs-community/blessing-skin-server/pull/685) / [#676](https://github.com/bs-community/blessing-skin-server/pull/676)) plus an upgrade to **Laravel 13 / PHP 8.3–8.5**.
 >
-> **Read [UPGRADE-7.0.0.md](./UPGRADE-7.0.0.md) before upgrading from 6.0.x** — breaking changes, migration steps and rollback are documented there. Sites already on **7.0.0** only need to replace the code and run `php artisan migrate` once to reach **7.0.1**; see [UPGRADE-7.0.1.md](./UPGRADE-7.0.1.md).
+> **Read [UPGRADE-7.0.0.md](./UPGRADE-7.0.0.md) before upgrading from 6.0.x** — breaking changes, migration steps and rollback are documented there. Sites already on **7.0.x** only need to replace the code, clear caches and run `php artisan update` once to reach **7.1.0**; see [UPGRADE-7.1.0.md](./UPGRADE-7.1.0.md).
 
 Puzzled by losing your custom skins in Minecraft servers running in offline mode? Now you can easily get them back with the help of Blessing Skin.
 
