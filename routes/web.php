@@ -92,6 +92,17 @@ Route::prefix('user')
         Route::view('oauth/manage', 'user.oauth')->middleware('verified');
     });
 
+// Passport 13 dropped these endpoints; the manage page above still speaks them.
+Route::prefix('oauth/clients')
+    ->name('oauth.clients.')
+    ->middleware(['authorize', 'verified'])
+    ->group(function () {
+        Route::get('', 'OAuthClientController@index')->name('index');
+        Route::post('', 'OAuthClientController@store')->name('store');
+        Route::put('{client}', 'OAuthClientController@update')->name('update');
+        Route::delete('{client}', 'OAuthClientController@destroy')->name('destroy');
+    });
+
 Route::prefix('texture')->name('texture.')->group(function () {
     Route::get('{texture}', 'SkinlibController@info')->name('info');
     Route::middleware(['authorize', 'verified'])->group(function () {

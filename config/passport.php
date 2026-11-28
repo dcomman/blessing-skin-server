@@ -35,13 +35,14 @@ return [
     | Client UUIDs
     |--------------------------------------------------------------------------
     |
-    | By default, Passport uses auto-incrementing primary keys when assigning
-    | IDs to clients. However, if Passport is installed using the provided
-    | --uuids switch, this will be set to "true" and UUIDs will be used.
+    | By default, Passport uses UUID primary keys when assigning IDs to clients.
+    | Installations upgraded from 6.0.x keep the legacy big integer key and the
+    | application detects it at runtime (see AppServiceProvider), so this value
+    | only acts as the fallback used before the oauth_clients table exists.
     |
     */
 
-    'client_uuids' => false,
+    'client_uuids' => true,
 
     /*
     |--------------------------------------------------------------------------

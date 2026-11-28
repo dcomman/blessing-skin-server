@@ -10,7 +10,7 @@
 
 > **MCSS NEXT** is a fork of [Blessing Skin Server](https://github.com/bs-community/blessing-skin-server) **6.0.3**: it keeps the upstream MIT license and copyright, and adds two security fixes ([#685](https://github.com/bs-community/blessing-skin-server/pull/685) / [#676](https://github.com/bs-community/blessing-skin-server/pull/676)) plus an upgrade to **Laravel 13 / PHP 8.3–8.5**.
 >
-> **Read [UPGRADE-7.0.0.md](./UPGRADE-7.0.0.md) before upgrading from 6.0.x** — breaking changes, migration steps and rollback are documented there.
+> **Read [UPGRADE-7.0.0.md](./UPGRADE-7.0.0.md) before upgrading from 6.0.x** — breaking changes, migration steps and rollback are documented there. Sites already on **7.0.0** only need to replace the code and run `php artisan migrate` once to reach **7.0.1**; see [UPGRADE-7.0.1.md](./UPGRADE-7.0.1.md).
 
 Puzzled by losing your custom skins in Minecraft servers running in offline mode? Now you can easily get them back with the help of Blessing Skin.
 
@@ -23,7 +23,8 @@ It is an open-source project written in PHP, which means you can deploy it freel
 | Version | Framework | PHP | Database | Notes |
 |---|---|---|---|---|
 | `6.0.3` | Laravel 10 | `^8.1` | MySQL / SQLite | Security-fix-only release |
-| **`7.0.0`** | **Laravel 13.44.1** | **`^8.3`** | MySQL 8.4 / SQLite | Current mainline (CI runs the full suite on 8.4 / 8.5) |
+| `7.0.0` | Laravel 13.44.1 | `^8.3` | MySQL 8.4 / SQLite | First Laravel 13 release; the OAuth client page is broken (fixed in 7.0.1) |
+| **`7.0.1`** | **Laravel 13.44.1** | **`^8.3`** | MySQL 8.4 / SQLite | **Current mainline**: restores OAuth client management, fixes fresh-install schema conflict and legacy client secret validation |
 
 ## Features
 
@@ -55,7 +56,7 @@ It is an open-source project written in PHP, which means you can deploy it freel
 
 ### Option 1: Download the release (easiest)
 
-1. Grab `mcss-next-7.0.0.zip` from [Releases](https://github.com/dcomman/blessing-skin-server/releases) — **`vendor/` is bundled**, no composer run needed
+1. Grab `mcss-next-7.0.1.zip` from [Releases](https://github.com/dcomman/blessing-skin-server/releases) — **`vendor/` is bundled**, no composer run needed
 2. Extract it, point the document root at `public/`
 3. Make sure `storage/` and `bootstrap/cache/` are writable by the web user
 4. Visit `/setup`
@@ -63,8 +64,8 @@ It is an open-source project written in PHP, which means you can deploy it freel
 ### Option 2: Docker
 
 ```bash
-docker build -t mcss-next:7.0.0 .
-docker run -d --name mcss-next -p 8080:80 -v mcss-storage:/app/storage mcss-next:7.0.0
+docker build -t mcss-next:7.0.1 .
+docker run -d --name mcss-next -p 8080:80 -v mcss-storage:/app/storage mcss-next:7.0.1
 ```
 
 - Based on `php:8.5-apache` with `gd` / `zip` / `imagick` / `pdo_mysql`; errors go to the container log (`/proc/self/fd/2`) instead of HTTP responses
@@ -97,7 +98,7 @@ php artisan migrate --force
 php artisan config:clear && php artisan view:clear && php artisan route:clear
 ```
 
-Existing databases are safe: the published Passport oauth migrations guard with `hasTable`, and on a 6.0.3 database `migrate` reports `Nothing to migrate`.
+Existing databases are safe: Passport's oauth migrations use the same file names that 6.0.x already recorded, so Laravel treats them as applied and reports `Nothing to migrate`. Since 7.0.1 the app no longer ships duplicate copies of those migrations (they were always shadowed by Passport's), and fresh installs are created solely by Passport 13's migrations.
 
 **Breaking changes** (full list in [UPGRADE-7.0.0.md](./UPGRADE-7.0.0.md)):
 
@@ -105,25 +106,44 @@ Existing databases are safe: the published Passport oauth migrations guard with 
 |---|---|
 | PHP | `^8.1` → **`^8.3`** |
 | Laravel | 10 → **13** |
-| `/oauth/clients` | Removed with Passport 13; use the in-app `/user/oauth/manage` instead |
+| `/oauth/clients` | Removed with Passport 13 in 7.0.0; **restored by the app in 7.0.1**, so in-app OAuth client management works again |
 | OAuth consent page | Now a project-owned view (English text only for now) |
 | Cache prefix | New installs default to `mcss_next_cache_`; an existing `.env` keeps the old prefix, so caches survive |
 | Image handling | `intervention/image` v2 → v4 with a bundled `app/Services/ImageCompat.php` adapter |
 | Dependency sources | Four packages come from `dcomman` forks, so `composer install` needs github.com access |
 
+### Upgrading from 7.0.0 to 7.0.1
+
+```bash
+# 1) Back up the database and the site directory
+# 2) Replace the code (keep storage/ and .env)
+# 3) Apply the new migration (hashes legacy plain-text client secrets in place)
+php artisan migrate --force
+php artisan config:clear && php artisan view:clear && php artisan route:clear
+```
+
+What 7.0.1 fixes (details in [UPGRADE-7.0.1.md](./UPGRADE-7.0.1.md)):
+
+| Symptom | Fix |
+|---|---|
+| `/user/oauth/manage` renders but list/create/rename/delete all 404 (7.0.0 regression) | The app serves `GET/POST/PUT/DELETE /oauth/clients` again on top of Passport's `ClientRepository`, scoped to the current user's own apps |
+| Fresh install fails at `php artisan passport:client` with `NOT NULL constraint failed: oauth_clients.id` | Duplicate same-named migrations are gone; Passport 13 owns the schema, and the client ID type is detected at runtime (UUID for new installs, integer for legacy) |
+| OAuth clients created on 6.0.x can no longer exchange tokens | Passport 13 validates secrets with `Hash::check`; a new migration hashes the legacy plain-text secrets in place |
+
 ## Known differences from upstream
 
 1. The OAuth consent page is our own view with hard-coded English text (no i18n yet)
 2. The footer credit "Powered by Blessing Skin Server" is kept (upstream attribution; change it via the `copyright_text` option)
-3. `/oauth/clients` is gone with Passport 13
+3. `/oauth/clients` is served by the app (since 7.0.1); Passport 13 itself no longer registers it
 4. Four dependencies are VCS repositories under `dcomman`: `laravel-search-string` / `filter` / `rejection` / `texture-renderer`; `texture-renderer` has been rewritten on native GD and no longer depends on intervention
 5. SQLite is the default; MySQL 8.4 is the other tested option (both pass in CI)
 
 ## Documentation
 
-- [UPGRADE-7.0.0.md](./UPGRADE-7.0.0.md): upgrade steps, breaking changes, rollback
+- [UPGRADE-7.0.0.md](./UPGRADE-7.0.0.md): upgrading from 6.0.x, breaking changes, rollback
+- [UPGRADE-7.0.1.md](./UPGRADE-7.0.1.md): what 7.0.1 fixes and how to upgrade
 - [简体中文 README](./README.md)
-- Upstream docs ([user manual](https://blessing.netlify.app/en/), [plugin development](https://bs-plugin.netlify.app/)): written for 6.x, mostly still valid for 7.0.0
+- Upstream docs ([user manual](https://blessing.netlify.app/en/), [plugin development](https://bs-plugin.netlify.app/)): written for 6.x, mostly still valid for 7.x
 
 ## Reporting issues
 

@@ -10,7 +10,7 @@
 
 > **MCSS NEXT** 是 [Blessing Skin Server](https://github.com/bs-community/blessing-skin-server) **6.0.3** 的衍生版（fork）：保留上游 MIT 许可与版权署名，并在其上完成两项安全修复（[#685](https://github.com/bs-community/blessing-skin-server/pull/685) / [#676](https://github.com/bs-community/blessing-skin-server/pull/676)）与 **Laravel 13 / PHP 8.3–8.5** 升级。
 >
-> **从 6.0.x 升级前请先读 [UPGRADE-7.0.0.md](./UPGRADE-7.0.0.md)** —— 破坏性变更、迁移步骤与回滚方式都在那里。
+> **从 6.0.x 升级前请先读 [UPGRADE-7.0.0.md](./UPGRADE-7.0.0.md)** —— 破坏性变更、迁移步骤与回滚方式都在那里。已在 **7.0.0** 上的站升级到 **7.0.1** 只需替换代码并跑一次 `php artisan migrate`，见 [UPGRADE-7.0.1.md](./UPGRADE-7.0.1.md)。
 
 优雅的开源 Minecraft 皮肤站，现在，回应您的等待。
 
@@ -23,7 +23,8 @@ Blessing Skin 是一款能让您上传、管理和分享您的 Minecraft 皮肤�
 | 版本 | 框架 | PHP | 数据库 | 说明 |
 |---|---|---|---|---|
 | `6.0.3` | Laravel 10 | `^8.1` | MySQL / SQLite | 只含两项安全修复的止血版 |
-| **`7.0.0`** | **Laravel 13.44.1** | **`^8.3`** | MySQL 8.4 / SQLite | 当前主线版本（CI 在 8.4 / 8.5 上跑全量测试） |
+| `7.0.0` | Laravel 13.44.1 | `^8.3` | MySQL 8.4 / SQLite | 首个 Laravel 13 版本，OAuth 客户端管理页失效（已在 7.0.1 修复） |
+| **`7.0.1`** | **Laravel 13.44.1** | **`^8.3`** | MySQL 8.4 / SQLite | **当前主线版本**：修复 OAuth 客户端管理回归、全新安装建表冲突与旧客户端密钥校验 |
 
 ## 特性
 
@@ -55,7 +56,7 @@ Blessing Skin 是一款能让您上传、管理和分享您的 Minecraft 皮肤�
 
 ### 方式一：下载发布包（最简单）
 
-1. 从 [Releases](https://github.com/dcomman/blessing-skin-server/releases) 下载 `mcss-next-7.0.0.zip`（**已含 `vendor/`**，无需再跑 composer）
+1. 从 [Releases](https://github.com/dcomman/blessing-skin-server/releases) 下载 `mcss-next-7.0.1.zip`（**已含 `vendor/`**，无需再跑 composer）
 2. 解压到站点目录，Web 根指向其中的 `public/`
 3. 确保 `storage/` 与 `bootstrap/cache/` 对 Web 用户可写
 4. 访问 `/setup` 完成安装
@@ -63,8 +64,8 @@ Blessing Skin 是一款能让您上传、管理和分享您的 Minecraft 皮肤�
 ### 方式二：Docker
 
 ```bash
-docker build -t mcss-next:7.0.0 .
-docker run -d --name mcss-next -p 8080:80 -v mcss-storage:/app/storage mcss-next:7.0.0
+docker build -t mcss-next:7.0.1 .
+docker run -d --name mcss-next -p 8080:80 -v mcss-storage:/app/storage mcss-next:7.0.1
 ```
 
 - 基于 `php:8.5-apache`，已装 `gd` / `zip` / `imagick` / `pdo_mysql`；生产 `php.ini` 把错误写入容器日志（`/proc/self/fd/2`）而不是响应体
@@ -97,7 +98,7 @@ php artisan migrate --force
 php artisan config:clear && php artisan view:clear && php artisan route:clear
 ```
 
-老库不会撞表：Passport 的 oauth 迁移带 `hasTable` 守卫，在 6.0.3 的库上实测结果是 `Nothing to migrate`。
+老库不会撞表：Passport 的 oauth 迁移文件名与 6.0.x 的迁移记录完全一致，Laravel 视为「已执行」直接跳过，实测输出 `Nothing to migrate`。7.0.1 起应用不再随包附带同名迁移副本（它们本来就永远被 Passport 版覆盖），全新安装改由 Passport 13 的迁移唯一负责建表。
 
 **破坏性变更摘要**（完整版见 [UPGRADE-7.0.0.md](./UPGRADE-7.0.0.md)）：
 
@@ -105,25 +106,44 @@ php artisan config:clear && php artisan view:clear && php artisan route:clear
 |---|---|
 | PHP | `^8.1` → **`^8.3`** |
 | Laravel | 10 → **13** |
-| `/oauth/clients` | 随 Passport 13 移除，改用站内 `/user/oauth/manage` |
+| `/oauth/clients` | 7.0.0 中随 Passport 13 一并移除；**7.0.1 已由应用层补回**，站内 OAuth 应用管理恢复可用 |
 | OAuth 授权页 | 改为项目自带视图（当前为英文文案） |
 | 缓存前缀 | 新装默认 `mcss_next_cache_`；老站沿用旧 `.env` 则前缀不变，**不会掉缓存** |
 | 图片处理 | `intervention/image` v2 → v4，已内置 `app/Services/ImageCompat.php` 适配层 |
 | 依赖来源 | 4 个包改为 `dcomman` 下的 fork，`composer install` 需能访问 github.com |
 
+### 从 7.0.0 升级到 7.0.1
+
+```bash
+# 1) 备份数据库与站点目录
+# 2) 替换代码（保留 storage/ 与 .env）
+# 3) 应用新迁移（会把 6.0.x 遗留的明文客户端密钥就地哈希，用户仍用原密钥）
+php artisan migrate --force
+php artisan config:clear && php artisan view:clear && php artisan route:clear
+```
+
+7.0.1 修的三件事（详见 [UPGRADE-7.0.1.md](./UPGRADE-7.0.1.md)）：
+
+| 问题 | 修复 |
+|---|---|
+| `/user/oauth/manage` 页面壳能开、但列表/创建/改名/删除全 404（7.0.0 回归） | 应用层补回 `GET/POST/PUT/DELETE /oauth/clients`，复用 Passport 的 `ClientRepository`，只允许操作本人应用 |
+| 全新安装 `php artisan passport:client` 报 `NOT NULL constraint failed: oauth_clients.id` | 移除与 Passport 同名的迁移副本，由 Passport 13 唯一建表；客户端 ID 类型改为运行时探测（新装 UUID / 旧站整型） |
+| 6.0.x 升级站已有 OAuth 客户端换 token 失败 | Passport 13 改用 `Hash::check` 校验密钥，新增迁移把明文密钥就地哈希 |
+
 ## 与上游的已知差异
 
 1. OAuth 授权页是自建视图，文案英文硬编码，未接 i18n
 2. 页面 footer 的 “Powered by Blessing Skin Server” 保留（属上游署名；可用后台 `copyright_text` 改）
-3. `/oauth/clients` 随 Passport 13 移除
+3. `/oauth/clients` 由应用层提供（7.0.1 起），Passport 13 自身不再注册该路由
 4. 4 个依赖以 VCS 方式指向 fork：`laravel-search-string` / `filter` / `rejection` / `texture-renderer`；其中 `texture-renderer` 已用原生 GD 重写，不再依赖 intervention
 5. 默认走 SQLite；MySQL 8.4 是另一种实测支持的选择（CI 双库各自通过）
 
 ## 文档
 
-- [UPGRADE-7.0.0.md](./UPGRADE-7.0.0.md)：升级步骤、破坏性变更、回滚
+- [UPGRADE-7.0.0.md](./UPGRADE-7.0.0.md)：从 6.0.x 升级的步骤、破坏性变更、回滚
+- [UPGRADE-7.0.1.md](./UPGRADE-7.0.1.md)：7.0.1 修了什么、怎么升级
 - [English README](./README-en.md)
-- 上游文档（[用户手册](https://blessing.netlify.app/)、[插件开发](https://bs-plugin.netlify.app/)）：面向 6.x，7.0.0 大体适用
+- 上游文档（[用户手册](https://blessing.netlify.app/)、[插件开发](https://bs-plugin.netlify.app/)）：面向 6.x，7.x 大体适用
 
 ## 报告问题
 

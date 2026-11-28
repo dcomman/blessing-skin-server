@@ -55,7 +55,7 @@ Redis 用 `REDIS_PREFIX`，规则相同。
 ## 5. 行为与 API 变化
 
 - **Passport 11 → 13**：scope 中间件类改名（`CheckForAnyScope` → `CheckTokenForAnyScope`，`CheckScopes` → `CheckToken`），
-  项目内 `app/Http/Kernel.php` 已改；`/oauth/clients` 路由被上游移除。
+  项目内 `app/Http/Kernel.php` 已改；`/oauth/clients` 路由被上游移除（**7.0.1 已由应用层补回**，站内 OAuth 应用管理恢复可用）。
 - **intervention/image 2 → 4**：项目内 6 处调用已通过 `app/Services/ImageCompat.php` 适配。
   **插件**若直接使用 `Image::make()` / `ImageManagerStatic` / `->response()`，需改为 v4 API。
 - **Carbon 2 → 3**：`diffIn*` 系列返回值语义收紧（本项目的两处比较不受影响）。
