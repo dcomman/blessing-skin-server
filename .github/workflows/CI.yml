@@ -194,7 +194,7 @@ jobs:
       - uses: benjlevesque/short-sha@v3.0
         id: short-sha
       - name: Archive release
-        run: zip -9 -r mcss-next-${{ steps.short-sha.outputs.sha }}.zip app bootstrap config database plugins public resources/lang resources/views resources/misc/textures routes storage vendor .env.example artisan LICENSE README.md README-zh.md index.html
+        run: zip -9 -r mcss-next-${{ steps.short-sha.outputs.sha }}.zip app bootstrap config database plugins public resources/lang resources/views resources/misc/textures routes storage vendor .env.example artisan LICENSE README.md README-en.md index.html
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:

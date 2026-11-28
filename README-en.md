@@ -1,0 +1,139 @@
+[简体中文](./README.md) | **English**
+
+<p align="center"><img src="https://media.githubusercontent.com/media/bs-community/logo/main/logo.png" alt="Blessing Skin"></p>
+
+<p align="center">
+<a href="https://github.com/dcomman/blessing-skin-server/actions/workflows/CI.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/dcomman/blessing-skin-server/CI.yml?branch=dev&style=flat-square"></a>
+<a href="https://github.com/dcomman/blessing-skin-server/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/dcomman/blessing-skin-server?style=flat-square"></a>
+<a href="./LICENSE"><img alt="License" src="https://img.shields.io/badge/license-MIT-blue?style=flat-square"></a>
+</p>
+
+> **MCSS NEXT** is a fork of [Blessing Skin Server](https://github.com/bs-community/blessing-skin-server) **6.0.3**: it keeps the upstream MIT license and copyright, and adds two security fixes ([#685](https://github.com/bs-community/blessing-skin-server/pull/685) / [#676](https://github.com/bs-community/blessing-skin-server/pull/676)) plus an upgrade to **Laravel 13 / PHP 8.3–8.5**.
+>
+> **Read [UPGRADE-7.0.0.md](./UPGRADE-7.0.0.md) before upgrading from 6.0.x** — breaking changes, migration steps and rollback are documented there.
+
+Puzzled by losing your custom skins in Minecraft servers running in offline mode? Now you can easily get them back with the help of Blessing Skin.
+
+Blessing Skin is a web application where you can upload, manage and share your custom skins & capes. Unlike modifying a resource pack, everyone in the game will see the different skins of each other (of course they should register at the same website too).
+
+It is an open-source project written in PHP, which means you can deploy it freely on your own web server.
+
+## Version lines
+
+| Version | Framework | PHP | Database | Notes |
+|---|---|---|---|---|
+| `6.0.3` | Laravel 10 | `^8.1` | MySQL / SQLite | Security-fix-only release |
+| **`7.0.0`** | **Laravel 13.44.1** | **`^8.3`** | MySQL 8.4 / SQLite | Current mainline (CI runs the full suite on 8.4 / 8.5) |
+
+## Features
+
+- A fully functional skin hosting service
+- Multiple player names can be owned by one user on the website
+- Share your skins and capes online with the skin library
+- Easy to use
+  - Visual page for user / player / texture management
+  - Detailed option pages
+  - Many tweaks for a better UI/UX
+- Security
+  - Support many secure password hash algorithms
+  - Email verification for registration
+  - Score system for preventing evil requests
+- Incredibly extensible
+  - Plenty of plugins available
+  - Integration with Authme / Discuz (available as plugin)
+  - Support custom Yggdrasil API authentication (available as plugin)
+
+## Requirements
+
+- Web server with URL rewriting enabled (Nginx or Apache), document root pointing at `public/`
+- **PHP >= 8.3** (`composer.json` requires `^8.3`; CI tests 8.4 and 8.5)
+- Required extensions: `openssl` (>= 1.1.1), `pdo`, `mbstring`, `tokenizer`, `gd`, `xml`, `ctype`, `json`, `fileinfo`, `zip`, `imagick`
+- `pdo_mysql` when using MySQL 8.x
+- Access to `github.com` when installing dependencies (four packages are pulled as VCS repositories, see below)
+
+## Installation
+
+### Option 1: Download the release (easiest)
+
+1. Grab `mcss-next-7.0.0.zip` from [Releases](https://github.com/dcomman/blessing-skin-server/releases) — **`vendor/` is bundled**, no composer run needed
+2. Extract it, point the document root at `public/`
+3. Make sure `storage/` and `bootstrap/cache/` are writable by the web user
+4. Visit `/setup`
+
+### Option 2: Docker
+
+```bash
+docker build -t mcss-next:7.0.0 .
+docker run -d --name mcss-next -p 8080:80 -v mcss-storage:/app/storage mcss-next:7.0.0
+```
+
+- Based on `php:8.5-apache` with `gd` / `zip` / `imagick` / `pdo_mysql`; errors go to the container log (`/proc/self/fd/2`) instead of HTTP responses
+- SQLite by default (`/app/storage/database.db`). For MySQL, edit `DB_CONNECTION` and friends in `/app/storage/.env`, then restart
+- With a named volume (as above) Docker copies the image's `storage/` into it on first run; **do not bind-mount an empty directory**, or `.env`, the plugins directory and the initial database are lost
+- On restricted networks add `--build-arg APT_MIRROR=mirrors.ustc.edu.cn`
+- Then open `http://localhost:8080/setup`
+
+### Option 3: Build from source
+
+```bash
+composer install --no-dev --optimize-autoloader
+yarn install --frozen-lockfile
+yarn build
+cp resources/assets/src/images/bg.webp resources/assets/src/images/favicon.ico public/app/
+```
+
+(The steps above are exactly what CI does. For the full manual-deployment flow see the upstream "Manual Build" guide — note it targets 6.x.)
+
+## Upgrading from 6.0.x to 7.0.0
+
+```bash
+# 0) Back up the database and the whole site directory (including storage/)
+# 1) Replace the code (git pull, or overwrite with the release archive, keeping storage/)
+# 2) Install dependencies
+composer install --no-dev --optimize-autoloader
+# 3) Migrate
+php artisan migrate --force
+# 4) Clear caches
+php artisan config:clear && php artisan view:clear && php artisan route:clear
+```
+
+Existing databases are safe: the published Passport oauth migrations guard with `hasTable`, and on a 6.0.3 database `migrate` reports `Nothing to migrate`.
+
+**Breaking changes** (full list in [UPGRADE-7.0.0.md](./UPGRADE-7.0.0.md)):
+
+| Item | Change |
+|---|---|
+| PHP | `^8.1` → **`^8.3`** |
+| Laravel | 10 → **13** |
+| `/oauth/clients` | Removed with Passport 13; use the in-app `/user/oauth/manage` instead |
+| OAuth consent page | Now a project-owned view (English text only for now) |
+| Cache prefix | New installs default to `mcss_next_cache_`; an existing `.env` keeps the old prefix, so caches survive |
+| Image handling | `intervention/image` v2 → v4 with a bundled `app/Services/ImageCompat.php` adapter |
+| Dependency sources | Four packages come from `dcomman` forks, so `composer install` needs github.com access |
+
+## Known differences from upstream
+
+1. The OAuth consent page is our own view with hard-coded English text (no i18n yet)
+2. The footer credit "Powered by Blessing Skin Server" is kept (upstream attribution; change it via the `copyright_text` option)
+3. `/oauth/clients` is gone with Passport 13
+4. Four dependencies are VCS repositories under `dcomman`: `laravel-search-string` / `filter` / `rejection` / `texture-renderer`; `texture-renderer` has been rewritten on native GD and no longer depends on intervention
+5. SQLite is the default; MySQL 8.4 is the other tested option (both pass in CI)
+
+## Documentation
+
+- [UPGRADE-7.0.0.md](./UPGRADE-7.0.0.md): upgrade steps, breaking changes, rollback
+- [简体中文 README](./README.md)
+- Upstream docs ([user manual](https://blessing.netlify.app/en/), [plugin development](https://bs-plugin.netlify.app/)): written for 6.x, mostly still valid for 7.0.0
+
+## Reporting issues
+
+- Fork-specific problems (upgrade, Docker, the differences above) → [this repository's issues](https://github.com/dcomman/blessing-skin-server/issues)
+- General upstream problems → [upstream issues](https://github.com/bs-community/blessing-skin-server/issues)
+
+Please include the relevant part of `storage/logs/laravel.log` and your server environment (PHP / database versions).
+
+## Copyright & License
+
+MIT License, Copyright (c) 2016-present The Blessing Skin Team.
+
+Changes in this fork are released under the same MIT license, keeping the copyright and license notices above.
