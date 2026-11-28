@@ -13,8 +13,7 @@ use Illuminate\Support\Facades\Schema;
  *
  * Existing secrets are hashed in place; users keep using the exact same value.
  */
-return new class extends Migration
-{
+return new class extends Migration {
     public function up(): void
     {
         if (! Schema::hasTable('oauth_clients')) {
