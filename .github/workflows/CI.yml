@@ -114,7 +114,21 @@ jobs:
           exit $rc
       - name: Run tests with coverage report
         if: matrix.php == '8.5'
-        run: ./vendor/bin/phpunit --coverage-clover=coverage.xml
+        run: |
+          set +e
+          ./vendor/bin/phpunit --coverage-clover=coverage.xml > /tmp/phpunit.txt 2>&1
+          rc=$?
+          if [ $rc -ne 0 ]; then
+            python3 - <<'PY'
+          import re
+          raw = open('/tmp/phpunit.txt', encoding='utf-8', errors='replace').read()
+          m = re.search(r'(?m)^\d+\) ', raw)
+          block = (raw[m.start():][:12000] if m else raw[-12000:])
+          msg = (block + '\n--- tail ---\n' + raw[-1500:]).replace('%', '%25').replace('\r', '').replace('\n', '%0A')
+          print('::error title=phpunit-coverage::' + msg)
+          PY
+          fi
+          exit $rc
       - name: Upload coverage report
         uses: codecov/codecov-action@v1
         if: matrix.php == '8.5' && success()
