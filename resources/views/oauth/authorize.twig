@@ -1,0 +1,43 @@
+{% extends 'auth.base' %}
+
+{% block title %}{{ trans('auth.oauth.authorization.title') }}{% endblock %}
+
+{% block content %}
+	<p class="login-box-msg">
+		{{ trans('auth.oauth.authorization.introduction', {name: client.name}) }}
+	</p>
+
+	{% if scopes %}
+		<div class="mb-3">
+			<p class="mb-1">
+				<strong>{{ trans('auth.oauth.authorization.permissions') }}</strong>
+			</p>
+			<ul class="pl-3 mb-0">
+				{% for scope in scopes %}
+					<li>{{ trans(scope.description) }}</li>
+				{% endfor %}
+			</ul>
+		</div>
+	{% endif %}
+
+	<p class="text-muted small mb-3">{{ user.nickname ?: user.email }}</p>
+
+	<div class="d-flex justify-content-between">
+		<form method="post" action="{{ url('/oauth/authorize') }}">
+			{{ csrf_field() }}
+			<input type="hidden" name="auth_token" value="{{ authToken }}">
+			<button type="submit" class="btn btn-success btn-block pl-5 pr-5">
+				{{ trans('auth.oauth.authorization.button') }}
+			</button>
+		</form>
+
+		<form method="post" action="{{ url('/oauth/authorize') }}">
+			{{ csrf_field() }}
+			{{ method_field('DELETE') }}
+			<input type="hidden" name="auth_token" value="{{ authToken }}">
+			<button type="submit" class="btn btn-default btn-block pl-5 pr-5">
+				{{ trans('general.cancel') }}
+			</button>
+		</form>
+	</div>
+{% endblock %}

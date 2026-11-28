@@ -15,6 +15,9 @@ class ViewServiceProvider extends ServiceProvider
             '*.base',
             '*.master',
             'shared.header',
+            // 授权页继承 auth.base，但 Twig 的 extends 不经过父视图的 composer，
+            // 单独列出才能拿到 site_name / locale。
+            'oauth.authorize',
         ], function ($view) {
             $lightColors = ['light', 'warning', 'white', 'orange'];
             $color = option('navbar_color');
