@@ -74,13 +74,68 @@ class TextureControllerTest extends TestCase
         Cache::clear();
         $this->get(route('preview.texture', ['texture' => $skin, 'png' => true]))
             ->assertHeader('Content-Type', 'image/png');
-        $this->assertTrue(Cache::has('preview-t'.$skin->tid.'-png'));
+        $this->assertTrue(Cache::has('preview-t'.$skin->tid.'-h200-png'));
 
         $cape = Texture::factory()->cape()->create();
         $disk->put($cape->hash, '');
         $this->get(route('preview.texture', ['texture' => $cape, 'height' => 100]))
             ->assertHeader('Content-Type', 'image/webp');
-        $this->assertTrue(Cache::has('preview-t'.$cape->tid.'-webp'));
+        $this->assertTrue(Cache::has('preview-t'.$cape->tid.'-h100-webp'));
+    }
+
+    public function testPreviewCachePayloadIsSerializable()
+    {
+        $disk = Storage::fake('textures');
+        $this->mock(Minecraft::class, function ($mock) {
+            $mock->shouldReceive('renderSkin')->andReturn(ImageCompat::canvas(1, 1));
+        });
+
+        $skin = Texture::factory()->create();
+        $disk->put($skin->hash, '');
+        $url = route('preview.texture', ['texture' => $skin]);
+
+        $this->get($url)->assertSuccessful()->assertHeader('Content-Type', 'image/webp');
+
+        $key = 'preview-t'.$skin->tid.'-h200-webp';
+        $payload = Cache::get($key);
+        $this->assertIsArray($payload);
+        $this->assertArrayHasKey('bytes', $payload);
+        $this->assertArrayHasKey('content_type', $payload);
+        $this->assertArrayHasKey('last_modified', $payload);
+
+        // The file cache store unserializes with allowed_classes = [].
+        // Caching a Response object here would become __PHP_Incomplete_Class.
+        $this->assertEquals(
+            $payload,
+            unserialize(serialize($payload), ['allowed_classes' => []])
+        );
+
+        $this->get($url)->assertSuccessful()->assertHeader('Content-Type', 'image/webp');
+    }
+
+    public function testAvatarCachePayloadIsSerializable()
+    {
+        $disk = Storage::fake('textures');
+        $this->mock(Minecraft::class, function ($mock) {
+            $mock->shouldReceive('render2dAvatar')->andReturn(ImageCompat::canvas(1, 1));
+        });
+
+        $texture = Texture::factory()->create();
+        $disk->put($texture->hash, '');
+        $url = route('avatar.texture', ['tid' => $texture->tid]);
+
+        $this->get($url)->assertSuccessful()->assertHeader('Content-Type', 'image/webp');
+
+        $key = 'avatar-2d-t'.$texture->tid.'-s100-webp';
+        $payload = Cache::get($key);
+        $this->assertIsArray($payload);
+        $this->assertArrayHasKey('bytes', $payload);
+        $this->assertEquals(
+            $payload,
+            unserialize(serialize($payload), ['allowed_classes' => []])
+        );
+
+        $this->get($url)->assertSuccessful()->assertHeader('Content-Type', 'image/webp');
     }
 
     public function testRaw()

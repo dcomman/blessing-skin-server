@@ -14,6 +14,23 @@ use Illuminate\Support\Facades\Storage;
 
 class TextureController extends Controller
 {
+    /**
+     * Build an image response from cached plain data.
+     *
+     * The file cache store only allows scalars and arrays to be
+     * deserialized (config/cache.php `serializable_classes`). Caching a
+     * Response object here would turn it into __PHP_Incomplete_Class on
+     * the next hit and break every preview/avatar with a 500.
+     */
+    protected function cachedImage(string $key, Carbon $expiresAt, callable $render)
+    {
+        $data = Cache::remember($key, $expiresAt, $render);
+
+        return response($data['bytes'], 200)
+            ->header('Content-Type', $data['content_type'])
+            ->setLastModified(Carbon::createFromTimestamp($data['last_modified']));
+    }
+
     public function __construct()
     {
         $this->middleware('cache.headers:public;max_age='.option('cache_expire_time'))
@@ -58,8 +75,9 @@ class TextureController extends Controller
 
         $height = (int) $request->query('height', 200);
         $now = Carbon::now();
-        $response = Cache::remember(
-            'preview-t'.$tid."-$format",
+        // The height is part of the key so different sizes never share a render.
+        return $this->cachedImage(
+            'preview-t'.$tid.'-h'.$height."-$format",
             option('enable_preview_cache') ? $now->addYear() : $now->addMinute(),
             function () use ($minecraft, $disk, $texture, $hash, $height, $usePNG) {
                 $file = $disk->get($hash);
@@ -69,18 +87,15 @@ class TextureController extends Controller
                     $image = $minecraft->renderSkin($file, 12, $texture->type === 'alex');
                 }
 
-                $lastModified = $disk->lastModified($hash);
-
-                // TODO: refactor
                 $fmt = $usePNG ? 'png' : 'webp';
 
-                return response(ImageCompat::encodeBytes(ImageCompat::makeGd($image), $fmt), 200)
-                    ->header('Content-Type', ImageCompat::mediaType($fmt))
-                    ->setLastModified(Carbon::createFromTimestamp($lastModified));
+                return [
+                    'bytes' => ImageCompat::encodeBytes(ImageCompat::makeGd($image), $fmt),
+                    'content_type' => ImageCompat::mediaType($fmt),
+                    'last_modified' => $disk->lastModified($hash),
+                ];
             }
         );
-
-        return $response;
     }
 
     public function raw($tid)
@@ -159,7 +174,8 @@ class TextureController extends Controller
 
         $hash = $texture->hash;
         $now = Carbon::now();
-        $response = Cache::remember(
+
+        return $this->cachedImage(
             'avatar-'.$mode.'-t'.$texture->tid.'-s'.$size."-$format",
             option('enable_avatar_cache') ? $now->addYear() : $now->addMinute(),
             function () use ($minecraft, $disk, $hash, $size, $mode, $usePNG) {
@@ -170,19 +186,16 @@ class TextureController extends Controller
                     $image = $minecraft->render2dAvatar($file, 25);
                 }
 
-                $lastModified = Carbon::createFromTimestamp($disk->lastModified($hash));
-
-                // TODO: refactor
                 $fmt = $usePNG ? 'png' : 'webp';
 
-                return response(ImageCompat::encodeBytes(
-                    ImageCompat::makeGd($image)->resize($size, $size), $fmt
-                ), 200)
-                    ->header('Content-Type', ImageCompat::mediaType($fmt))
-                    ->setLastModified($lastModified);
+                return [
+                    'bytes' => ImageCompat::encodeBytes(
+                        ImageCompat::makeGd($image)->resize($size, $size), $fmt
+                    ),
+                    'content_type' => ImageCompat::mediaType($fmt),
+                    'last_modified' => $disk->lastModified($hash),
+                ];
             }
         );
-
-        return $response;
     }
 }
