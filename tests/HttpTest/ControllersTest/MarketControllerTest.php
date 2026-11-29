@@ -33,11 +33,12 @@ class MarketControllerTest extends TestCase
         Http::fake();
 
         $response = $this->getJson('/admin/plugins/market/list')->assertOk();
-        $this->assertCount(3, $response->json());
-        $this->assertEqualsCanonicalizing(
-            ['eruda', 'yggdrasil-api', 'yggdrasil-connect'],
-            array_column($response->json(), 'name')
-        );
+        $this->assertCount(41, $response->json());
+        $names = array_column($response->json(), 'name');
+        $this->assertContains('eruda', $names);
+        $this->assertContains('oauth', $names);
+        $this->assertContains('trust-proxies', $names);
+        $this->assertNotContains('fast-login', $names);
         Http::assertNothingSent();
     }
 

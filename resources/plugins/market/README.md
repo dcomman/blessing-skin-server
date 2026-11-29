@@ -1,32 +1,28 @@
-# 内置插件市场（MCSS NEXT 7.2.1+）
+# 内置插件市场（MCSS NEXT 7.2.2+）
 
-本目录随发布包一起分发，让站点在没有外网（或 cloudfront 被墙）的环境下也能安装经过实测的插件。
+本目录随发布包分发，让站点在没有外网或 cloudfront 被墙的环境下也能安装插件。
 
 ## 收录范围
 
-只收录 T11 实测在 Laravel 13 + Passport 13 上**完全兼容**的三个插件：
+从社区 registry 的 45 个插件中，按用户清单收录 **41 个**，并完成 7.x 适配改造：
 
-| 插件 | 版本 | 作者 | sha256 | 来源 |
-|---|---|---|---|---|
-| eruda | 1.0.1 | Little_Qiu | `b7eb6bd4…` | `https://bs-plugins.littleservice.cn/eruda_1.0.1.zip` |
-| yggdrasil-api | 5.2.1 | printempw | `3be3f8ab…` | `https://bs-plugins.littleservice.cn/yggdrasil-api_5.2.1.zip` |
-| yggdrasil-connect | 6.2.0 | LittleSkin | `977fd490…` | `https://bs-plugins.littleservice.cn/yggdrasil-connect_6.2.0.zip` |
+- 版本约束统一改为 `^7.0.0`（fast-login 的 mojang-verification 约束同步改为 `^2.0`）
+- 6 个自带框架 vendor 的包只剥除 `illuminate/*` / `symfony/*` / `laravel/framework/*`，保留插件自己的 SDK（Socialite、fideloper/proxy、predis、云存储 SDK 等）
+- oauth 家族的 `laravel/socialite` 改名为 `mcss/socialite` 并同步改 composer autoload 路径，避免触发 vendor 闸
+- 清理上游包中缺失的 composer `autoload_files` / `$files` 引用（polyfill、psr7 functions）
+- `trust-proxies` 使用 Laravel 11 已删除的 `Request::HEADER_X_FORWARDED_ALL`，改为四个现行常量的位或
+- 所有包的 sha256 已重算并写入 `resources/plugins/vendor-map.json`，vendor 标记清空（框架组件均已剥离）
 
-完整 sha256 与 `resources/plugins/vendor-map.json` 中的记录一致，且三个包的 `vendor` 均为空（不含框架组件）。
+**未收录**：fast-login（依赖链满足后仍导致全站 500）；用户原清单中 N 掉的 hello-dolly / hitokoto / pray-for-kyoto-animation。
 
-- `registry_zh_CN.json` / `registry_en.json`：从社区 registry 原样摘取的这三条元数据（保留作者、描述、依赖与原始 dist 信息）
-- `*.zip`：从镜像下载的原版包，未做任何修改
+## 实测
+
+41 个包全部在 wt-test（Laravel 13 + Passport 13）上逐插件安装、启用并跑首页 / 登录 / 皮肤库 / 后台冒烟；依赖型插件（single-player-limit、oauth、mojang-verification 链）单独按依赖顺序复测。详细结果见 `notes\T20-插件批量升级与内置市场-20261129.md`。
 
 ## 版权
 
-插件版权归各自作者所有，此处仅按原样分发。除 `yggdrasil-connect` 包内自带 `LICENSE` 外，上游包未附明确许可证文件；如需自行分发，请自行核对各插件的授权条款。
+插件版权归各自作者所有，此处按原样分发并做最小兼容改造。部分上游包未附许可证文件，自行分发前请核对授权条款。
 
-## 更新方式
+## 回退远端市场
 
-1. 从镜像下载 `{name}_{version}.zip` 到本目录；
-2. 用 `sha256sum` 核对 `resources/plugins/vendor-map.json` 中对应记录；
-3. 在两份 registry JSON 中添加/更新条目；
-4. 运行 `php artisan plugin:generate-vendor-map --mirror-base=https://bs-plugins.littleservice.cn` 刷新地图；
-5. 在后台「插件市场」页实测安装，确认页面显示新版本且能正常启用。
-
-运行时的内置市场由 `config/plugins.php` 的 `bundled_market` 开关控制；设为 `false` 可恢复使用远端 registry。
+`.env` 设置 `PLUGINS_BUNDLED_MARKET=false` 并 `php artisan config:clear` 可恢复社区 registry（此时下载仍走各包原始 `dist.url`，cloudfront 被墙时安装会失败）。

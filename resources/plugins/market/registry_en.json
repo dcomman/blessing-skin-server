@@ -2,19 +2,635 @@
   "version": 1,
   "packages": [
     {
+      "name": "204-for-unexisted-players",
+      "version": "0.1.4",
+      "title": "返回 204",
+      "description": "对请求不存在的角色的 JSON Profile 返回 204",
+      "author": "GPlane",
+      "require": {
+        "blessing-skin-server": "^7.0.0"
+      },
+      "dist": {
+        "type": "zip",
+        "url": "https://bs-plugins.littleservice.cn/204-for-unexisted-players_0.1.4.zip",
+        "shasum": "29b765854f43c366ce8bff1d1175c780cab786d885f7af02c4f2e4b1e1902857"
+      },
+      "mcss_patched": true
+    },
+    {
+      "name": "authme-integration",
+      "version": "2.4.3",
+      "title": "Authme 数据对接",
+      "description": "与 Authme 进行数据对接，让玩家可以使用皮肤站的账号密码登录游戏。",
+      "author": "printempw",
+      "require": {
+        "blessing-skin-server": "^7.0.0",
+        "single-player-limit": "^3.0.0"
+      },
+      "dist": {
+        "type": "zip",
+        "url": "https://bs-plugins.littleservice.cn/authme-integration_2.4.3.zip",
+        "shasum": "d498a52cb5836bb484df983b80b9272a0a03adfb94e5b26a79ebdaa2d6720190"
+      },
+      "mcss_patched": true
+    },
+    {
+      "name": "batch-import",
+      "version": "4.1.2",
+      "title": "批量导入",
+      "description": "批量导入材质至皮肤库。",
+      "author": "printempw",
+      "require": {
+        "blessing-skin-server": "^7.0.0"
+      },
+      "dist": {
+        "type": "zip",
+        "url": "https://bs-plugins.littleservice.cn/batch-import_4.1.2.zip",
+        "shasum": "64cf1b32cc9776c7e64e30fa82c0c9fff7eecf0836a961977d9bd530c7af7a29"
+      },
+      "mcss_patched": true
+    },
+    {
+      "name": "config-generator",
+      "version": "3.2.2",
+      "title": "配置生成",
+      "description": "在用户中心添加自动生成皮肤 Mod 配置的页面。",
+      "author": "printempw",
+      "require": {
+        "blessing-skin-server": "^7.0.0"
+      },
+      "dist": {
+        "type": "zip",
+        "url": "https://bs-plugins.littleservice.cn/config-generator_3.2.2.zip",
+        "shasum": "ab41ec6f88f0d4f736d72862d64cb2cb5f73a51c2e4f210eb06a16a334cf7b76"
+      },
+      "mcss_patched": true
+    },
+    {
+      "name": "disable-registration",
+      "version": "1.0.3",
+      "title": "关闭注册功能",
+      "description": "关闭注册功能",
+      "author": "GPlane",
+      "require": {
+        "blessing-skin-server": "^7.0.0"
+      },
+      "dist": {
+        "type": "zip",
+        "url": "https://bs-plugins.littleservice.cn/disable-registration_1.0.3.zip",
+        "shasum": "2154a02c3e2e65e006a82d1f3ac9ee03721decc0fb921711d8d070fde36fb77d"
+      },
+      "mcss_patched": true
+    },
+    {
+      "name": "embedded-comment",
+      "version": "1.0.4",
+      "title": "嵌入第三方评论",
+      "description": "向材质详情页中嵌入第三方评论系统",
+      "author": "GPlane",
+      "require": {
+        "blessing-skin-server": "^7.0.0"
+      },
+      "dist": {
+        "type": "zip",
+        "url": "https://bs-plugins.littleservice.cn/embedded-comment_1.0.4.zip",
+        "shasum": "c56d14546195bab56ca71adb8ee515d248b281c8417d74852a3f10a9816bdbb5"
+      },
+      "mcss_patched": true
+    },
+    {
       "name": "eruda",
       "version": "1.0.1",
       "title": "Eruda",
       "description": "适用于移动端浏览器的开发者工具。",
       "author": "Little_Qiu",
       "require": {
-        "blessing-skin-server": "*"
+        "blessing-skin-server": "^7.0.0"
       },
       "dist": {
         "type": "zip",
-        "url": "https://d2jw1l0ullrzt6.cloudfront.net/eruda_1.0.1.zip",
-        "shasum": "b7eb6bd484e9f24ad84eed347197006000a798e4a3a147763d4e65c74e31f427"
-      }
+        "url": "https://bs-plugins.littleservice.cn/eruda_1.0.1.zip",
+        "shasum": "889fe31f46f249971e35805f13c5749b32dfd73901c9fb15201befb6bbc6f551"
+      },
+      "mcss_patched": true
+    },
+    {
+      "name": "fix-v4-update",
+      "version": "0.2.1",
+      "title": "修复 v4 更新",
+      "description": "修复 v4 的后台更新",
+      "author": "GPlane",
+      "require": {
+        "blessing-skin-server": "^7.0.0"
+      },
+      "dist": {
+        "type": "zip",
+        "url": "https://bs-plugins.littleservice.cn/fix-v4-update_0.2.1.zip",
+        "shasum": "145a890076532754383694be359a80fcf4d3c824314b2abb3f0d76c247bb4cac"
+      },
+      "mcss_patched": true
+    },
+    {
+      "name": "forum-integration",
+      "version": "4.1.1",
+      "title": "论坛数据对接",
+      "description": "与 Discuz、Phpwind、Flarum 论坛程序进行数据对接，让玩家可以使用论坛的账号密码登录皮肤站，反之亦可。",
+      "author": "printempw",
+      "require": {
+        "blessing-skin-server": "^7.0.0",
+        "single-player-limit": ">=2.0.0"
+      },
+      "dist": {
+        "type": "zip",
+        "url": "https://bs-plugins.littleservice.cn/forum-integration_4.1.1.zip",
+        "shasum": "2449753fa07c60af7bec6c7e8def4944b95cf4cb67e15d5ffd24139a2cb6ec4c"
+      },
+      "mcss_patched": true
+    },
+    {
+      "name": "google-adsense",
+      "version": "0.0.1",
+      "title": "Google Adsense",
+      "description": "为站点加入 Google Adsense 代码来投放广告。",
+      "author": "Big_Cake",
+      "require": {
+        "blessing-skin-server": "^7.0.0"
+      },
+      "dist": {
+        "type": "zip",
+        "url": "https://bs-plugins.littleservice.cn/google-adsense_0.0.1.zip",
+        "shasum": "7583999d9ecc0f52925eeb14e89754490c1876c2f37621801a56056b11c3e0d1"
+      },
+      "mcss_patched": true
+    },
+    {
+      "name": "gravatar",
+      "version": "0.1.3",
+      "title": "Gravatar",
+      "description": "Gravatar 支持",
+      "author": "GPlane",
+      "require": {
+        "blessing-skin-server": "^7.0.0"
+      },
+      "dist": {
+        "type": "zip",
+        "url": "https://bs-plugins.littleservice.cn/gravatar_0.1.3.zip",
+        "shasum": "18ae9c6ec08057fb17629d6bd120074fb172e32846481096ea352f7b232f1181"
+      },
+      "mcss_patched": true
+    },
+    {
+      "name": "gtag-js",
+      "version": "0.1.2",
+      "title": "gtag.js",
+      "description": "用于 Google Analytics、Google Ads 等。",
+      "author": "GPlane",
+      "require": {
+        "blessing-skin-server": "^7.0.0"
+      },
+      "dist": {
+        "type": "zip",
+        "url": "https://bs-plugins.littleservice.cn/gtag-js_0.1.2.zip",
+        "shasum": "544baccd2d35d4d1c68c3ce11b7473f53a65b8db1cd0dba43ad27e73d3a3af98"
+      },
+      "mcss_patched": true
+    },
+    {
+      "name": "hide-advanced-menu",
+      "version": "1.0.1",
+      "title": "隐藏「高级功能」菜单",
+      "description": "隐藏左侧的「高级功能」菜单。",
+      "author": "GPlane",
+      "require": {
+        "blessing-skin-server": "^7.0.0"
+      },
+      "dist": {
+        "type": "zip",
+        "url": "https://bs-plugins.littleservice.cn/hide-advanced-menu_1.0.1.zip",
+        "shasum": "1b378d9c37a9a307a9be44f7d2733929f87df6a3153788fe3d6d08a933729b32"
+      },
+      "mcss_patched": true
+    },
+    {
+      "name": "insane-profile-cache",
+      "version": "4.0.3",
+      "title": "Profile 文件缓存",
+      "description": "直接生成玩家 Profile 的文件缓存，交给 Nginx 处理，慎用。",
+      "author": "printempw",
+      "require": {
+        "blessing-skin-server": "^7.0.0"
+      },
+      "dist": {
+        "type": "zip",
+        "url": "https://bs-plugins.littleservice.cn/insane-profile-cache_4.0.3.zip",
+        "shasum": "3a173c3cd59ed3dee48ed026c14ff59debbb00343181484190e0e9ed0bfbe96f"
+      },
+      "mcss_patched": true
+    },
+    {
+      "name": "insider",
+      "version": "1.0.2",
+      "title": "使用预览版",
+      "description": "自动将 Blessing Skin 更新源切换到包含预览版的地址。",
+      "author": "GPlane",
+      "require": {
+        "blessing-skin-server": "^7.0.0"
+      },
+      "dist": {
+        "type": "zip",
+        "url": "https://bs-plugins.littleservice.cn/insider_1.0.2.zip",
+        "shasum": "56fc21751a4c084ec659835e4252c873b399f0e59176b219793ea92e01a48ed9"
+      },
+      "mcss_patched": true
+    },
+    {
+      "name": "invitation-codes",
+      "version": "3.1.2",
+      "title": "注册邀请码",
+      "description": "在管理后台生成邀请码，只有持有邀请码才可以注册成为本站用户。",
+      "author": "printempw",
+      "require": {
+        "blessing-skin-server": "^7.0.0"
+      },
+      "dist": {
+        "type": "zip",
+        "url": "https://bs-plugins.littleservice.cn/invitation-codes_3.1.2.zip",
+        "shasum": "c5031e199306401211f0132dd7aa6cb4f3603e7c98605fa5fd00b0af0ad07154"
+      },
+      "mcss_patched": true
+    },
+    {
+      "name": "legacy-api",
+      "version": "1.1.3",
+      "title": "传统皮肤加载方式",
+      "description": "提供传统的皮肤加载方式，即直接访问角色名。",
+      "author": "GPlane",
+      "require": {
+        "blessing-skin-server": "^7.0.0"
+      },
+      "dist": {
+        "type": "zip",
+        "url": "https://bs-plugins.littleservice.cn/legacy-api_1.1.3.zip",
+        "shasum": "313731c9d1b7679673fc931f675a8a753367efe87279e609cc11c76d48cb289f"
+      },
+      "mcss_patched": true
+    },
+    {
+      "name": "mojang-verification",
+      "version": "2.0.0",
+      "title": "正版验证",
+      "description": "为拥有正版账号的用户提供验证、绑定。",
+      "author": "GPlane",
+      "require": {
+        "blessing-skin-server": "^7.0.0",
+        "oauth": "^1.0.0"
+      },
+      "dist": {
+        "type": "zip",
+        "url": "https://bs-plugins.littleservice.cn/mojang-verification_2.0.0.zip",
+        "shasum": "c00d1901b7a6ce1219680b337868b4c1c585a50daa3b7ee2b385a2df87474cab"
+      },
+      "mcss_patched": true
+    },
+    {
+      "name": "oauth",
+      "version": "1.0.6",
+      "title": "OAuth 客户端核心",
+      "description": "OAuth 客户端核心插件",
+      "author": "GPlane",
+      "require": {
+        "blessing-skin-server": "^7.0.0"
+      },
+      "dist": {
+        "type": "zip",
+        "url": "https://bs-plugins.littleservice.cn/oauth_1.0.6.zip",
+        "shasum": "9cedb5296c7b6c435912bf4d1addf758b133b68ca52afdc0ef64d257f26092e4"
+      },
+      "mcss_patched": true
+    },
+    {
+      "name": "oauth-github",
+      "version": "0.2.5",
+      "title": "使用 GitHub 登录",
+      "description": "用 GitHub 账号来登录皮肤站",
+      "author": "GPlane",
+      "require": {
+        "blessing-skin-server": "^7.0.0",
+        "oauth": "^1.0.0"
+      },
+      "dist": {
+        "type": "zip",
+        "url": "https://bs-plugins.littleservice.cn/oauth-github_0.2.5.zip",
+        "shasum": "18b43989be4a0e83c5c6f22f72cd47e6f4ff5b8cd781c75ee5961aea0dd26376"
+      },
+      "mcss_patched": true
+    },
+    {
+      "name": "oauth-google",
+      "version": "0.1.5",
+      "title": "使用 Google 登录",
+      "description": "用 Google 账号来登录皮肤站",
+      "author": "GPlane",
+      "require": {
+        "blessing-skin-server": "^7.0.0",
+        "oauth": "^1.0.0"
+      },
+      "dist": {
+        "type": "zip",
+        "url": "https://bs-plugins.littleservice.cn/oauth-google_0.1.5.zip",
+        "shasum": "0a4ab2eacdf8347e554400c723a3d9c19eb352ef017e490971852927638f5c44"
+      },
+      "mcss_patched": true
+    },
+    {
+      "name": "oauth-littleskin",
+      "version": "0.2.6",
+      "title": "使用 LittleSkin 登录",
+      "description": "用 LittleSkin 账号来登录皮肤站",
+      "author": "Asnxthaony",
+      "require": {
+        "blessing-skin-server": "^7.0.0",
+        "oauth": "^1.0.0"
+      },
+      "dist": {
+        "type": "zip",
+        "url": "https://bs-plugins.littleservice.cn/oauth-littleskin_0.2.6.zip",
+        "shasum": "a087f7de16b01df00f04d9b883342c3fe74edd44ff4cf1764a1d24aa723c9121"
+      },
+      "mcss_patched": true
+    },
+    {
+      "name": "oauth-microsoft-live",
+      "version": "0.2.6",
+      "title": "使用 Microsoft Live 登录",
+      "description": "通过 Microsoft Live 来登录皮肤站",
+      "author": "GPlane",
+      "require": {
+        "blessing-skin-server": "^7.0.0",
+        "oauth": "^1.0.0"
+      },
+      "dist": {
+        "type": "zip",
+        "url": "https://bs-plugins.littleservice.cn/oauth-microsoft-live_0.2.6.zip",
+        "shasum": "29954723a637c5e08ea615279afe612bd1345b0e583bf3ae7fe33ab30b87cd61"
+      },
+      "mcss_patched": true
+    },
+    {
+      "name": "password-algorithm-transition",
+      "version": "2.2.1",
+      "title": "密码算法切换",
+      "description": "将站点的密码算法进行渐进式的切换。",
+      "author": "GPlane",
+      "require": {
+        "blessing-skin-server": "^7.0.0"
+      },
+      "dist": {
+        "type": "zip",
+        "url": "https://bs-plugins.littleservice.cn/password-algorithm-transition_2.2.1.zip",
+        "shasum": "65ecfcb52f93d656b0c85e1a6b98ef344ca738c9ff1e21038ae71ff5be6245e6"
+      },
+      "mcss_patched": true
+    },
+    {
+      "name": "predis",
+      "version": "1.0.1",
+      "title": "Predis",
+      "description": "设置 Redis 客户端为 Predis。",
+      "author": "GPlane",
+      "require": {
+        "blessing-skin-server": "^7.0.0"
+      },
+      "dist": {
+        "type": "zip",
+        "url": "https://bs-plugins.littleservice.cn/predis_1.0.1.zip",
+        "shasum": "193526f5865f144d93ec97028fb1d9151a79050fc825ba48ad168aa4c1e7e099"
+      },
+      "mcss_patched": true
+    },
+    {
+      "name": "purge-azure-global-cdn",
+      "version": "1.1.2",
+      "title": "刷新 Azure 国际版 CDN",
+      "description": "当资源被更新时，自动刷新 Azure 国际版 CDN 的缓存。不适用于 Azure 中国版。",
+      "author": "Honoka Tech LTD(GB)",
+      "require": {
+        "blessing-skin-server": "^7.0.0"
+      },
+      "dist": {
+        "type": "zip",
+        "url": "https://bs-plugins.littleservice.cn/purge-azure-global-cdn_1.1.2.zip",
+        "shasum": "11cbcbbe6589541a10db45ea9040aed08b3b106a9f31eaf0656eb94f32a43463"
+      },
+      "mcss_patched": true
+    },
+    {
+      "name": "refresh-ali-cdn",
+      "version": "1.0.1",
+      "title": "刷新阿里云 CDN",
+      "description": "当角色信息被更新时，自动刷新阿里云 CDN 中的 JSON Profile。",
+      "author": "hank9999",
+      "require": {
+        "blessing-skin-server": "^7.0.0"
+      },
+      "dist": {
+        "type": "zip",
+        "url": "https://bs-plugins.littleservice.cn/refresh-ali-cdn_1.0.1.zip",
+        "shasum": "e2bd2916539fc8e4dc4576c155678188b306b923a8b43a917a4535a79187a627"
+      },
+      "mcss_patched": true
+    },
+    {
+      "name": "refresh-qcloud-cdn",
+      "version": "2.1.3",
+      "title": "刷新腾讯云 CDN",
+      "description": "当角色信息被更新时，自动刷新 CDN 中的 JSON Profile。",
+      "author": "GPlane",
+      "require": {
+        "blessing-skin-server": "^7.0.0"
+      },
+      "dist": {
+        "type": "zip",
+        "url": "https://bs-plugins.littleservice.cn/refresh-qcloud-cdn_2.1.3.zip",
+        "shasum": "ceec6efc18ac5735afc9456435afbe3ba5d3eadea89e124c23849c41870d44c4"
+      },
+      "mcss_patched": true
+    },
+    {
+      "name": "remote-addr",
+      "version": "0.1.1",
+      "title": "Remote Addr",
+      "description": "通过 `REMOTE_ADDR` 来获取 IP。使用负载均衡或反向代理的网站请不要使用。",
+      "author": "GPlane",
+      "require": {
+        "blessing-skin-server": "^7.0.0"
+      },
+      "dist": {
+        "type": "zip",
+        "url": "https://bs-plugins.littleservice.cn/remote-addr_0.1.1.zip",
+        "shasum": "2a3fbbb54d6663dab2acd2b45fdfd5ec6f715510cf0cf90bbf4047542a1e0f08"
+      },
+      "mcss_patched": true
+    },
+    {
+      "name": "restricted-email-domains",
+      "version": "0.3.0",
+      "title": "邮箱域名限制",
+      "description": "限制用户注册时所使用的邮箱",
+      "author": "GPlane",
+      "require": {
+        "blessing-skin-server": "^7.0.0"
+      },
+      "dist": {
+        "type": "zip",
+        "url": "https://bs-plugins.littleservice.cn/restricted-email-domains_0.3.0.zip",
+        "shasum": "a6c6cc2efb99ef4553a311d8cadc3d150b0ee068bb6cfdc27d4b81a804771821"
+      },
+      "mcss_patched": true
+    },
+    {
+      "name": "share-registration-link",
+      "version": "2.0.2",
+      "title": "分享注册链接",
+      "description": "允许用户分享注册链接并获得积分",
+      "author": "GPlane",
+      "require": {
+        "blessing-skin-server": "^7.0.0"
+      },
+      "dist": {
+        "type": "zip",
+        "url": "https://bs-plugins.littleservice.cn/share-registration-link_2.0.2.zip",
+        "shasum": "7dbfc2587fa5c06054f09361736ed7afe090710429175b726dcae55bd55fb428"
+      },
+      "mcss_patched": true
+    },
+    {
+      "name": "single-player-limit",
+      "version": "3.0.4",
+      "title": "单角色限制",
+      "description": "限制一个用户至多只能拥有一个角色。",
+      "author": "GPlane",
+      "require": {
+        "blessing-skin-server": "^7.0.0"
+      },
+      "dist": {
+        "type": "zip",
+        "url": "https://bs-plugins.littleservice.cn/single-player-limit_3.0.4.zip",
+        "shasum": "b4320c941824f34f24d03b3acd8716886cb757c0cc3bae18c57a8b7abae7945d"
+      },
+      "mcss_patched": true
+    },
+    {
+      "name": "texture-description",
+      "version": "1.3.2",
+      "title": "材质描述",
+      "description": "允许用户为材质添加描述",
+      "author": "Steven Qiu & GPlane",
+      "require": {
+        "blessing-skin-server": "^7.0.0"
+      },
+      "dist": {
+        "type": "zip",
+        "url": "https://bs-plugins.littleservice.cn/texture-description_1.3.2.zip",
+        "shasum": "7749b44f82e35c74d9ed08a45d3d1a56c564d02d3971c8cb41d70b804320c7cc"
+      },
+      "mcss_patched": true
+    },
+    {
+      "name": "texture-type-cast",
+      "version": "0.4.0",
+      "title": "材质类型强制转换",
+      "description": "强制对全站的材质进行材质类型修改",
+      "author": "GPlane",
+      "require": {
+        "blessing-skin-server": "^7.0.0"
+      },
+      "dist": {
+        "type": "zip",
+        "url": "https://bs-plugins.littleservice.cn/texture-type-cast_0.4.0.zip",
+        "shasum": "7f2cca018004cd2dc5542c60f587c73c3c60fa8be7dfc3cf6d8ddf43cdc7c485"
+      },
+      "mcss_patched": true
+    },
+    {
+      "name": "textures-aliyun-oss",
+      "version": "2.0.6",
+      "title": "阿里云对象存储 OSS",
+      "description": "将用户上传的材质存储文件至阿里云 OSS 中。",
+      "author": "printempw",
+      "require": {
+        "blessing-skin-server": "^7.0.0"
+      },
+      "dist": {
+        "type": "zip",
+        "url": "https://bs-plugins.littleservice.cn/textures-aliyun-oss_2.0.6.zip",
+        "shasum": "0adeceac5c9d55a0e73054028ca7ea4e1f7c8fa3d86d6bb40c96245da229955e"
+      },
+      "mcss_patched": true
+    },
+    {
+      "name": "textures-qcloud-cos",
+      "version": "2.0.5",
+      "title": "腾讯云对象存储 COS",
+      "description": "将用户上传的材质存储文件至腾讯云 COS 中。仅支持 COS v5。",
+      "author": "printempw",
+      "require": {
+        "blessing-skin-server": "^7.0.0"
+      },
+      "dist": {
+        "type": "zip",
+        "url": "https://bs-plugins.littleservice.cn/textures-qcloud-cos_2.0.5.zip",
+        "shasum": "b74f73705ce3a006fa7d3246035c3dbb8f7f18e81554f6428f9cbfa6a004349c"
+      },
+      "mcss_patched": true
+    },
+    {
+      "name": "textures-qiniu-storage",
+      "version": "2.0.5",
+      "title": "七牛云存储",
+      "description": "将用户上传的材质存储文件至七牛云存储中。",
+      "author": "printempw",
+      "require": {
+        "blessing-skin-server": "^7.0.0"
+      },
+      "dist": {
+        "type": "zip",
+        "url": "https://bs-plugins.littleservice.cn/textures-qiniu-storage_2.0.5.zip",
+        "shasum": "467466d1040cca1ed6362c80f797022c547285beddec00bc9c5f92d1619cc030"
+      },
+      "mcss_patched": true
+    },
+    {
+      "name": "trust-proxies",
+      "version": "0.1.3",
+      "title": "代理信任",
+      "description": "当站点使用负载均衡并开启 SSL 时，若遇到 URL 问题，可尝试安装并开启此插件。",
+      "author": "GPlane",
+      "require": {
+        "blessing-skin-server": "^7.0.0"
+      },
+      "dist": {
+        "type": "zip",
+        "url": "https://bs-plugins.littleservice.cn/trust-proxies_0.1.3.zip",
+        "shasum": "30771d2884adc34b090c1e77ca8b64e967e3407573081a04c67969d8d9430f96"
+      },
+      "mcss_patched": true
+    },
+    {
+      "name": "usm-api",
+      "version": "1.2.3",
+      "title": "Universal Skin API",
+      "description": "Universal Skin Mod API",
+      "author": "GPlane",
+      "require": {
+        "blessing-skin-server": "^7.0.0"
+      },
+      "dist": {
+        "type": "zip",
+        "url": "https://bs-plugins.littleservice.cn/usm-api_1.2.3.zip",
+        "shasum": "5a3d21a2150aa3048d90a697527cc2418efe7d2a673aa6e59ebec994ebc2d5d6"
+      },
+      "mcss_patched": true
     },
     {
       "name": "yggdrasil-api",
@@ -23,13 +639,14 @@
       "description": "Yggdrasil API + authlib-injector = ✨",
       "author": "printempw",
       "require": {
-        "blessing-skin-server": "^6"
+        "blessing-skin-server": "^7.0.0"
       },
       "dist": {
         "type": "zip",
-        "url": "https://d2jw1l0ullrzt6.cloudfront.net/yggdrasil-api_5.2.1.zip",
-        "shasum": "3be3f8ab3998cdafcacaafd919afa37f9d73e1337fb88f156f275e7896cc61aa"
-      }
+        "url": "https://bs-plugins.littleservice.cn/yggdrasil-api_5.2.1.zip",
+        "shasum": "70a7e56448c70c1bf3cdfd9b9db0437ff0c2b255d2d8a700a484b84b4509665c"
+      },
+      "mcss_patched": true
     },
     {
       "name": "yggdrasil-connect",
@@ -38,14 +655,15 @@
       "description": "重构版 Yggdrasil API 插件，修复了大量 Bug，添加了 Yggdrasil Connect 支持。使用之前请阅读插件 README。",
       "author": "LittleSkin",
       "require": {
-        "blessing-skin-server": "^6",
+        "blessing-skin-server": "^7.0.0",
         "php": "^8.1"
       },
       "dist": {
         "type": "zip",
         "url": "https://bs-plugins.littleservice.cn/yggdrasil-connect_6.2.0.zip",
-        "shasum": "977fd49053325a12fe5995aada7bb9c637e70e02e01bddfb9f0c8b478ee57f0b"
-      }
+        "shasum": "8473646036bd9df79bd834fa5a7f97e1c64135f7f2aec1cb447eb46cf0b2051f"
+      },
+      "mcss_patched": true
     }
   ]
 }

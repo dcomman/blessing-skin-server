@@ -1,43 +1,43 @@
 {
     "204-for-unexisted-players": {
         "0.1.4": {
-            "sha256": "c35455e80cf1ef6483dd7063d870f7cb329cb4de4a17d32644396b51eaae7b4c",
+            "sha256": "29b765854f43c366ce8bff1d1175c780cab786d885f7af02c4f2e4b1e1902857",
             "vendor": []
         }
     },
     "authme-integration": {
         "2.4.3": {
-            "sha256": "4f5cd66cc55be367e69c2b05b61d44e3c8c383da77ebd19c1ad4e866398df062",
+            "sha256": "d498a52cb5836bb484df983b80b9272a0a03adfb94e5b26a79ebdaa2d6720190",
             "vendor": []
         }
     },
     "batch-import": {
         "4.1.2": {
-            "sha256": "7ddd516aa57aa78929db77df1237d1779b88c5e3a4bfcdd4c9a9cb474c792161",
+            "sha256": "64cf1b32cc9776c7e64e30fa82c0c9fff7eecf0836a961977d9bd530c7af7a29",
             "vendor": []
         }
     },
     "config-generator": {
         "3.2.2": {
-            "sha256": "4097af14dd9ee914419f933103ec6f815373591484065576dc0d147a9a443e39",
+            "sha256": "ab41ec6f88f0d4f736d72862d64cb2cb5f73a51c2e4f210eb06a16a334cf7b76",
             "vendor": []
         }
     },
     "disable-registration": {
         "1.0.3": {
-            "sha256": "abe7174eaea4e988a417bc4f4bf3e444c24de54f132822bee0edc15667749889",
+            "sha256": "2154a02c3e2e65e006a82d1f3ac9ee03721decc0fb921711d8d070fde36fb77d",
             "vendor": []
         }
     },
     "embedded-comment": {
         "1.0.4": {
-            "sha256": "3383f56b72fe302549732f939375551d7f2f601535eb356511498441bdd75997",
+            "sha256": "c56d14546195bab56ca71adb8ee515d248b281c8417d74852a3f10a9816bdbb5",
             "vendor": []
         }
     },
     "eruda": {
         "1.0.1": {
-            "sha256": "b7eb6bd484e9f24ad84eed347197006000a798e4a3a147763d4e65c74e31f427",
+            "sha256": "889fe31f46f249971e35805f13c5749b32dfd73901c9fb15201befb6bbc6f551",
             "vendor": []
         }
     },
@@ -49,31 +49,31 @@
     },
     "fix-v4-update": {
         "0.2.1": {
-            "sha256": "bd6b1ea3a1d578c8beffaee076bbdf3dda252114368dfc3fae179dd7689f64ed",
+            "sha256": "145a890076532754383694be359a80fcf4d3c824314b2abb3f0d76c247bb4cac",
             "vendor": []
         }
     },
     "forum-integration": {
         "4.1.1": {
-            "sha256": "f5b50de419b9955c89e619266f53b78dfdf6c0a8e4be1ee7bfd80c591c5c61b8",
+            "sha256": "2449753fa07c60af7bec6c7e8def4944b95cf4cb67e15d5ffd24139a2cb6ec4c",
             "vendor": []
         }
     },
     "google-adsense": {
         "0.0.1": {
-            "sha256": "c9e605467f9c47710a6590b22d4307209eaa693d7d624bd73f5ed6bd591511f2",
+            "sha256": "7583999d9ecc0f52925eeb14e89754490c1876c2f37621801a56056b11c3e0d1",
             "vendor": []
         }
     },
     "gravatar": {
         "0.1.3": {
-            "sha256": "2dfc38395cf6557d36e1ec6e7b7bc3cb2eae53d0e3db8ffbedbbae518e87bc35",
+            "sha256": "18ae9c6ec08057fb17629d6bd120074fb172e32846481096ea352f7b232f1181",
             "vendor": []
         }
     },
     "gtag-js": {
         "0.1.2": {
-            "sha256": "d42f4e9809bfdfd18789a53df196284d4dbe8c94b369d853179cee9ff5f52a70",
+            "sha256": "544baccd2d35d4d1c68c3ce11b7473f53a65b8db1cd0dba43ad27e73d3a3af98",
             "vendor": []
         }
     },
@@ -85,7 +85,7 @@
     },
     "hide-advanced-menu": {
         "1.0.1": {
-            "sha256": "ee6ca1eb247f20d9e4c6872d199ea633ac6850aa05da4752b7f6921d1f4b9f21",
+            "sha256": "1b378d9c37a9a307a9be44f7d2733929f87df6a3153788fe3d6d08a933729b32",
             "vendor": []
         }
     },
@@ -97,113 +97,67 @@
     },
     "insane-profile-cache": {
         "4.0.3": {
-            "sha256": "5f765bf3bc09c36433c03387110a0436b350a1baeb5995b74828d103a2f91484",
+            "sha256": "3a173c3cd59ed3dee48ed026c14ff59debbb00343181484190e0e9ed0bfbe96f",
             "vendor": []
         }
     },
     "insider": {
         "1.0.2": {
-            "sha256": "6b43f4df5addfc086be3af62b5fb12d65a811e1d4daf3f6f250a5d8a25904a46",
+            "sha256": "56fc21751a4c084ec659835e4252c873b399f0e59176b219793ea92e01a48ed9",
             "vendor": []
         }
     },
     "invitation-codes": {
         "3.1.2": {
-            "sha256": "f9560e2d1163cf64570df827c8d03378972fad093d6d7aad5a55a291c1645a4f",
+            "sha256": "c5031e199306401211f0132dd7aa6cb4f3603e7c98605fa5fd00b0af0ad07154",
             "vendor": []
         }
     },
     "legacy-api": {
         "1.1.3": {
-            "sha256": "f3c851e7f033361925c025155d08b02651dc3699d5de26ad0dc69b6740f66fb3",
+            "sha256": "313731c9d1b7679673fc931f675a8a753367efe87279e609cc11c76d48cb289f",
             "vendor": []
         }
     },
     "mojang-verification": {
         "2.0.0": {
-            "sha256": "b62dccca268ec4dfa568e2810d3a836778d0ea4950dbd7b8137299f69f9f90d0",
+            "sha256": "c00d1901b7a6ce1219680b337868b4c1c585a50daa3b7ee2b385a2df87474cab",
             "vendor": []
         }
     },
     "oauth": {
         "1.0.6": {
-            "sha256": "e2780842f9406eef4aa265fcbb26ca3369ee7d934796c0362542ca097d8a3414",
-            "vendor": [
-                "illuminate/contracts",
-                "illuminate/collections",
-                "illuminate/support",
-                "illuminate/session",
-                "illuminate/macroable",
-                "illuminate/http",
-                "illuminate/filesystem",
-                "laravel/socialite"
-            ]
+            "sha256": "9cedb5296c7b6c435912bf4d1addf758b133b68ca52afdc0ef64d257f26092e4",
+            "vendor": []
         }
     },
     "oauth-github": {
         "0.2.5": {
-            "sha256": "9f9fd74565d94e14940cb80123ac9f105b5109dccaaa59b9c7ff4df7d44c9918",
-            "vendor": [
-                "illuminate/contracts",
-                "illuminate/collections",
-                "illuminate/support",
-                "illuminate/session",
-                "illuminate/macroable",
-                "illuminate/http",
-                "illuminate/filesystem",
-                "laravel/socialite"
-            ]
+            "sha256": "18b43989be4a0e83c5c6f22f72cd47e6f4ff5b8cd781c75ee5961aea0dd26376",
+            "vendor": []
         }
     },
     "oauth-google": {
         "0.1.5": {
-            "sha256": "661d0ec2812d05c1e1e261a41472aac388c8d7815dbc365b7d2259001745bc0d",
-            "vendor": [
-                "laravel/socialite",
-                "illuminate/session",
-                "illuminate/contracts",
-                "illuminate/macroable",
-                "illuminate/support",
-                "illuminate/collections",
-                "illuminate/http",
-                "illuminate/conditionable",
-                "illuminate/filesystem"
-            ]
+            "sha256": "0a4ab2eacdf8347e554400c723a3d9c19eb352ef017e490971852927638f5c44",
+            "vendor": []
         }
     },
     "oauth-littleskin": {
         "0.2.6": {
-            "sha256": "af34e8de9587a733a8e6f7e0de2822081f5c47d4d99b9271dcd6219bd574c2a2",
-            "vendor": [
-                "illuminate/contracts",
-                "illuminate/http",
-                "illuminate/filesystem",
-                "illuminate/support",
-                "illuminate/session",
-                "illuminate/macroable",
-                "illuminate/collections",
-                "laravel/socialite"
-            ]
+            "sha256": "a087f7de16b01df00f04d9b883342c3fe74edd44ff4cf1764a1d24aa723c9121",
+            "vendor": []
         }
     },
     "oauth-microsoft-live": {
         "0.2.6": {
-            "sha256": "aea23c5f4294cf068a4f73c59f1402420c2ac291a7b276a9abda94efead310fe",
-            "vendor": [
-                "illuminate/contracts",
-                "illuminate/collections",
-                "illuminate/support",
-                "illuminate/session",
-                "illuminate/macroable",
-                "illuminate/http",
-                "illuminate/filesystem",
-                "laravel/socialite"
-            ]
+            "sha256": "29954723a637c5e08ea615279afe612bd1345b0e583bf3ae7fe33ab30b87cd61",
+            "vendor": []
         }
     },
     "password-algorithm-transition": {
         "2.2.1": {
-            "sha256": "d80ace621393f0e21be22269818590c87187ce018d4aada8279b73ea44df5bfa",
+            "sha256": "65ecfcb52f93d656b0c85e1a6b98ef344ca738c9ff1e21038ae71ff5be6245e6",
             "vendor": []
         }
     },
@@ -215,105 +169,103 @@
     },
     "predis": {
         "1.0.1": {
-            "sha256": "fa95b3b0b512987dc676bc01e19173f8274ab3c4ea9def82c4dbee3bf39a805f",
+            "sha256": "193526f5865f144d93ec97028fb1d9151a79050fc825ba48ad168aa4c1e7e099",
             "vendor": []
         }
     },
     "purge-azure-global-cdn": {
         "1.1.2": {
-            "sha256": "d089c75c0c72811b6e652d6f4faf4facf2cfd332bf7ff9a2605573748aa578d7",
+            "sha256": "11cbcbbe6589541a10db45ea9040aed08b3b106a9f31eaf0656eb94f32a43463",
             "vendor": []
         }
     },
     "refresh-ali-cdn": {
         "1.0.1": {
-            "sha256": "5de9f1e99dd4c1cbb928fbd38bf1766511c9505a08e5d0f9153f842c519404a0",
+            "sha256": "e2bd2916539fc8e4dc4576c155678188b306b923a8b43a917a4535a79187a627",
             "vendor": []
         }
     },
     "refresh-qcloud-cdn": {
         "2.1.3": {
-            "sha256": "c23332faa5690069981197e7590a8b4ad1a46a511f49272d80be6557900cfe87",
+            "sha256": "ceec6efc18ac5735afc9456435afbe3ba5d3eadea89e124c23849c41870d44c4",
             "vendor": []
         }
     },
     "remote-addr": {
         "0.1.1": {
-            "sha256": "c9d89e26c01f6f8a7e2ebe6c3e09774a53e588f515b2e090cef779e36d302248",
+            "sha256": "2a3fbbb54d6663dab2acd2b45fdfd5ec6f715510cf0cf90bbf4047542a1e0f08",
             "vendor": []
         }
     },
     "restricted-email-domains": {
         "0.3.0": {
-            "sha256": "5c4127426207296b7f467a832146d2d6e1750b98bd83363a462d7e5c00584be6",
+            "sha256": "a6c6cc2efb99ef4553a311d8cadc3d150b0ee068bb6cfdc27d4b81a804771821",
             "vendor": []
         }
     },
     "share-registration-link": {
         "2.0.2": {
-            "sha256": "8b439b792d57a6cd412152ebc3ef01114fa7053f2a6c02a64da3834970df9d5f",
+            "sha256": "7dbfc2587fa5c06054f09361736ed7afe090710429175b726dcae55bd55fb428",
             "vendor": []
         }
     },
     "single-player-limit": {
         "3.0.4": {
-            "sha256": "2e088e9356d3187e302e61216b610ce7d3e4dcef46f422d8e9102625c6a92d12",
+            "sha256": "b4320c941824f34f24d03b3acd8716886cb757c0cc3bae18c57a8b7abae7945d",
             "vendor": []
         }
     },
     "texture-description": {
         "1.3.2": {
-            "sha256": "fd7bbc1f7f500f4d8465d799aebe23941d0b8a99d0ca31744f987e1f345ff26b",
+            "sha256": "7749b44f82e35c74d9ed08a45d3d1a56c564d02d3971c8cb41d70b804320c7cc",
             "vendor": []
         }
     },
     "texture-type-cast": {
         "0.4.0": {
-            "sha256": "dabc31d2ba34f18f85086bbf9ae60f87e39201282524e50d4d3bc704ed077b4c",
+            "sha256": "7f2cca018004cd2dc5542c60f587c73c3c60fa8be7dfc3cf6d8ddf43cdc7c485",
             "vendor": []
         }
     },
     "textures-aliyun-oss": {
         "2.0.6": {
-            "sha256": "12984fd4bcfd9d9e8c1ff88b9ac6f704a175443f8c6f68b85379538bc7ba26b2",
+            "sha256": "0adeceac5c9d55a0e73054028ca7ea4e1f7c8fa3d86d6bb40c96245da229955e",
             "vendor": []
         }
     },
     "textures-qcloud-cos": {
         "2.0.5": {
-            "sha256": "bf1409dfb0b350acaf85fd4a6aaa9c724cf1a340d99b92c924c1c33a85497ad0",
+            "sha256": "b74f73705ce3a006fa7d3246035c3dbb8f7f18e81554f6428f9cbfa6a004349c",
             "vendor": []
         }
     },
     "textures-qiniu-storage": {
         "2.0.5": {
-            "sha256": "ef8792e456eebb0f335430733d5cf798870e8117532dbeb71821ffa822d6d5d6",
+            "sha256": "467466d1040cca1ed6362c80f797022c547285beddec00bc9c5f92d1619cc030",
             "vendor": []
         }
     },
     "trust-proxies": {
         "0.1.3": {
-            "sha256": "8220d36b4095cbef094037de4a488f798bead12e81fe0426ec985980c42c9d8f",
-            "vendor": [
-                "illuminate/contracts"
-            ]
+            "sha256": "30771d2884adc34b090c1e77ca8b64e967e3407573081a04c67969d8d9430f96",
+            "vendor": []
         }
     },
     "usm-api": {
         "1.2.3": {
-            "sha256": "4e8866efdedb1759100d9b356c2b5e19b5d0d425f1fa11a7afa32f2fd7b30757",
+            "sha256": "5a3d21a2150aa3048d90a697527cc2418efe7d2a673aa6e59ebec994ebc2d5d6",
             "vendor": []
         }
     },
     "yggdrasil-api": {
         "5.2.1": {
-            "sha256": "3be3f8ab3998cdafcacaafd919afa37f9d73e1337fb88f156f275e7896cc61aa",
+            "sha256": "70a7e56448c70c1bf3cdfd9b9db0437ff0c2b255d2d8a700a484b84b4509665c",
             "vendor": []
         }
     },
     "yggdrasil-connect": {
         "6.2.0": {
-            "sha256": "977fd49053325a12fe5995aada7bb9c637e70e02e01bddfb9f0c8b478ee57f0b",
+            "sha256": "8473646036bd9df79bd834fa5a7f97e1c64135f7f2aec1cb447eb46cf0b2051f",
             "vendor": []
         }
     }
