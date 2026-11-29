@@ -403,7 +403,7 @@ class PluginManager
     public function formatUnresolved(
         Collection $unsatisfied,
         Collection $conflicts,
-        Collection $vendor = null,
+        ?Collection $vendor = null,
     ): array {
         $unsatisfied = $unsatisfied->map(function ($detail, $name) {
             if ($name === 'blessing-skin-server') {

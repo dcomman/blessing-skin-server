@@ -9,7 +9,6 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Validator;
 use Symfony\Component\Yaml\Yaml;
-use ZipArchive;
 
 class LocaleController extends Controller
 {

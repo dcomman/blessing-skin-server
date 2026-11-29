@@ -75,6 +75,7 @@ class TextureController extends Controller
 
         $height = (int) $request->query('height', 200);
         $now = Carbon::now();
+
         // The height is part of the key so different sizes never share a render.
         return $this->cachedImage(
             'preview-t'.$tid.'-h'.$height."-$format",

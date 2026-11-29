@@ -84,7 +84,10 @@ describe('tencent captcha', () => {
     class TencentCaptcha {
       show = jest.fn()
 
-      constructor(_appId: string, callback: (res: Record<string, unknown>) => void) {
+      constructor(
+        _appId: string,
+        callback: (res: Record<string, unknown>) => void,
+      ) {
         challengeCallback = callback
       }
     }
@@ -100,12 +103,12 @@ describe('tencent captcha', () => {
     await act(async () => {
       promise = ref.current?.execute()
       expect(mockLoadScript).toBeCalledWith(
-        'https://turing.captcha.qcloud.com/TCaptcha.js'
+        'https://turing.captcha.qcloud.com/TCaptcha.js',
       )
       await waitFor(() => expect(challengeCallback).toBeDefined())
       challengeCallback({ ret: 0, ticket: 't01', randstr: 'r01' })
       await expect(promise).resolves.toBe(
-        JSON.stringify({ ticket: 't01', randstr: 'r01' })
+        JSON.stringify({ ticket: 't01', randstr: 'r01' }),
       )
     })
     expect(getByText(t('auth.captcha-verified'))).toBeInTheDocument()
@@ -161,7 +164,9 @@ describe('netease yidun captcha', () => {
     let promise: Promise<string> | undefined
     await act(async () => {
       promise = ref.current?.execute()
-      expect(mockLoadScript).toBeCalledWith('https://cstaticdun.126.net/load.min.js')
+      expect(mockLoadScript).toBeCalledWith(
+        'https://cstaticdun.126.net/load.min.js',
+      )
       await waitFor(() => expect(onReady).toBeDefined())
 
       const instance = { popUp: jest.fn() }
@@ -206,7 +211,7 @@ describe('cloudflare turnstile', () => {
       (_el: HTMLElement, options: { callback: (token: string) => void }) => {
         options.callback('token')
         return 'widget-id'
-      }
+      },
     )
     ;(window as any).turnstile = { render: renderWidget }
 
@@ -214,13 +219,13 @@ describe('cloudflare turnstile', () => {
     render(<Captcha ref={ref} />)
 
     expect(mockLoadScript).toBeCalledWith(
-      'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'
+      'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit',
     )
     await waitFor(() => expect(renderWidget).toBeCalled())
     expect(await ref.current?.execute()).toBe('token')
     expect(renderWidget).toBeCalledWith(
       expect.anything(),
-      expect.objectContaining({ sitekey: 'sitekey' })
+      expect.objectContaining({ sitekey: 'sitekey' }),
     )
   })
 
@@ -229,7 +234,7 @@ describe('cloudflare turnstile', () => {
       (_el: HTMLElement, options: { callback: (token: string) => void }) => {
         options.callback('token')
         return 'widget-id'
-      }
+      },
     )
     const reset = jest.fn()
     ;(window as any).turnstile = { render: renderWidget, reset }

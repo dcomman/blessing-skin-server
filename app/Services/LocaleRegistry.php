@@ -378,7 +378,8 @@ class LocaleRegistry
     }
 
     /**
-     * @param  list<string>  $ids
+     * @param list<string> $ids
+     *
      * @return list<string>
      */
     protected function sortByCatalogue(array $ids): array
