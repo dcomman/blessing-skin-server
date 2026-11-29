@@ -16,6 +16,7 @@ class MarketControllerTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
+        config(['plugins.bundled_market' => false]);
         $this->actingAs(User::factory()->superAdmin()->create());
     }
 
@@ -24,6 +25,34 @@ class MarketControllerTest extends TestCase
         $path = sys_get_temp_dir().'/vendor-map-'.uniqid().'.json';
         file_put_contents($path, json_encode($map));
         $this->app->instance(VendorMap::class, new VendorMap($path));
+    }
+
+    public function testBundledMarketListUsesLocalRegistry()
+    {
+        config(['plugins.bundled_market' => true]);
+        Http::fake();
+
+        $response = $this->getJson('/admin/plugins/market/list')->assertOk();
+        $this->assertCount(3, $response->json());
+        $this->assertEqualsCanonicalizing(
+            ['eruda', 'yggdrasil-api', 'yggdrasil-connect'],
+            array_column($response->json(), 'name')
+        );
+        Http::assertNothingSent();
+    }
+
+    public function testBundledArchiveInstallsWithoutHttp()
+    {
+        config(['plugins.bundled_market' => true]);
+        Http::fake();
+        $this->mock(Unzip::class, function ($mock) {
+            $mock->shouldReceive('frameworkPackagesInArchive')->andReturn([]);
+            $mock->shouldReceive('extract')->once();
+        });
+
+        $this->postJson('/admin/plugins/market/download', ['name' => 'eruda'])
+            ->assertJson(['code' => 0, 'message' => trans('admin.plugins.market.install-success')]);
+        Http::assertNothingSent();
     }
 
     public function testDownload()

@@ -94,13 +94,22 @@ class MarketController extends Controller
             ]), 1);
         }
 
+        $bundled = $this->bundledArchive($name, $metadata['version']);
         $path = tempnam(sys_get_temp_dir(), $name);
-        $response = Http::withOptions([
-            'sink' => $path,
-            'verify' => CaBundle::getSystemCaRootBundlePath(),
-        ])->get($metadata['dist']['url']);
+        $ok = false;
+        $status = 0;
+        if ($bundled !== null) {
+            $ok = copy($bundled, $path);
+        } else {
+            $response = Http::withOptions([
+                'sink' => $path,
+                'verify' => CaBundle::getSystemCaRootBundlePath(),
+            ])->get($metadata['dist']['url']);
+            $ok = $response->ok();
+            $status = $response->status();
+        }
 
-        if ($response->ok()) {
+        if ($ok) {
             // Tamper check: the archive of a registered release should match
             // the pinned content. A mismatch only warns — the scan below is
             // the authoritative safety gate.
@@ -132,7 +141,7 @@ class MarketController extends Controller
             return json(trans('admin.plugins.market.install-success'), 0);
         }
 
-        return json(trans('admin.download.errors.download', ['error' => $response->status()]), 1);
+        return json(trans('admin.download.errors.download', ['error' => $status]), 1);
     }
 
     protected function marketVendorCacheKey(string $name, string $version): string
@@ -140,11 +149,37 @@ class MarketController extends Controller
         return "market-vendor:$name:$version";
     }
 
+    /**
+     * Path to a vetted archive shipped with the release, if present.
+     */
+    protected function bundledArchive(string $name, string $version): ?string
+    {
+        if (!config('plugins.bundled_market', true)) {
+            return null;
+        }
+        if (!preg_match('/^[a-z0-9][a-z0-9-_]*$/i', $name)
+            || !preg_match('/^[a-z0-9][a-z0-9._-]*$/i', $version)) {
+            return null;
+        }
+        $path = resource_path('plugins/market/'.$name.'_'.$version.'.zip');
+
+        return is_file($path) ? $path : null;
+    }
+
     protected function fetch(): Collection
     {
         $lang = in_array(app()->getLocale(), config('plugins.locales'))
             ? app()->getLocale()
             : config('app.fallback_locale');
+
+        if (config('plugins.bundled_market', true)) {
+            $path = resource_path('plugins/market/registry_'.$lang.'.json');
+            if (is_file($path)) {
+                $registry = json_decode(file_get_contents($path), true);
+
+                return collect($registry['packages'] ?? []);
+            }
+        }
 
         $plugins = collect(explode(',', config('plugins.registry')))
             ->map(function ($registry) use ($lang) {

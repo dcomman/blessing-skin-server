@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "packages": [
+    {
+      "name": "eruda",
+      "version": "1.0.1",
+      "title": "Eruda",
+      "description": "适用于移动端浏览器的开发者工具。",
+      "author": "Little_Qiu",
+      "require": {
+        "blessing-skin-server": "*"
+      },
+      "dist": {
+        "type": "zip",
+        "url": "https://d2jw1l0ullrzt6.cloudfront.net/eruda_1.0.1.zip",
+        "shasum": "b7eb6bd484e9f24ad84eed347197006000a798e4a3a147763d4e65c74e31f427"
+      }
+    },
+    {
+      "name": "yggdrasil-api",
+      "version": "5.2.1",
+      "title": "Yggdrasil API",
+      "description": "Yggdrasil API + authlib-injector = ✨",
+      "author": "printempw",
+      "require": {
+        "blessing-skin-server": "^6"
+      },
+      "dist": {
+        "type": "zip",
+        "url": "https://d2jw1l0ullrzt6.cloudfront.net/yggdrasil-api_5.2.1.zip",
+        "shasum": "3be3f8ab3998cdafcacaafd919afa37f9d73e1337fb88f156f275e7896cc61aa"
+      }
+    },
+    {
+      "name": "yggdrasil-connect",
+      "version": "6.2.0",
+      "title": "Yggdrasil Connect",
+      "description": "重构版 Yggdrasil API 插件，修复了大量 Bug，添加了 Yggdrasil Connect 支持。使用之前请阅读插件 README。",
+      "author": "LittleSkin",
+      "require": {
+        "blessing-skin-server": "^6",
+        "php": "^8.1"
+      },
+      "dist": {
+        "type": "zip",
+        "url": "https://bs-plugins.littleservice.cn/yggdrasil-connect_6.2.0.zip",
+        "shasum": "977fd49053325a12fe5995aada7bb9c637e70e02e01bddfb9f0c8b478ee57f0b"
+      }
+    }
+  ]
+}
