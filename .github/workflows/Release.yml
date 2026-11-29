@@ -46,8 +46,9 @@ jobs:
         run: |
           zip -9 -r "mcss-next-${GITHUB_REF_NAME}.zip" \
             app bootstrap config database plugins public resources/lang \
-            resources/views resources/misc/textures routes storage vendor \
-            .env.example artisan server.php LICENSE README.md README-en.md UPGRADE-*.md index.html
+            resources/plugins resources/views resources/misc/textures routes storage vendor \
+            .env.example artisan server.php LICENSE README.md README-en.md \
+            PLUGIN-I18N.md UPGRADE-*.md index.html
 
       - name: Publish release
         env:
