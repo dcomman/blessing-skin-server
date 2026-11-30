@@ -115,22 +115,6 @@
       "mcss_patched": true
     },
     {
-      "name": "fix-v4-update",
-      "version": "0.2.1",
-      "title": "修复 v4 更新",
-      "description": "修复 v4 的后台更新",
-      "author": "GPlane",
-      "require": {
-        "blessing-skin-server": "^7.0.0"
-      },
-      "dist": {
-        "type": "zip",
-        "url": "https://bs-plugins.littleservice.cn/fix-v4-update_0.2.1.zip",
-        "shasum": "145a890076532754383694be359a80fcf4d3c824314b2abb3f0d76c247bb4cac"
-      },
-      "mcss_patched": true
-    },
-    {
       "name": "forum-integration",
       "version": "4.1.1",
       "title": "论坛数据对接",

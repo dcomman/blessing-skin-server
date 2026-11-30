@@ -47,12 +47,6 @@
             "vendor": []
         }
     },
-    "fix-v4-update": {
-        "0.2.1": {
-            "sha256": "145a890076532754383694be359a80fcf4d3c824314b2abb3f0d76c247bb4cac",
-            "vendor": []
-        }
-    },
     "forum-integration": {
         "4.1.1": {
             "sha256": "2449753fa07c60af7bec6c7e8def4944b95cf4cb67e15d5ffd24139a2cb6ec4c",
