@@ -162,6 +162,7 @@ meta:
     title: Other Custom <meta> Tags
 
 recaptcha:
+  section_title: Captcha
   captcha_provider:
     title: Provider
     description: Choose the human-verification provider. If you upgraded from an old version with reCAPTCHA configured, reCAPTCHA keeps working even when this stays "Built-in".

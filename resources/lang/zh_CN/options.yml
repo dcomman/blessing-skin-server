@@ -145,6 +145,7 @@ meta:
   meta_extras:
     title: 其它自定义 <meta> 标签
 recaptcha:
+  section_title: 人机验证
   captcha_provider:
     title: 认证方式
     description: 选择人机验证服务的提供方。若从旧版升级且已配置 reCAPTCHA，即使此处保持「内置图片验证码」，reCAPTCHA 也会继续生效。

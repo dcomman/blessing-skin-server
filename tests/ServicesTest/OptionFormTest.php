@@ -282,7 +282,7 @@ class OptionFormTest extends TestCase
 
     public function testCaptchaTemplatePanels()
     {
-        $form = new OptionForm('recaptcha', trans('options.recaptcha.captcha_provider.title'));
+        $form = new OptionForm('recaptcha', trans('options.recaptcha.section_title'));
         $form->select('captcha_provider')
             ->option('builtin', trans('options.recaptcha.provider_builtin'))
             ->option('recaptcha', trans('options.recaptcha.provider_recaptcha'))
@@ -294,11 +294,13 @@ class OptionFormTest extends TestCase
 
         $crawler = new Crawler($form->render());
         $this->assertEquals(
-            trans('options.recaptcha.captcha_provider.title'),
+            trans('options.recaptcha.section_title'),
             trim($crawler->filter('.card-title')->text())
         );
-        $this->assertCount(1, $crawler->filter('.card-header select[name="captcha_provider"]'));
+        $this->assertCount(1, $crawler->filter('.card > .card-header'));
+        $this->assertCount(1, $crawler->filter('form select[name="captcha_provider"]'));
         $this->assertCount(1, $crawler->filter('form input[name="option"][value="recaptcha"]'));
+        $this->assertCount(1, $crawler->filter('.card-body .container-fluid'));
         $this->assertCount(5, $crawler->filter('[data-captcha-panel]'));
         $this->assertStringContainsString(
             'display: block',

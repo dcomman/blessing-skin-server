@@ -210,7 +210,7 @@ class OptionsController extends Controller
             $form->textarea('meta_extras')->rows(6);
         })->handle();
 
-        $recaptcha = Option::form('recaptcha', trans('options.recaptcha.captcha_provider.title'), function ($form) {
+        $recaptcha = Option::form('recaptcha', trans('options.recaptcha.section_title'), function ($form) {
             $form->select('captcha_provider')
                 ->option('builtin', trans('options.recaptcha.provider_builtin'))
                 ->option('recaptcha', trans('options.recaptcha.provider_recaptcha'))
