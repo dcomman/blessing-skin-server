@@ -6,12 +6,43 @@
     <title>{{ site_name }}</title>
     <style>
       .hp-wrapper {
+        position: relative;
         {% if fixed_bg %}
           background-color: rgba(0, 0, 0, 0);
         {% else %}
           background-image: url('{{ home_pic_url }}');
+          background-size: cover;
+          background-position: center center;
+          background-repeat: no-repeat;
         {% endif %}
       }
+      {% if home_pic_url %}
+        /* 底图上叠一层由深到浅再转深的暗角，保证白色标题与按钮在任何底图上都可读 */
+        .hp-wrapper::before {
+          content: '';
+          position: absolute;
+          top: 0;
+          right: 0;
+          bottom: 0;
+          left: 0;
+          z-index: 0;
+          pointer-events: none;
+          background-image: linear-gradient(
+            180deg,
+            rgba(0, 0, 0, 0.35) 0%,
+            rgba(0, 0, 0, 0.12) 40%,
+            rgba(0, 0, 0, 0.45) 100%
+          );
+        }
+        .hp-wrapper > .container {
+          position: relative;
+          z-index: 1;
+        }
+        /* 页脚版权在 without-intro 时是 fixed 定位，只提层级、不改定位 */
+        .hp-wrapper > #copyright {
+          z-index: 1;
+        }
+      {% endif %}
     </style>
     {{ include('assets.home-css', ignore_missing = true) }}
   </head>
