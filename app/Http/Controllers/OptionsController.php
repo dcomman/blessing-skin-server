@@ -210,27 +210,28 @@ class OptionsController extends Controller
             $form->textarea('meta_extras')->rows(6);
         })->handle();
 
-        $recaptcha = Option::form('recaptcha', 'reCAPTCHA', function ($form) {
+        $recaptcha = Option::form('recaptcha', trans('options.recaptcha.captcha_provider.title'), function ($form) {
             $form->select('captcha_provider')
                 ->option('builtin', trans('options.recaptcha.provider_builtin'))
                 ->option('recaptcha', trans('options.recaptcha.provider_recaptcha'))
                 ->option('tcaptcha', trans('options.recaptcha.provider_tcaptcha'))
                 ->option('necaptcha', trans('options.recaptcha.provider_necaptcha'))
                 ->option('turnstile', trans('options.recaptcha.provider_turnstile'))
-                ->description();
+                ->description()
+                ->panel('selector');
 
-            $form->text('recaptcha_sitekey', 'sitekey');
-            $form->text('recaptcha_secretkey', 'secretkey');
-            $form->checkbox('recaptcha_invisible')->label();
+            $form->text('recaptcha_sitekey', 'sitekey')->panel('recaptcha');
+            $form->text('recaptcha_secretkey', 'secretkey')->panel('recaptcha');
+            $form->checkbox('recaptcha_invisible')->label()->panel('recaptcha');
 
-            $form->text('tcaptcha_app_id');
-            $form->text('tcaptcha_secret_key');
-            $form->text('necaptcha_captcha_id');
-            $form->text('necaptcha_secret_id');
-            $form->text('necaptcha_secret_key');
-            $form->text('turnstile_sitekey');
-            $form->text('turnstile_secretkey');
-        })->handle();
+            $form->text('tcaptcha_app_id')->panel('tcaptcha');
+            $form->text('tcaptcha_secret_key')->panel('tcaptcha');
+            $form->text('necaptcha_captcha_id')->panel('necaptcha');
+            $form->text('necaptcha_secret_id')->panel('necaptcha');
+            $form->text('necaptcha_secret_key')->panel('necaptcha');
+            $form->text('turnstile_sitekey')->panel('turnstile');
+            $form->text('turnstile_secretkey')->panel('turnstile');
+        })->template('forms.captcha')->handle();
 
         return view('admin.options')
             ->with('forms', compact('general', 'announ', 'meta', 'recaptcha'));

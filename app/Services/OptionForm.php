@@ -43,6 +43,7 @@ class OptionForm
     protected $renderWithoutTable = false;
     protected $renderInputTagsOnly = false;
     protected $renderWithoutSubmitButton = false;
+    protected $template = 'forms.form';
 
     /**
      * Create a new option form instance.
@@ -306,6 +307,14 @@ class OptionForm
         return $this;
     }
 
+    /** Override the Twig view used to render this form. */
+    public function template(string $view): self
+    {
+        $this->template = $view;
+
+        return $this;
+    }
+
     /**
      * Get the string contents of the option form.
      */
@@ -327,7 +336,7 @@ class OptionForm
 
         $this->assignValues();
 
-        return view('forms.form')
+        return view($this->template)
             ->with(get_object_vars($this))
             ->render();
     }
@@ -357,6 +366,9 @@ class OptionFormItem
 
     public $description;
 
+    /** Optional rendering panel key, used by custom form templates. */
+    public $panel;
+
     protected $parentId;
 
     public function __construct(string $id, $name = null)
@@ -368,6 +380,13 @@ class OptionFormItem
     public function setParentId($id)
     {
         $this->parentId = $id;
+
+        return $this;
+    }
+
+    public function panel(string $panel): self
+    {
+        $this->panel = $panel;
 
         return $this;
     }

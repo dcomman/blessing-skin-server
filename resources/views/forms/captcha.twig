@@ -1,0 +1,97 @@
+<div class="card card-{{ type }}" data-captcha-form>
+  <form method="post">
+    {{ csrf_field() }}
+    <input type="hidden" name="option" value="{{ id }}">
+    <div class="card-header">
+      <div class="d-flex flex-wrap justify-content-between align-items-center">
+        <h3 class="card-title mb-0">{{ title }}</h3>
+        <div class="captcha-provider-select" style="min-width: 260px;">
+          {% for item in items %}
+            {% if item.panel == 'selector' %}
+              {{ item.render()|raw }}
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      {% for message in messages %}
+        <div class="callout callout-{{ message.type }}">{{ message.content|raw }}</div>
+      {% endfor %}
+
+      {% for alert in alerts %}
+        <div class="alert alert-{{ alert.type }}">
+          {% if alert.type == 'success' %}
+            <i class="fas fa-check icon"></i>
+          {% elseif alert.type == 'info' %}
+            <i class="fas fa-info icon"></i>
+          {% elseif alert.type == 'warning' %}
+            <i class="fas fa-exclamation-triangle icon"></i>
+          {% elseif alert.type == 'danger' %}
+            <i class="fas fa-times-circle icon"></i>
+          {% endif %}
+          <span>{{ alert.content }}</span>
+        </div>
+      {% endfor %}
+
+      {% for item in items %}
+        {% if item.panel == 'selector' and item.description %}
+          <p class="description">{{ item.description|raw }}</p>
+        {% endif %}
+      {% endfor %}
+
+      {% set current = items[0].value %}
+      {% for provider in ['builtin', 'recaptcha', 'tcaptcha', 'necaptcha', 'turnstile'] %}
+        <div
+          class="captcha-panel"
+          data-captcha-panel="{{ provider }}"
+          style="display: {{ current == provider ? 'block' : 'none' }};"
+        >
+          {% for item in items %}
+            {% if item.panel == provider %}
+              <div class="row my-3">
+                <div class="col-sm-4">{{ item.name }} {{ item.hint|raw }}</div>
+                <div class="col-sm-8">
+                  {{ item.render()|raw }}
+                  {% if item.description %}
+                    <p class="description">{{ item.description|raw }}</p>
+                  {% endif %}
+                </div>
+              </div>
+            {% endif %}
+          {% endfor %}
+          {% if provider == 'builtin' %}
+            <p class="text-muted mb-0">{{ trans('options.recaptcha.provider_hint_builtin') }}</p>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+    <div class="card-footer">
+      {% for button in buttons %}
+        {% if button.href %}
+          <a href="{{ button.href }}" class="{{ button.class|join(' ') }}">{{ button.text|raw }}</a>
+        {% else %}
+          <button type="{{ button.type }}" name="{{ button.name }}" class="{{ button.class|join(' ') }}">
+            {{ button.text|raw }}
+          </button>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </form>
+</div>
+<script>
+  (function () {
+    var form = document.querySelector('[data-captcha-form]');
+    if (!form) return;
+    var select = form.querySelector('[name="captcha_provider"]');
+    var panels = form.querySelectorAll('[data-captcha-panel]');
+    function sync() {
+      var current = select ? select.value : 'builtin';
+      Array.prototype.forEach.call(panels, function (panel) {
+        panel.style.display = panel.getAttribute('data-captcha-panel') === current ? 'block' : 'none';
+      });
+    }
+    if (select) select.addEventListener('change', sync);
+    sync();
+  })();
+</script>

@@ -279,4 +279,42 @@ class OptionFormTest extends TestCase
         $crawler = new Crawler($form->render());
         $this->assertEquals('disabled', $crawler->filter('[name=t]')->attr('disabled'));
     }
+
+    public function testCaptchaTemplatePanels()
+    {
+        $form = new OptionForm('recaptcha', trans('options.recaptcha.captcha_provider.title'));
+        $form->select('captcha_provider')
+            ->option('builtin', trans('options.recaptcha.provider_builtin'))
+            ->option('recaptcha', trans('options.recaptcha.provider_recaptcha'))
+            ->value('recaptcha')
+            ->panel('selector');
+        $form->text('recaptcha_sitekey', 'sitekey')->value('key')->panel('recaptcha');
+        $form->text('tcaptcha_app_id')->value('tc')->panel('tcaptcha');
+        $this->assertSame($form, $form->template('forms.captcha'));
+
+        $crawler = new Crawler($form->render());
+        $this->assertEquals(
+            trans('options.recaptcha.captcha_provider.title'),
+            trim($crawler->filter('.card-title')->text())
+        );
+        $this->assertCount(1, $crawler->filter('.card-header select[name="captcha_provider"]'));
+        $this->assertCount(1, $crawler->filter('form input[name="option"][value="recaptcha"]'));
+        $this->assertCount(5, $crawler->filter('[data-captcha-panel]'));
+        $this->assertStringContainsString(
+            'display: block',
+            $crawler->filter('[data-captcha-panel="recaptcha"]')->attr('style')
+        );
+        $this->assertStringContainsString(
+            'display: none',
+            $crawler->filter('[data-captcha-panel="tcaptcha"]')->attr('style')
+        );
+        $this->assertCount(
+            1,
+            $crawler->filter('[data-captcha-panel="recaptcha"] input[name="recaptcha_sitekey"]')
+        );
+        $this->assertCount(
+            0,
+            $crawler->filter('[data-captcha-panel="tcaptcha"] input[name="recaptcha_sitekey"]')
+        );
+    }
 }

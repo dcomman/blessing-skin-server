@@ -170,6 +170,7 @@ recaptcha:
   provider_tcaptcha: Tencent Cloud Captcha (TCaptcha)
   provider_necaptcha: NetEase Yidun Captcha
   provider_turnstile: Cloudflare Turnstile
+  provider_hint_builtin: The built-in image captcha needs no third-party configuration.
   tcaptcha_app_id: TCaptcha AppID
   tcaptcha_secret_key: TCaptcha AppSecretKey
   necaptcha_captcha_id: Yidun captchaId
