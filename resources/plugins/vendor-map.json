@@ -262,11 +262,5 @@
             "sha256": "70a7e56448c70c1bf3cdfd9b9db0437ff0c2b255d2d8a700a484b84b4509665c",
             "vendor": []
         }
-    },
-    "yggdrasil-connect": {
-        "6.2.0": {
-            "sha256": "8473646036bd9df79bd834fa5a7f97e1c64135f7f2aec1cb447eb46cf0b2051f",
-            "vendor": []
-        }
     }
 }

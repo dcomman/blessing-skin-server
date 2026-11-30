@@ -4,7 +4,7 @@
 
 ## 收录范围
 
-从社区 registry 的 45 个插件中，按用户清单收录 **41 个**，并完成 7.x 适配改造：
+从社区 registry 的 45 个插件中，按用户清单收录 **40 个**，并完成 7.x 适配改造：
 
 - 版本约束统一改为 `^7.0.0`（fast-login 的 mojang-verification 约束同步改为 `^2.0`）
 - 6 个自带框架 vendor 的包只剥除 `illuminate/*` / `symfony/*` / `laravel/framework/*`，保留插件自己的 SDK（Socialite、fideloper/proxy、predis、云存储 SDK 等）
@@ -13,11 +13,11 @@
 - `trust-proxies` 使用 Laravel 11 已删除的 `Request::HEADER_X_FORWARDED_ALL`，改为四个现行常量的位或
 - 所有包的 sha256 已重算并写入 `resources/plugins/vendor-map.json`，vendor 标记清空（框架组件均已剥离）
 
-**未收录**：fast-login（依赖链满足后仍导致全站 500）；用户原清单中 N 掉的 hello-dolly / hitokoto / pray-for-kyoto-animation。
+**未收录**：fast-login（依赖链满足后仍导致全站 500）；用户原清单中 N 掉的 hello-dolly / hitokoto / pray-for-kyoto-animation；**yggdrasil-connect**（2026-11-30 用户确认已无用，从内置市场移除，其 zip 与 registry / vendor-map 条目一并删除）。
 
 ## 实测
 
-41 个包全部在 wt-test（Laravel 13 + Passport 13）上逐插件安装、启用并跑首页 / 登录 / 皮肤库 / 后台冒烟；依赖型插件（single-player-limit、oauth、mojang-verification 链）单独按依赖顺序复测。详细结果见 `notes\T20-插件批量升级与内置市场-20261129.md`。
+41 个包曾全部在 wt-test（Laravel 13 + Passport 13）上逐插件安装、启用并跑首页 / 登录 / 皮肤库 / 后台冒烟；依赖型插件（single-player-limit、oauth、mojang-verification 链）单独按依赖顺序复测。yggdrasil-connect 于 2026-11-30 移除后当前收录 **40 个**。详细结果见 `notes\T20-插件批量升级与内置市场-20261129.md`。
 
 ## 版权
 

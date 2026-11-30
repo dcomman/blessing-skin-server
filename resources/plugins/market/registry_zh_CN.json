@@ -647,23 +647,6 @@
         "shasum": "70a7e56448c70c1bf3cdfd9b9db0437ff0c2b255d2d8a700a484b84b4509665c"
       },
       "mcss_patched": true
-    },
-    {
-      "name": "yggdrasil-connect",
-      "version": "6.2.0",
-      "title": "Yggdrasil Connect",
-      "description": "重构版 Yggdrasil API 插件，修复了大量 Bug，添加了 Yggdrasil Connect 支持。使用之前请阅读插件 README。",
-      "author": "LittleSkin",
-      "require": {
-        "blessing-skin-server": "^7.0.0",
-        "php": "^8.1"
-      },
-      "dist": {
-        "type": "zip",
-        "url": "https://bs-plugins.littleservice.cn/yggdrasil-connect_6.2.0.zip",
-        "shasum": "8473646036bd9df79bd834fa5a7f97e1c64135f7f2aec1cb447eb46cf0b2051f"
-      },
-      "mcss_patched": true
     }
   ]
 }
