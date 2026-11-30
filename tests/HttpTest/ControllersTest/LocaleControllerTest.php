@@ -42,24 +42,24 @@ class LocaleControllerTest extends TestCase
             ->assertSee('Internationalization')
             ->assertSee('English')
             ->assertSee('中文（繁体）')
-            ->assertSee('ja_JP'); // installed but not added: in the "available" card
+            ->assertSee('ko_KR'); // installed but not added: in the "available" card
     }
 
     public function testAddAndRemove()
     {
-        $this->post('/admin/i18n/ja_JP')
+        $this->post('/admin/i18n/ko_KR')
             ->assertRedirect('/admin/i18n')
             ->assertSessionHas('success');
 
-        $this->assertContains('ja_JP', app(LocaleRegistry::class)->added());
-        $this->assertTrue(app(LocaleRegistry::class)->isEnabled('ja_JP'));
+        $this->assertContains('ko_KR', app(LocaleRegistry::class)->added());
+        $this->assertTrue(app(LocaleRegistry::class)->isEnabled('ko_KR'));
 
-        $this->delete('/admin/i18n/ja_JP')
+        $this->delete('/admin/i18n/ko_KR')
             ->assertRedirect('/admin/i18n')
             ->assertSessionHas('success');
-        $this->assertNotContains('ja_JP', app(LocaleRegistry::class)->added());
+        $this->assertNotContains('ko_KR', app(LocaleRegistry::class)->added());
         // Files stay on disk.
-        $this->assertTrue(app(LocaleRegistry::class)->isInstalled('ja_JP'));
+        $this->assertTrue(app(LocaleRegistry::class)->isInstalled('ko_KR'));
     }
 
     public function testDisableAndEnable()

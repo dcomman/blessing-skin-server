@@ -102,7 +102,7 @@ class LocaleController extends Controller
     /**
      * Install a language pack from a zip.
      *
-     * Accepted layouts: `ja_JP/*.yml`, `*.yml` next to an info.yml that names
+     * Accepted layouts: `ko_KR/*.yml`, `*.yml` next to an info.yml that names
      * the locale, or a single top-level directory. Anything else is rejected —
      * this endpoint must never write outside resources/lang/<locale>.
      */
@@ -187,7 +187,7 @@ class LocaleController extends Controller
             fn ($dir) => count(glob($dir.'/*.yml') ?: []) > 0,
         ));
 
-        // `ja_JP/*.yml` — the directory name is the locale.
+        // `ko_KR/*.yml` — the directory name is the locale.
         if (count($subdirs) === 1) {
             return [$subdirs[0], basename($subdirs[0])];
         }
@@ -205,7 +205,7 @@ class LocaleController extends Controller
     /**
      * Optional info.yml shipped with a pack:
      *
-     *   name: 日本語
+     *   name: 한국어
      *   short_name: ja
      *
      * `locale` is only consulted when the archive has no top-level directory.

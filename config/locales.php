@@ -72,10 +72,6 @@ return [
         'name' => 'Italiano',
         'short_name' => 'it',
     ],
-    'ja_JP' => [
-        'name' => '日本語',
-        'short_name' => 'ja',
-    ],
     'ko_KR' => [
         'name' => '한국어',
         'short_name' => 'ko',

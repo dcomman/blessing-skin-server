@@ -51,7 +51,7 @@ class LocaleRegistryTest extends TestCase
         $available = array_keys($this->registry->available());
 
         $this->assertNotContains('en', $available);
-        $this->assertContains('ja_JP', $available);
+        $this->assertContains('ko_KR', $available);
         $this->assertContains('de_DE', $available);
     }
 
@@ -69,12 +69,12 @@ class LocaleRegistryTest extends TestCase
 
     public function testAddPutsLocaleOnListAndEnablesIt()
     {
-        $this->assertNotContains('ja_JP', $this->registry->added());
+        $this->assertNotContains('ko_KR', $this->registry->added());
 
-        $this->registry->add('ja_JP');
+        $this->registry->add('ko_KR');
 
-        $this->assertContains('ja_JP', $this->registry->added());
-        $this->assertTrue($this->registry->isEnabled('ja_JP'));
+        $this->assertContains('ko_KR', $this->registry->added());
+        $this->assertTrue($this->registry->isEnabled('ko_KR'));
     }
 
     public function testRemoveKeepsPackOnDisk()

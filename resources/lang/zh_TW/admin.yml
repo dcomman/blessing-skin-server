@@ -89,13 +89,13 @@ i18n:
     confirm_remove: 確定將「:name」從語言列表移除嗎？語言包檔案仍保留在磁碟上，之後可重新添加。
     cannot_disable: 無法停用「:name」，它是預設語言或最後一種已啟用的語言。
     cannot_remove: 無法移除「:name」，它是預設語言或最後一種已啟用的語言。
-    hint: 使用開關按鈕啟用或停用語言；「移除」只是把語言從列表中去掉，不會刪除語言包檔案。右側可上傳 zip 安裝新的語言包（支援 ja_JP/*.yml 目錄結構，或壓縮檔根目錄直接放 .yml 檔案並附 info.yml）。
+    hint: 使用開關按鈕啟用或停用語言；「移除」只是把語言從列表中去掉，不會刪除語言包檔案。右側可上傳 zip 安裝新的語言包（支援 ko_KR/*.yml 目錄結構，或壓縮檔根目錄直接放 .yml 檔案並附 info.yml）。
     text_hint: 該詞條覆蓋只對「:name」生效，優先級高於語言包原文。
     upload_title: 上傳語言包
     upload_file: 語言包檔案（.zip）
     upload_choose: 選擇檔案
     upload_locale: 語言代碼（可選）
-    upload_locale_hint: 壓縮檔包含單個頂層目錄（如 ja_JP）時可自動識別，否則請填寫語言代碼。
+    upload_locale_hint: 壓縮檔包含單個頂層目錄（如 ko_KR）時可自動識別，否則請填寫語言代碼。
     upload: 上傳
     upload_unrecognised: 無法識別語言包結構，請確認壓縮檔內是語言目錄或 .yml 檔案。
     uploaded: 語言包「:name」已安裝並啟用。

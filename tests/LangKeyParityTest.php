@@ -10,7 +10,7 @@ use Symfony\Component\Yaml\Yaml;
  * zh_CN 是本站的主语言（config/app.php 的 locale），它的 key 必须与 en 完全对齐：
  * 少一个 key 会在页面上露出英文（fallback），多一个 key 则是没人引用的死条目。
  *
- * 其它语言（de_DE / ja_JP / zh_TW …）靠 en 兜底，暂不强制，留待社区翻译跟进。
+ * 其它语言（de_DE / ko_KR / zh_TW …）靠 en 兜底，暂不强制，留待社区翻译跟进。
  */
 class LangKeyParityTest extends TestCase
 {
