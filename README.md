@@ -87,6 +87,8 @@ cp resources/assets/src/images/bg.webp resources/assets/src/images/favicon.ico p
 
 （上面就是 CI 用的构建步骤；手工部署的完整流程见上游「手动构建」文档，注意那份文档针对 6.x。）
 
+> **首页底图（T25 起）**：仓库自带 `public/images/bg.webp` 作为首页默认底图，`config/options.php` 的 `home_pic_url` 默认指向它，**不需要任何构建 / 复制步骤**。上面最后一行把 `bg.webp` 复制到 `public/app/` 只为兼容库里仍填着 `./app/bg.webp` 的老站点；新站点或后台已改过路径的站点可以忽略。要换底图：覆盖 `public/images/bg.webp`，或在「站点配置 → 首页背景图」填自己的 URL。
+
 ## 从 6.0.x 升级到 7.0.0
 
 ```bash
