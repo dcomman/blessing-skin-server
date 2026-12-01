@@ -10,7 +10,7 @@
 
 > **MCSS NEXT** 是 [Blessing Skin Server](https://github.com/bs-community/blessing-skin-server) **6.0.3** 的衍生版（fork）：保留上游 MIT 许可与版权署名，并在其上完成两项安全修复（[#685](https://github.com/bs-community/blessing-skin-server/pull/685) / [#676](https://github.com/bs-community/blessing-skin-server/pull/676)）与 **Laravel 13 / PHP 8.3–8.5** 升级。
 >
-> **从 6.0.x 升级前请先读 [UPGRADE-7.0.0.md](./UPGRADE-7.0.0.md)** —— 破坏性变更、迁移步骤与回滚方式都在那里。已在 **7.0.x** 上的站升级到 **7.1.0** 只需替换代码、清缓存并跑一次 `php artisan update`，见 [UPGRADE-7.1.0.md](./UPGRADE-7.1.0.md)。
+> **从 6.0.x 升级前请先读 [UPGRADE-7.0.0.md](./UPGRADE-7.0.0.md)** —— 破坏性变更、迁移步骤与回滚方式都在那里。已在 7.x 上的站升级到 **7.2.4** 只需替换代码、清缓存并跑一次 `php artisan update`，见 [UPGRADE-7.2.4.md](./UPGRADE-7.2.4.md)。
 
 优雅的开源 Minecraft 皮肤站，现在，回应您的等待。
 
@@ -26,7 +26,14 @@ Blessing Skin 是一款能让您上传、管理和分享您的 Minecraft 皮肤�
 | `7.0.0` | Laravel 13.44.1 | `^8.3` | MySQL 8.4 / SQLite | 首个 Laravel 13 版本，OAuth 客户端管理页失效（已在 7.0.1 修复） |
 | **`7.0.1`** | **Laravel 13.44.1** | **`^8.3`** | MySQL 8.4 / SQLite | 修复 OAuth 客户端管理回归、全新安装建表冲突与旧客户端密钥校验 |
 | `7.0.2` | Laravel 13.44.1 | `^8.3` | MySQL 8.4 / SQLite | 点赞计数钳到 0（MySQL 无符号列不再报 500）、`POST /oauth/clients` 回到 201、发布包补 `server.php` |
-| **`7.1.0`** | **Laravel 13.44.1** | **`^8.3`** | MySQL 8.4 / SQLite | **当前主线**：站点版本号归一到 7.1.0、OAuth 授权页恢复 i18n、语言包一致性守卫 |
+| `7.1.0` | Laravel 13.44.1 | `^8.3` | MySQL 8.4 / SQLite | 站点版本号归一到 7.1.0、OAuth 授权页恢复 i18n、语言包一致性守卫 |
+| `7.2.0` | Laravel 13.44.1 | `^8.3` | MySQL 8.4 / SQLite | 国内人机验证五选一、插件 vendor 守卫与市场哈希指纹、皮肤库缩略图 500 修复 |
+| `7.2.1` | Laravel 13.44.1 | `^8.3` | MySQL 8.4 / SQLite | 内置插件市场：39 个本地 zip，零外网安装 |
+| `7.2.2` | Laravel 13.44.1 | `^8.3` | MySQL 8.4 / SQLite | 批量升级并实测第三方插件，市场收录 41 个 |
+| `7.2.3` | Laravel 13.44.1 | `^8.3` | MySQL 8.4 / SQLite | 认证方式下拉联动、市场精简至 39、语言 12 种、首页内置底图 |
+| **`7.2.4`** | **Laravel 13.44.1** | **`^8.3`** | MySQL 8.4 / SQLite | **当前主线**：修复 OAuth 系列插件在 Laravel 13 下的启动错误、移除 usm-api 失效路由 |
+
+> **更新检查**：本 fork 提供仓库内的 [`update.json`](./update.json)（`latest` = 7.2.4），不再依赖上游 Azure DevOps 清单。部署时把该文件放到站点 `public/` 目录，并在 `.env` 设置 `UPDATE_SOURCE=http://你的站点地址/update.json`，清缓存后后台更新检查即可识别最新版本。
 
 ## 特性
 
