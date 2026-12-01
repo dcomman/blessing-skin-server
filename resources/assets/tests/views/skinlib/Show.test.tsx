@@ -657,3 +657,62 @@ describe('delete texture', () => {
     expect(getByRole('alert')).toHaveClass('alert-danger')
   })
 })
+
+describe('rate texture', () => {
+  beforeEach(() => {
+    fetch.get.mockResolvedValue(fixtureSkin)
+  })
+
+  it('shows average and count from blessing.extra', async () => {
+    window.blessing.extra.currentUid = fixtureSkin.uploader + 1
+    window.blessing.extra.rating = { avg: 3.5, count: 2, mine: 0 }
+
+    const { queryByText } = render(<Show />)
+    await waitFor(() => expect(fetch.get).toBeCalledTimes(1))
+
+    expect(queryByText('3.5 / 5 (2)')).toBeInTheDocument()
+    expect(queryByText(t('skinlib.show.rating'))).toBeInTheDocument()
+  })
+
+  it('shows placeholder without any rating', async () => {
+    window.blessing.extra.currentUid = fixtureSkin.uploader + 1
+    window.blessing.extra.rating = { avg: 0, count: 0, mine: 0 }
+
+    const { queryByText } = render(<Show />)
+    await waitFor(() => expect(fetch.get).toBeCalledTimes(1))
+
+    expect(queryByText(t('skinlib.show.no-rating'))).toBeInTheDocument()
+  })
+
+  it('hides stars for guest', async () => {
+    window.blessing.extra.currentUid = 0
+    window.blessing.extra.rating = { avg: 3.5, count: 2, mine: 0 }
+
+    const { queryAllByTitle } = render(<Show />)
+    await waitFor(() => expect(fetch.get).toBeCalledTimes(1))
+
+    expect(queryAllByTitle(t('skinlib.show.rating-hint'))).toHaveLength(0)
+  })
+
+  it('submits rating and refreshes stats', async () => {
+    window.blessing.extra.currentUid = fixtureSkin.uploader + 1
+    window.blessing.extra.rating = { avg: 3.5, count: 2, mine: 3 }
+    fetch.put.mockResolvedValue({
+      code: 0,
+      message: 'ok',
+      data: { avg: 4, count: 3 },
+    })
+
+    const { queryAllByTitle, queryByText } = render(<Show />)
+    await waitFor(() => expect(fetch.get).toBeCalledTimes(1))
+
+    fireEvent.click(queryAllByTitle(t('skinlib.show.rating-hint'))[3]!)
+
+    await waitFor(() =>
+      expect(fetch.put).toBeCalledWith(urls.texture.rating(fixtureSkin.tid), {
+        rating: 4,
+      }),
+    )
+    expect(queryByText('4.0 / 5 (3)')).toBeInTheDocument()
+  })
+})

@@ -5,9 +5,6 @@ show:
   title: 材质详情
   deleted: 请求的材质文件已经被删除
   private: 请求的材质已经设为私密，仅上传者和管理员可查看
-  rating: 材质评分
-  rating-hint: 点击星星评分（1 至 5 星）
-  no-rating: 暂无评分
 upload:
   title: 上传材质
   name-rule: 材质名称应该小于 32 个字节且不能包含奇怪的符号

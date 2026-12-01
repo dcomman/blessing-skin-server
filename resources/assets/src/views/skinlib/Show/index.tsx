@@ -71,8 +71,14 @@ const Show: React.FC = () => {
 
   useEffect(() => {
     setLiked(blessing.extra.inCloset as boolean)
-    setMyRating(ratingInfo.mine)
   }, [])
+
+  // `useBlessingExtra` 首帧返回默认值，真正的数据要等它内部的 effect 跑完才到位，
+  // 所以评分状态必须跟着 ratingInfo 走，不能在挂载时快照一次。
+  useEffect(() => {
+    setRatingStats({ avg: ratingInfo.avg, count: ratingInfo.count })
+    setMyRating(ratingInfo.mine)
+  }, [ratingInfo])
 
   const handleEditName = async () => {
     let name: string
@@ -440,7 +446,7 @@ const Show: React.FC = () => {
                         : t('skinlib.show.no-rating')}
                     </span>
                     {currentUid > 0 && (
-                      <span title={t('skinlib.show.rating-hint')}>
+                      <span>
                         {[1, 2, 3, 4, 5].map((value) => (
                           <button
                             key={value}

@@ -81,6 +81,9 @@ skinlib:
     name: 名称
     edit: 修改
     model: 适用模型
+    rating: 材质评分
+    rating-hint: 点击星星评分（1 至 5 星）
+    no-rating: 暂无评分
     size: 文件大小
     uploader: 上传者
     upload-at: 上传日期
@@ -153,6 +156,9 @@ user:
     create: 创建应用
     confirmRemove: 确认要删除这个应用吗？此操作不可撤销。
 admin:
+  plugins:
+    vendor:
+      bundled: 自带 vendor
   operationsTitle: 更多操作
   permission: 权限
   deleteUser: 删除

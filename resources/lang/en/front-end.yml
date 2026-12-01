@@ -75,6 +75,9 @@ skinlib:
     cost: It costs you about :score score.
     award: You'll be awarded :score score(s) by uploading public texture.
   show:
+    rating: Rating
+    rating-hint: Click a star to rate (1 to 5 stars)
+    no-rating: No rating yet
     anonymous: You must login to use closets
     likes: People who like this
     detail: Details
@@ -156,6 +159,9 @@ user:
     confirmRemove: Are you sure to delete this app? You won't be able to undo this.
 
 admin:
+  plugins:
+    vendor:
+      bundled: Bundled vendor
   operationsTitle: Operations
   permission: Permission
   deleteUser: Delete
