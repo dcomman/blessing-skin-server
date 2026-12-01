@@ -167,10 +167,10 @@ const Show: React.FC = () => {
   }
 
   const handleRate = async (value: number) => {
-    const { code, message, data } = await fetch.put<fetch.ResponseBody<RatingStats>>(
-      urls.texture.rating(texture.tid),
-      { rating: value },
-    )
+    const url = urls.texture.rating(texture.tid)
+    const { code, message, data } = await fetch.put<
+      fetch.ResponseBody<RatingStats>
+    >(url, { rating: value })
     if (code === 0) {
       toast.success(message)
       setMyRating(value)
@@ -179,6 +179,11 @@ const Show: React.FC = () => {
       toast.error(message)
     }
   }
+
+  const ratingLabel =
+    ratingStats.count > 0
+      ? `${ratingStats.avg.toFixed(1)} / 5 (${ratingStats.count})`
+      : t('skinlib.show.no-rating')
 
   const handleReport = async () => {
     const prompt = (() => {
@@ -440,11 +445,7 @@ const Show: React.FC = () => {
                   <Skeleton />
                 ) : (
                   <div className="d-flex align-items-center flex-wrap">
-                    <span className="mr-3">
-                      {ratingStats.count > 0
-                        ? `${ratingStats.avg.toFixed(1)} / 5 (${ratingStats.count})`
-                        : t('skinlib.show.no-rating')}
-                    </span>
+                    <span className="mr-3">{ratingLabel}</span>
                     {currentUid > 0 && (
                       <span>
                         {[1, 2, 3, 4, 5].map((value) => (
@@ -457,7 +458,9 @@ const Show: React.FC = () => {
                           >
                             <i
                               className={
-                                value <= myRating ? 'fas fa-star' : 'far fa-star'
+                                value <= myRating
+                                  ? 'fas fa-star'
+                                  : 'far fa-star'
                               }
                             />
                           </button>
