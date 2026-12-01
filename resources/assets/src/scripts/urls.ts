@@ -38,6 +38,7 @@ export default {
     info: (texture: number) => `/texture/${texture}`,
     name: (texture: number) => `/texture/${texture}/name`,
     privacy: (texture: number) => `/texture/${texture}/privacy`,
+    rating: (texture: number) => `/texture/${texture}/rating`,
     type: (texture: number) => `/texture/${texture}/type`,
     upload: () => '/texture' as const,
   },

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Texture;
+use App\Models\TextureRating;
 use App\Models\User;
 use App\Services\ImageCompat;
 use Blessing\Filter;
@@ -143,6 +144,13 @@ class SkinlibController extends Controller
                 'nickname' => optional($uploader)->nickname ?? trans('general.unexistent-user'),
                 'report' => intval(option('reporter_score_modification', 0)),
                 'badges' => $badges,
+                'rating' => array_merge(TextureRating::stats($texture->tid), [
+                    'mine' => $user
+                        ? (int) (TextureRating::where('tid', $texture->tid)
+                            ->where('uid', $user->uid)
+                            ->value('rating') ?? 0)
+                        : 0,
+                ]),
             ]);
     }
 

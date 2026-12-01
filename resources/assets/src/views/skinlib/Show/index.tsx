@@ -17,6 +17,15 @@ import removeClosetItem from '@/views/user/Closet/removeClosetItem'
 import setAsAvatar from '@/views/user/Closet/setAsAvatar'
 import addClosetItem from './addClosetItem'
 
+type RatingStats = {
+  avg: number
+  count: number
+}
+
+type Rating = RatingStats & {
+  mine: number
+}
+
 export type Badge = {
   color: string
   text: string
@@ -36,6 +45,13 @@ const Show: React.FC = () => {
   const badges = useBlessingExtra<Badge[]>('badges', [])
   const canBeDownloaded = useBlessingExtra<boolean>('download')
   const reportScore = useBlessingExtra<number>('report')
+  const ratingInfo = useBlessingExtra<Rating>('rating', {
+    avg: 0,
+    count: 0,
+    mine: 0,
+  })
+  const [myRating, setMyRating] = useState(0)
+  const [ratingStats, setRatingStats] = useState<RatingStats>(ratingInfo)
   const container = useMount('#previewer')
 
   useEmitMounted()
@@ -55,6 +71,7 @@ const Show: React.FC = () => {
 
   useEffect(() => {
     setLiked(blessing.extra.inCloset as boolean)
+    setMyRating(ratingInfo.mine)
   }, [])
 
   const handleEditName = async () => {
@@ -141,6 +158,20 @@ const Show: React.FC = () => {
     a.href = `${blessing.base_url}/raw/${texture.tid}`
     a.download = `${texture.name}.png`
     a.click()
+  }
+
+  const handleRate = async (value: number) => {
+    const { code, message, data } = await fetch.put<fetch.ResponseBody<RatingStats>>(
+      urls.texture.rating(texture.tid),
+      { rating: value },
+    )
+    if (code === 0) {
+      toast.success(message)
+      setMyRating(value)
+      setRatingStats({ avg: data.avg, count: data.count })
+    } else {
+      toast.error(message)
+    }
   }
 
   const handleReport = async () => {
@@ -395,6 +426,41 @@ const Show: React.FC = () => {
                   )}
                 </>
               )}
+            </div>
+            <div className="row my-4">
+              <div className="col-4">{t('skinlib.show.rating')}</div>
+              <div className="col-8">
+                {isLoading ? (
+                  <Skeleton />
+                ) : (
+                  <div className="d-flex align-items-center flex-wrap">
+                    <span className="mr-3">
+                      {ratingStats.count > 0
+                        ? `${ratingStats.avg.toFixed(1)} / 5 (${ratingStats.count})`
+                        : t('skinlib.show.no-rating')}
+                    </span>
+                    {currentUid > 0 && (
+                      <span title={t('skinlib.show.rating-hint')}>
+                        {[1, 2, 3, 4, 5].map((value) => (
+                          <button
+                            key={value}
+                            type="button"
+                            className="btn btn-link p-0 mr-1 text-warning"
+                            title={t('skinlib.show.rating-hint')}
+                            onClick={() => handleRate(value)}
+                          >
+                            <i
+                              className={
+                                value <= myRating ? 'fas fa-star' : 'far fa-star'
+                              }
+                            />
+                          </button>
+                        ))}
+                      </span>
+                    )}
+                  </div>
+                )}
+              </div>
             </div>
             <div className="row my-4">
               <div className="col-4">Hash</div>

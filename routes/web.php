@@ -112,6 +112,7 @@ Route::prefix('texture')->name('texture.')->group(function () {
             Route::put('name', 'SkinlibController@rename')->name('name');
             Route::put('privacy', 'SkinlibController@privacy')->name('privacy');
             Route::delete('', 'SkinlibController@delete')->name('delete');
+            Route::put('rating', 'TextureRatingController@store')->name('rating');
         });
     });
 });
