@@ -288,7 +288,7 @@
       "dist": {
         "type": "zip",
         "url": "https://bs-plugins.littleservice.cn/oauth_1.0.6.zip",
-        "shasum": "9cedb5296c7b6c435912bf4d1addf758b133b68ca52afdc0ef64d257f26092e4"
+        "shasum": "b8dc961aee8a64838b633dd7a1f47c45af7f69246f8b4189fc0f54e9e6e76b6e"
       },
       "mcss_patched": true
     },
@@ -305,7 +305,7 @@
       "dist": {
         "type": "zip",
         "url": "https://bs-plugins.littleservice.cn/oauth-github_0.2.5.zip",
-        "shasum": "18b43989be4a0e83c5c6f22f72cd47e6f4ff5b8cd781c75ee5961aea0dd26376"
+        "shasum": "2f9392ab78b12882abf57eabcd7613657e8e87289892bb76c34ad3f77af2f138"
       },
       "mcss_patched": true
     },
@@ -322,7 +322,7 @@
       "dist": {
         "type": "zip",
         "url": "https://bs-plugins.littleservice.cn/oauth-google_0.1.5.zip",
-        "shasum": "0a4ab2eacdf8347e554400c723a3d9c19eb352ef017e490971852927638f5c44"
+        "shasum": "80ebdb554b808745c7dc0c0519df1676a61c13b3f8e025bd66b882aa1f629519"
       },
       "mcss_patched": true
     },
@@ -339,7 +339,7 @@
       "dist": {
         "type": "zip",
         "url": "https://bs-plugins.littleservice.cn/oauth-littleskin_0.2.6.zip",
-        "shasum": "a087f7de16b01df00f04d9b883342c3fe74edd44ff4cf1764a1d24aa723c9121"
+        "shasum": "e83a089812e61e03f428e21bb245110379b35054fe0fa2a3dc2914a6bddf5fba"
       },
       "mcss_patched": true
     },
@@ -356,7 +356,7 @@
       "dist": {
         "type": "zip",
         "url": "https://bs-plugins.littleservice.cn/oauth-microsoft-live_0.2.6.zip",
-        "shasum": "29954723a637c5e08ea615279afe612bd1345b0e583bf3ae7fe33ab30b87cd61"
+        "shasum": "315c95fb702faa609d29d52f8c62aac84e655592379667e17f42f328687a6f92"
       },
       "mcss_patched": true
     },
@@ -612,7 +612,7 @@
       "dist": {
         "type": "zip",
         "url": "https://bs-plugins.littleservice.cn/usm-api_1.2.3.zip",
-        "shasum": "5a3d21a2150aa3048d90a697527cc2418efe7d2a673aa6e59ebec994ebc2d5d6"
+        "shasum": "dce8d8569119dcb037cf5c36a25abe3740df1a87513e2856cb6ee71d2def7cd2"
       },
       "mcss_patched": true
     },
