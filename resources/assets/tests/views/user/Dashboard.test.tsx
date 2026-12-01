@@ -25,14 +25,22 @@ function scoreInfo(data = {}, user = {}, usage = {}) {
   }
 }
 
+/**
+ * 数值由 `<b>已用</b> / 总量 单位` 拼成，`getByText` 只认元素自身的文本节点，
+ * 而当前分数还是补间动画（中途可能是任意数字），所以直接比对整个信息框的文本。
+ */
+function infoBoxText(container: HTMLElement, index: number): string {
+  const boxes = container.querySelectorAll('.info-box-number')
+  return (boxes[index]?.textContent ?? '').replace(/\s+/g, ' ').trim()
+}
+
 describe('info box', () => {
   it('players', async () => {
     fetch.get.mockResolvedValue(scoreInfo({}, { score: 40 }))
 
-    const { getByText } = render(<Dashboard />)
+    const { container } = render(<Dashboard />)
     await waitFor(() => expect(fetch.get).toBeCalledTimes(1))
-    expect(getByText('3')).toBeInTheDocument()
-    expect(getByText(/7/)).toBeInTheDocument()
+    expect(infoBoxText(container, 0)).toBe('3 / 7')
   })
 
   describe('storage', () => {
@@ -41,11 +49,9 @@ describe('info box', () => {
         scoreInfo({}, { score: 100 }, { storage: 700 }),
       )
 
-      const { getByText } = render(<Dashboard />)
+      const { container } = render(<Dashboard />)
       await waitFor(() => expect(fetch.get).toBeCalledTimes(1))
-      expect(getByText('700')).toBeInTheDocument()
-      expect(getByText(/800/)).toBeInTheDocument()
-      expect(getByText(/KB/)).toBeInTheDocument()
+      expect(infoBoxText(container, 1)).toBe('700 / 800 KB')
     })
 
     it('in MB', async () => {
@@ -53,11 +59,9 @@ describe('info box', () => {
         scoreInfo({}, { score: 3072 }, { storage: 4096 }),
       )
 
-      const { getByText } = render(<Dashboard />)
+      const { container } = render(<Dashboard />)
       await waitFor(() => expect(fetch.get).toBeCalledTimes(1))
-      expect(getByText('4')).toBeInTheDocument()
-      expect(getByText(/7/)).toBeInTheDocument()
-      expect(getByText(/MB/)).toBeInTheDocument()
+      expect(infoBoxText(container, 1)).toBe('4 / 7 MB')
     })
   })
 })
