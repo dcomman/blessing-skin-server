@@ -103,6 +103,9 @@ class PluginController extends Controller
                     'readme' => (bool) $plugin->getReadme(),
                     'config' => $plugin->hasConfig(),
                     'vendor' => $plugin->bundledVendorPackages(),
+                    'conflicts' => $plugin->getManifestAttr('enchants.conflicts', []),
+                    'provides' => $plugin->getManifestAttr('enchants.provides', []),
+                    'replaces' => $plugin->getManifestAttr('enchants.replaces', []),
                     'icon' => array_merge(
                         ['fa' => 'plug', 'faType' => 'fas', 'bg' => 'navy'],
                         $plugin->getManifestAttr('enchants.icon', [])

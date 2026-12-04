@@ -159,6 +159,10 @@ admin:
   plugins:
     vendor:
       bundled: 自带 vendor
+    relations:
+      conflicts: 互斥
+      provides: 提供
+      replaces: 替代
   operationsTitle: 更多操作
   permission: 权限
   deleteUser: 删除

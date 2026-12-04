@@ -46,6 +46,34 @@ test('plugin info box', async () => {
   expect(queryByText('desc')).not.toBeNull()
 })
 
+test('plugin relation badges', async () => {
+  fetch.get.mockResolvedValue([
+    {
+      name: 'a',
+      title: 'My Plugin',
+      version: '1.0.0',
+      icon: {},
+      enabled: true,
+      conflicts: { b: '*' },
+      provides: ['comment'],
+      replaces: ['old-comment'],
+    },
+  ])
+
+  const { getByTitle } = render(<PluginsManagement />)
+  await waitFor(() => expect(fetch.get).toBeCalledTimes(1))
+
+  expect(
+    getByTitle(`${t('admin.plugins.relations.conflicts')}: b (*)`),
+  ).not.toBeNull()
+  expect(
+    getByTitle(`${t('admin.plugins.relations.provides')}: comment`),
+  ).not.toBeNull()
+  expect(
+    getByTitle(`${t('admin.plugins.relations.replaces')}: old-comment`),
+  ).not.toBeNull()
+})
+
 describe('enable plugin', () => {
   beforeEach(() => {
     fetch.get.mockResolvedValue([

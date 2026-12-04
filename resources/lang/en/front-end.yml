@@ -162,6 +162,10 @@ admin:
   plugins:
     vendor:
       bundled: Bundled vendor
+    relations:
+      conflicts: Conflicts
+      provides: Provides
+      replaces: Replaces
   operationsTitle: Operations
   permission: Permission
   deleteUser: Delete

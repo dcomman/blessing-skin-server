@@ -253,6 +253,11 @@ class PluginControllerTest extends TestCase
                     'name' => 'a',
                     'version' => '0.0.0',
                     'title' => '',
+                    'enchants' => [
+                        'conflicts' => ['b' => '*'],
+                        'provides' => ['comment'],
+                        'replaces' => ['old-comment'],
+                    ],
                 ])]));
         });
         $this->getJson('/admin/plugins/data')
@@ -265,6 +270,17 @@ class PluginControllerTest extends TestCase
                     'enabled',
                     'config',
                     'readme',
+                    'vendor',
+                    'conflicts',
+                    'provides',
+                    'replaces',
+                ],
+            ])
+            ->assertJson([
+                [
+                    'conflicts' => ['b' => '*'],
+                    'provides' => ['comment'],
+                    'replaces' => ['old-comment'],
                 ],
             ]);
     }

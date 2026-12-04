@@ -620,6 +620,69 @@ class PluginManagerTest extends TestCase
         $this->assertNull($manager->getConflicts($plugin)->get('b'));
     }
 
+    public function testGetConflictsIsSymmetric()
+    {
+        app()->forgetInstance(PluginManager::class);
+        $manager = resolve(PluginManager::class);
+        $reflection = new ReflectionClass($manager);
+
+        // "a" is enabled and declares a conflict with "b"; "b" declares nothing.
+        $a = new Plugin('/a', [
+            'name' => 'a',
+            'version' => '1.0.0',
+            'enchants' => ['conflicts' => ['b' => '*']],
+        ]);
+        $b = new Plugin('/b', ['name' => 'b', 'version' => '2.0.0']);
+
+        $enabled = $reflection->getProperty('enabled');
+        $enabled->setAccessible(true);
+        $enabled->setValue($manager, collect(['a' => ['version' => '1.0.0']]));
+
+        $plugins = $reflection->getProperty('plugins');
+        $plugins->setAccessible(true);
+        $plugins->setValue($manager, collect(['a' => $a, 'b' => $b]));
+
+        // Forward: b (candidate) conflicts with the enabled a.
+        $conflicts = $manager->getConflicts($b);
+        $this->assertEquals('1.0.0', $conflicts->get('a')['version']);
+        $this->assertEquals('*', $conflicts->get('a')['constraint']);
+
+        // Reverse: a (candidate) also conflicts with the enabled b.
+        $enabled->setValue($manager, collect(['b' => ['version' => '2.0.0']]));
+        $conflicts = $manager->getConflicts($a);
+        $this->assertEquals('2.0.0', $conflicts->get('b')['version']);
+        $this->assertEquals('*', $conflicts->get('b')['constraint']);
+
+        // A constraint that the candidate's version does not satisfy is ignored.
+        $a = new Plugin('/a', [
+            'name' => 'a',
+            'version' => '1.0.0',
+            'enchants' => ['conflicts' => ['b' => '^3.0.0']],
+        ]);
+        $plugins->setValue($manager, collect(['a' => $a, 'b' => $b]));
+        $this->assertNull($manager->getConflicts($b)->get('a'));
+
+        // enable() must reject both orders: A declares a conflict with B.
+        $a = new Plugin('/a', [
+            'name' => 'a',
+            'version' => '1.0.0',
+            'enchants' => ['conflicts' => ['b' => '*']],
+        ]);
+        $plugins->setValue($manager, collect(['a' => $a, 'b' => $b]));
+
+        // "先 B 后 A": B already enabled, enabling A is blocked.
+        $enabled->setValue($manager, collect(['b' => ['version' => '2.0.0']]));
+        $result = $manager->enable($a);
+        $this->assertIsArray($result);
+        $this->assertTrue($result['conflicts']->has('b'));
+
+        // "先 A 后 B": A already enabled, enabling B is blocked too.
+        $enabled->setValue($manager, collect(['a' => ['version' => '1.0.0']]));
+        $result = $manager->enable($b);
+        $this->assertIsArray($result);
+        $this->assertTrue($result['conflicts']->has('a'));
+    }
+
     public function testFormatUnresolved()
     {
         app()->forgetInstance(PluginManager::class);

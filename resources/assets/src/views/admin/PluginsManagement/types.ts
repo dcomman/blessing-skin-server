@@ -7,5 +7,8 @@ export type Plugin = {
   config: boolean
   readme: boolean
   vendor: string[]
+  conflicts: Record<string, string>
+  provides: string[]
+  replaces: string[]
   icon: { fa: string; faType: 'fas' | 'fab'; bg: string }
 }

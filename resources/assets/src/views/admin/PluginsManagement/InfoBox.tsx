@@ -47,6 +47,28 @@ interface Props {
   baseUrl: string
 }
 
+const relationFields = [
+  {
+    name: 'conflicts' as const,
+    label: t('admin.plugins.relations.conflicts'),
+  },
+  {
+    name: 'provides' as const,
+    label: t('admin.plugins.relations.provides'),
+  },
+  {
+    name: 'replaces' as const,
+    label: t('admin.plugins.relations.replaces'),
+  },
+]
+
+const formatRelations = (values: Record<string, string> | string[]): string =>
+  Array.isArray(values)
+    ? values.join(', ')
+    : Object.entries(values)
+        .map(([name, constraint]) => `${name} (${constraint})`)
+        .join(', ')
+
 const InfoBox: React.FC<Props> = (props) => {
   const { plugin } = props
 
@@ -97,6 +119,21 @@ const InfoBox: React.FC<Props> = (props) => {
                 {t('admin.plugins.vendor.bundled')}
               </span>
             )}
+            {relationFields.map((field) => {
+              const relations = plugin[field.name]
+              if (!relations || Object.keys(relations).length === 0) {
+                return null
+              }
+              return (
+                <span
+                  key={field.name}
+                  className="badge badge-secondary d-none d-sm-inline-block ml-1"
+                  title={`${field.label}: ${formatRelations(relations)}`}
+                >
+                  {field.label}
+                </span>
+              )
+            })}
           </Header>
           <div>
             {plugin.readme && (

@@ -372,9 +372,17 @@ class PluginManager
             });
     }
 
+    /**
+     * Plugins that cannot be enabled together with the given one.
+     *
+     * A conflict declared by only one side must still be symmetric: otherwise
+     * enabling B after A succeeds while the reverse order is blocked. Check
+     * both the plugin's own `enchants.conflicts` and those declared by every
+     * currently enabled plugin (matching against the given plugin's version).
+     */
     public function getConflicts(Plugin $plugin): Collection
     {
-        return collect($plugin->getManifestAttr('enchants.conflicts', []))
+        $conflicts = collect($plugin->getManifestAttr('enchants.conflicts', []))
             ->mapWithKeys(function ($constraint, $name) {
                 $info = $this->enabled->get($name);
                 if ($info && Semver::satisfies($info['version'], $constraint)) {
@@ -383,6 +391,28 @@ class PluginManager
 
                 return [];
             });
+
+        // `$this->plugins` is only populated once all() has finished scanning.
+        // Calling get() here would re-enter all() during that scan, so read the
+        // loaded collection directly when available.
+        if (isset($this->plugins)) {
+            $this->plugins->each(function (Plugin $other) use ($plugin, &$conflicts) {
+                $name = $other->name;
+                if ($name === $plugin->name || !$this->enabled->has($name)) {
+                    return;
+                }
+                $declared = $other->getManifestAttr('enchants.conflicts', []);
+                $constraint = $declared[$plugin->name] ?? null;
+                if ($constraint && is_string($plugin->version) && Semver::satisfies($plugin->version, $constraint)) {
+                    $conflicts->put($name, [
+                        'version' => $this->enabled->get($name)['version'],
+                        'constraint' => $constraint,
+                    ]);
+                }
+            });
+        }
+
+        return $conflicts;
     }
 
     /**
