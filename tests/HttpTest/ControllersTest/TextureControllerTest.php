@@ -138,6 +138,36 @@ class TextureControllerTest extends TestCase
         $this->get($url)->assertSuccessful()->assertHeader('Content-Type', 'image/webp');
     }
 
+    public function testPreviewDownscalesHighResolutionSource()
+    {
+        $disk = Storage::fake('textures');
+
+        // Build a 1024x512 PNG - the size that used to take ~40s to render.
+        $source = imagecreatetruecolor(1024, 512);
+        ob_start();
+        imagepng($source);
+        $bytes = ob_get_clean();
+        imagedestroy($source);
+
+        $this->mock(Minecraft::class, function ($mock) {
+            $mock->shouldReceive('renderSkin')
+                ->once()
+                ->withArgs(function ($file) {
+                    $size = getimagesizefromstring($file);
+
+                    return $size[0] === 64 && $size[1] === 32;
+                })
+                ->andReturn(ImageCompat::canvas(1, 1));
+        });
+
+        $skin = Texture::factory()->create();
+        $disk->put($skin->hash, $bytes);
+
+        $this->get(route('preview.texture', ['texture' => $skin]))
+            ->assertSuccessful()
+            ->assertHeader('Content-Type', 'image/webp');
+    }
+
     public function testRaw()
     {
         $disk = Storage::fake('textures');

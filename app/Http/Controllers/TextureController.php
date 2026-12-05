@@ -31,6 +31,47 @@ class TextureController extends Controller
             ->setLastModified(Carbon::createFromTimestamp($data['last_modified']));
     }
 
+    /**
+     * Keep preview/avatar render time bounded for high-resolution skins.
+     *
+     * `blessing/texture-renderer` walks the source pixel-by-pixel with nested
+     * loops scaled by `hd_ratio = width / 64`. A 1024x512 skin takes ~40s to
+     * render (vs ~2.5s for a native 64x64 one), which blows PHP's 30s limit
+     * and, when several previews load at once, starves the whole php-fpm pool
+     * so that unrelated pages return 504. The renderer only ever produces a
+     * small preview/avatar, so downsampling the source to 64px wide loses no
+     * visible detail while restoring native render cost.
+     */
+    protected function normalizeSource(string $bytes): string
+    {
+        $source = @imagecreatefromstring($bytes);
+        if ($source === false || imagesx($source) <= 64) {
+            if ($source !== false) {
+                imagedestroy($source);
+            }
+
+            return $bytes;
+        }
+
+        $width = 64;
+        $height = max(32, (int) round(imagesy($source) * $width / imagesx($source)));
+        $target = imagecreatetruecolor($width, $height);
+        imagealphablending($target, false);
+        imagesavealpha($target, true);
+        imagecopyresampled(
+            $target, $source, 0, 0, 0, 0,
+            $width, $height, imagesx($source), imagesy($source)
+        );
+        imagedestroy($source);
+
+        ob_start();
+        imagepng($target);
+        $normalized = ob_get_clean();
+        imagedestroy($target);
+
+        return $normalized;
+    }
+
     public function __construct()
     {
         $this->middleware('cache.headers:public;max_age='.option('cache_expire_time'))
@@ -81,7 +122,7 @@ class TextureController extends Controller
             'preview-t'.$tid.'-h'.$height."-$format",
             option('enable_preview_cache') ? $now->addYear() : $now->addMinute(),
             function () use ($minecraft, $disk, $texture, $hash, $height, $usePNG) {
-                $file = $disk->get($hash);
+                $file = $this->normalizeSource($disk->get($hash));
                 if ($texture->type === 'cape') {
                     $image = $minecraft->renderCape($file, $height);
                 } else {
@@ -180,7 +221,7 @@ class TextureController extends Controller
             'avatar-'.$mode.'-t'.$texture->tid.'-s'.$size."-$format",
             option('enable_avatar_cache') ? $now->addYear() : $now->addMinute(),
             function () use ($minecraft, $disk, $hash, $size, $mode, $usePNG) {
-                $file = $disk->get($hash);
+                $file = $this->normalizeSource($disk->get($hash));
                 if ($mode === '3d') {
                     $image = $minecraft->render3dAvatar($file, 25);
                 } else {
