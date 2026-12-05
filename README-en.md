@@ -62,6 +62,22 @@ It is an open-source project written in PHP, which means you can deploy it freel
 - `pdo_mysql` when using MySQL 8.x
 - Access to `github.com` when installing dependencies (four packages are pulled as VCS repositories, see below)
 
+### PHP / php-fpm configuration for high-resolution skins
+
+Skin previews and avatars are rendered pixel-by-pixel in PHP by `blessing/texture-renderer`. The current `dev` branch includes a fix that downsamples the source to 64px before rendering (**not released yet**), but **upgraded sites may still hold high-resolution textures**. On hosts with a small php-fpm pool, a skin-library page firing several preview requests at once can exhaust all workers and return 504 Gateway Timeout. Recommended settings:
+
+| Setting | Suggested | Why |
+|---|---|---|
+| `max_execution_time` (or `php_admin_value[max_execution_time]` in the pool) | **>= 60** | A native-size skin takes ~2.5 s; leave headroom for cold caches and slow disks instead of cutting off at 30 s |
+| `memory_limit` | **>= 128M** | Rendering a high-resolution source peaked at ~66 MB in testing |
+| `pm.max_children` | **>= 20** (scale with RAM, ~30–50 MB/worker) | One skin-library screen can fire 6+ concurrent previews; the default of 10 is easily exhausted and takes down unrelated pages |
+| `pm.start_servers` | **>= 4** | Avoid cold-start queuing |
+| `request_terminate_timeout` | **>= 60** or `0` | Align with the PHP limit; the commented-out default cuts the FastCGI connection before a slow render finishes |
+| `opcache.enable=1` | enabled | Built into PHP 8.5; avoids repeated compilation |
+| Admin "Enable preview/avatar cache" | enabled (on by default) | Cached renders respond in ~0.1 s, greatly reducing concurrent load |
+
+> These are **suggested floors**, not hard requirements — small sites run fine with 10 workers, but are more prone to 504s when 1024x512 textures are present. On timeouts, check `storage/logs/laravel-*.log` for `Maximum execution time ... exceeded` first, then the web server error log for `proxy_fcgi` / `AH01075` entries.
+
 ## Installation
 
 ### Option 1: Download the release (easiest)

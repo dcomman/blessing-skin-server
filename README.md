@@ -62,6 +62,22 @@ Blessing Skin 是一款能让您上传、管理和分享您的 Minecraft 皮肤�
 - 使用 MySQL 8.x 时另需 `pdo_mysql`
 - 安装依赖时需要能访问 `github.com`（4 个依赖以 VCS 方式引入，见下文「与上游的已知差异」）
 
+### PHP / php-fpm 配置建议（高清皮肤）
+
+皮肤预览与头像由 `blessing/texture-renderer` 用纯 PHP 逐像素渲染。当前 `dev` 已加入渲染前降采样到 64px 的修复（**尚未发版**），但**历史升级站点仍可能残留高分辨率材质**，在 php-fpm 进程数偏小的主机上，列表页并发请求多个预览会占满 worker，导致页面返回 504 Gateway Timeout。建议按下列口径配置：
+
+| 项 | 建议值 | 理由 |
+|---|---|---|
+| `max_execution_time`（php-fpm 池的 `php_admin_value[max_execution_time]`） | **≥ 60** | 原生尺寸皮肤约 2.5 s/张；留足冷缓存与慢盘余量，避免 30 s 直接截断 |
+| `memory_limit` | **≥ 128M** | 渲染高分辨率源图实测峰值约 66 MB |
+| `pm.max_children` | **≥ 20**（视内存调整，约 30–50 MB/进程） | 皮肤库列表一屏可能并发 6+ 个预览；默认 10 容易被占满并拖垮整站 |
+| `pm.start_servers` | **≥ 4** | 避免冷启动排队 |
+| `request_terminate_timeout` | **≥ 60** 或 `0` | 与 PHP 上限对齐；默认注释值在慢渲染时先于脚本超时切断 FastCGI |
+| `opcache.enable=1` | 开启 | PHP 8.5 内置；减少重复编译开销 |
+| 后台「启用预览缓存 / 启用头像缓存」 | 开启（默认已开） | 渲染结果缓存后命中约 0.1 s，显著降低并发压力 |
+
+> 以上为**建议下限**，不是硬门槛；小站点按默认 10 worker 也能跑，只是遇到 1024×512 材质时更容易出现 504。出现超时先看 `storage/logs/laravel-*.log` 是否有 `Maximum execution time ... exceeded`，再看 Web 服务器 error log 的 `proxy_fcgi`/`AH01075` 条目。
+
 ## 安装
 
 ### 方式一：下载发布包（最简单）
