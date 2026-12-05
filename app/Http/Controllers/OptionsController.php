@@ -265,6 +265,7 @@ class OptionsController extends Controller
         $cache = Option::form('cache', OptionForm::AUTO_DETECT, function ($form) {
             $form->checkbox('enable_avatar_cache')->label();
             $form->checkbox('enable_preview_cache')->label();
+            $form->checkbox('downscale_large_textures')->label()->hint();
         })
             ->type('warning')
             ->addButton([

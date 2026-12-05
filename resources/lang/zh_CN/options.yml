@@ -197,3 +197,7 @@ cache:
   enable_preview_cache:
     title: 材质预览
     label: 启用材质预览缓存
+  downscale_large_textures:
+    title: 高清材质降采样
+    label: 渲染前缩小高清材质
+    hint: 关闭可保留原图画质，但 1024×512 等高清材质渲染需约 40 秒，并发时可能导致页面 504。默认开启。

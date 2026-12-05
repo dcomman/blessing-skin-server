@@ -206,9 +206,16 @@ class OptionsControllerTest extends BrowserKitTestCase
             ->see(trans('options.cache.driver', ['driver' => config('cache.default')]))
             ->check('enable_avatar_cache')
             ->check('enable_preview_cache')
+            ->check('downscale_large_textures')
             ->press('submit_cache');
         $this->assertTrue(option('enable_avatar_cache'));
         $this->assertTrue(option('enable_preview_cache'));
+        $this->assertTrue(option('downscale_large_textures'));
+
+        $this->visit('/admin/resource')
+            ->uncheck('downscale_large_textures')
+            ->press('submit_cache');
+        $this->assertFalse(option('downscale_large_textures'));
 
         Cache::shouldReceive('flush');
         $this->visit('/admin/resource')

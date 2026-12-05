@@ -75,8 +75,11 @@ Skin previews and avatars are rendered pixel-by-pixel in PHP by `blessing/textur
 | `request_terminate_timeout` | **>= 60** or `0` | Align with the PHP limit; the commented-out default cuts the FastCGI connection before a slow render finishes |
 | `opcache.enable=1` | enabled | Built into PHP 8.5; avoids repeated compilation |
 | Admin "Enable preview/avatar cache" | enabled (on by default) | Cached renders respond in ~0.1 s, greatly reducing concurrent load |
+| Admin "Cache Configuration → Downscale high-resolution textures" | enabled (on by default) | The admin decides: enabled means fast renders at lower detail; disabled keeps full detail but requires the settings below |
 
-> These are **suggested floors**, not hard requirements — small sites run fine with 10 workers, but are more prone to 504s when 1024x512 textures are present. On timeouts, check `storage/logs/laravel-*.log` for `Maximum execution time ... exceeded` first, then the web server error log for `proxy_fcgi` / `AH01075` entries.
+**Quality vs. performance**: "Cache Configuration → Downscale high-resolution textures" (option `downscale_large_textures`) is on by default. Turning it off makes the renderer use the original image — a 1024x512 skin takes ~40 s to render, so disable it only when the php-fpm pool is large enough and concurrent timeouts are not a concern.
+
+> These are **suggested floors**, not hard requirements — small sites run fine with 10 workers, but are more prone to 504s with 1024x512 textures when downscaling is off. On timeouts, check `storage/logs/laravel-*.log` for `Maximum execution time ... exceeded` first, then the web server error log for `proxy_fcgi` / `AH01075` entries.
 
 ## Installation
 

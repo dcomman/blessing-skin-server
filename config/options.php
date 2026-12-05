@@ -29,6 +29,7 @@ return [
     'allow_downloading_texture' => 'true',
     'texture_name_regexp' => '',
     'cache_expire_time' => '31536000',
+    'downscale_large_textures' => 'true',
     'max_upload_file_size' => '1024',
     'force_ssl' => 'false',
     'auto_detect_asset_url' => 'true',

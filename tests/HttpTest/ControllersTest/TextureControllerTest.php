@@ -168,6 +168,36 @@ class TextureControllerTest extends TestCase
             ->assertHeader('Content-Type', 'image/webp');
     }
 
+    public function testPreviewKeepsHighResolutionWhenDownscalingDisabled()
+    {
+        $disk = Storage::fake('textures');
+
+        $source = imagecreatetruecolor(1024, 512);
+        ob_start();
+        imagepng($source);
+        $bytes = ob_get_clean();
+        imagedestroy($source);
+
+        option(['downscale_large_textures' => 'false']);
+
+        $this->mock(Minecraft::class, function ($mock) use ($bytes) {
+            $mock->shouldReceive('renderSkin')
+                ->once()
+                ->withArgs(function ($file) use ($bytes) {
+                    return $file === $bytes;
+                })
+                ->andReturn(ImageCompat::canvas(1, 1));
+        });
+
+        $skin = Texture::factory()->create();
+        $disk->put($skin->hash, $bytes);
+
+        $this->get(route('preview.texture', ['texture' => $skin]))
+            ->assertSuccessful();
+
+        option(['downscale_large_textures' => 'true']);
+    }
+
     public function testRaw()
     {
         $disk = Storage::fake('textures');

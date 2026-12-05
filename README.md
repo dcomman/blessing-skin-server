@@ -75,8 +75,11 @@ Blessing Skin 是一款能让您上传、管理和分享您的 Minecraft 皮肤�
 | `request_terminate_timeout` | **≥ 60** 或 `0` | 与 PHP 上限对齐；默认注释值在慢渲染时先于脚本超时切断 FastCGI |
 | `opcache.enable=1` | 开启 | PHP 8.5 内置；减少重复编译开销 |
 | 后台「启用预览缓存 / 启用头像缓存」 | 开启（默认已开） | 渲染结果缓存后命中约 0.1 s，显著降低并发压力 |
+| 后台「缓存配置 → 渲染前缩小高清材质」 | 开启（默认已开） | 是否降采样由管理员决定：开启时渲染快、画质降；关闭则保留原图画质，但需自行承担下方配置下限 |
 
-> 以上为**建议下限**，不是硬门槛；小站点按默认 10 worker 也能跑，只是遇到 1024×512 材质时更容易出现 504。出现超时先看 `storage/logs/laravel-*.log` 是否有 `Maximum execution time ... exceeded`，再看 Web 服务器 error log 的 `proxy_fcgi`/`AH01075` 条目。
+**画质与性能的取舍**：后台「缓存配置 → 渲染前缩小高清材质」（选项 `downscale_large_textures`）默认开启。关闭后渲染器使用原始尺寸，1024×512 材质实测单张约 40 s —— 只有在 php-fpm 进程数充足、且确认没有并发超时风险时才建议关闭。
+
+> 以上为**建议下限**，不是硬门槛；小站点按默认 10 worker 也能跑，只是遇到 1024×512 材质且关闭降采样时更容易出现 504。出现超时先看 `storage/logs/laravel-*.log` 是否有 `Maximum execution time ... exceeded`，再看 Web 服务器 error log 的 `proxy_fcgi`/`AH01075` 条目。
 
 ## 安装
 

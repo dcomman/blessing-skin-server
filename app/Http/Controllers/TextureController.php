@@ -44,6 +44,10 @@ class TextureController extends Controller
      */
     protected function normalizeSource(string $bytes): string
     {
+        if (!option('downscale_large_textures', true)) {
+            return $bytes;
+        }
+
         $source = @imagecreatefromstring($bytes);
         if ($source === false || imagesx($source) <= 64) {
             if ($source !== false) {

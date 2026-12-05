@@ -220,3 +220,7 @@ cache:
   enable_preview_cache:
     title: Texture Preivew
     label: Enable caching texture preivew
+  downscale_large_textures:
+    title: HD texture downscaling
+    label: Downscale high-resolution textures before rendering
+    hint: Turning this off keeps full detail, but a 1024x512 skin takes ~40s to render and can cause 504s under concurrent requests. Enabled by default.
