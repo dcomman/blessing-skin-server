@@ -10,7 +10,7 @@
 
 > **MCSS NEXT** is a fork of [Blessing Skin Server](https://github.com/bs-community/blessing-skin-server) **6.0.3**: it keeps the upstream MIT license and copyright, and adds two security fixes ([#685](https://github.com/bs-community/blessing-skin-server/pull/685) / [#676](https://github.com/bs-community/blessing-skin-server/pull/676)) plus an upgrade to **Laravel 13 / PHP 8.3–8.5**.
 >
-> **Read [UPGRADE-7.0.0.md](./UPGRADE-7.0.0.md) before upgrading from 6.0.x** — breaking changes, migration steps and rollback are documented there. Sites already on 7.x only need to replace the code, clear caches and run `php artisan update` once to reach **7.2.4**; see [UPGRADE-7.2.4.md](./UPGRADE-7.2.4.md).
+> **Read [UPGRADE-7.0.0.md](./UPGRADE-7.0.0.md) before upgrading from 6.0.x** — breaking changes, migration steps and rollback are documented there. Sites already on 7.x only need to replace the code, clear caches and run `php artisan update` once to reach **7.2.6**; see [UPGRADE-7.2.6.md](./UPGRADE-7.2.6.md).
 
 Puzzled by losing your custom skins in Minecraft servers running in offline mode? Now you can easily get them back with the help of Blessing Skin.
 
@@ -32,9 +32,10 @@ It is an open-source project written in PHP, which means you can deploy it freel
 | `7.2.2` | Laravel 13.44.1 | `^8.3` | MySQL 8.4 / SQLite | Batch upgrade and smoke-test of bundled plugins (41 accepted) |
 | `7.2.3` | Laravel 13.44.1 | `^8.3` | MySQL 8.4 / SQLite | Captcha provider dropdown, 39 plugins, 12 languages, bundled homepage background |
 | `7.2.4` | Laravel 13.44.1 | `^8.3` | MySQL 8.4 / SQLite | Fixes OAuth plugin startup errors on Laravel 13 and removes the broken usm-api route |
-| **`7.2.5`** | **Laravel 13.44.1** | **`^8.3`** | MySQL 8.4 / SQLite | **Current mainline**: 1-5 star texture ratings (one vote per user, changeable, new `texture_ratings` table) |
+| `7.2.5` | Laravel 13.44.1 | `^8.3` | MySQL 8.4 / SQLite | 1-5 star texture ratings (one vote per user, changeable, new `texture_ratings` table) |
+| **`7.2.6`** | **Laravel 13.44.1** | **`^8.3`** | MySQL 8.4 / SQLite | **Current mainline**: symmetric plugin conflicts + relationship fields in admin data, HD texture downscaling (configurable) and 504 fix, update-check links point at this fork |
 
-> **Update checks**: this fork ships a repository-local [`update.json`](./update.json) (`latest` = 7.2.5) instead of relying on the upstream Azure DevOps manifest. Place it under the site `public/` directory and set `UPDATE_SOURCE=http://your-site/update.json` in `.env`; after clearing caches, the admin update check will pick up the latest version.
+> **Update checks**: this fork ships a repository-local [`update.json`](./update.json) (`latest` = 7.2.6) instead of relying on the upstream Azure DevOps manifest. Place it under the site `public/` directory and set `UPDATE_SOURCE=http://your-site/update.json` in `.env`; after clearing caches, the admin update check will pick up the latest version.
 
 ## Features
 

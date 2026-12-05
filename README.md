@@ -10,7 +10,7 @@
 
 > **MCSS NEXT** 是 [Blessing Skin Server](https://github.com/bs-community/blessing-skin-server) **6.0.3** 的衍生版（fork）：保留上游 MIT 许可与版权署名，并在其上完成两项安全修复（[#685](https://github.com/bs-community/blessing-skin-server/pull/685) / [#676](https://github.com/bs-community/blessing-skin-server/pull/676)）与 **Laravel 13 / PHP 8.3–8.5** 升级。
 >
-> **从 6.0.x 升级前请先读 [UPGRADE-7.0.0.md](./UPGRADE-7.0.0.md)** —— 破坏性变更、迁移步骤与回滚方式都在那里。已在 7.x 上的站升级到 **7.2.5** 只需替换代码、清缓存并跑一次 `php artisan update`，见 [UPGRADE-7.2.5.md](./UPGRADE-7.2.5.md)。
+> **从 6.0.x 升级前请先读 [UPGRADE-7.0.0.md](./UPGRADE-7.0.0.md)** —— 破坏性变更、迁移步骤与回滚方式都在那里。已在 7.x 上的站升级到 **7.2.6** 只需替换代码、清缓存并跑一次 `php artisan update`，见 [UPGRADE-7.2.6.md](./UPGRADE-7.2.6.md)。
 
 优雅的开源 Minecraft 皮肤站，现在，回应您的等待。
 
@@ -32,9 +32,10 @@ Blessing Skin 是一款能让您上传、管理和分享您的 Minecraft 皮肤�
 | `7.2.2` | Laravel 13.44.1 | `^8.3` | MySQL 8.4 / SQLite | 批量升级并实测第三方插件，市场收录 41 个 |
 | `7.2.3` | Laravel 13.44.1 | `^8.3` | MySQL 8.4 / SQLite | 认证方式下拉联动、市场精简至 39、语言 12 种、首页内置底图 |
 | `7.2.4` | Laravel 13.44.1 | `^8.3` | MySQL 8.4 / SQLite | 修复 OAuth 系列插件在 Laravel 13 下的启动错误、移除 usm-api 失效路由 |
-| **`7.2.5`** | **Laravel 13.44.1** | **`^8.3`** | MySQL 8.4 / SQLite | **当前主线**：材质五星评分（每人一票、可改分，新增 `texture_ratings` 表） |
+| `7.2.5` | Laravel 13.44.1 | `^8.3` | MySQL 8.4 / SQLite | 材质五星评分（每人一票、可改分，新增 `texture_ratings` 表） |
+| **`7.2.6`** | **Laravel 13.44.1** | **`^8.3`** | MySQL 8.4 / SQLite | **当前主线**：插件互斥双向化 + 管理数据关系字段、高清皮肤降采样（可配置）与 504 修复、检查更新链接指向本 fork |
 
-> **更新检查**：本 fork 提供仓库内的 [`update.json`](./update.json)（`latest` = 7.2.5），不再依赖上游 Azure DevOps 清单。部署时把该文件放到站点 `public/` 目录，并在 `.env` 设置 `UPDATE_SOURCE=http://你的站点地址/update.json`，清缓存后后台更新检查即可识别最新版本。
+> **更新检查**：本 fork 提供仓库内的 [`update.json`](./update.json)（`latest` = 7.2.6），不再依赖上游 Azure DevOps 清单。部署时把该文件放到站点 `public/` 目录，并在 `.env` 设置 `UPDATE_SOURCE=http://你的站点地址/update.json`，清缓存后后台更新检查即可识别最新版本。
 
 ## 特性
 
