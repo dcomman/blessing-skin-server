@@ -127,9 +127,10 @@
       "dist": {
         "type": "zip",
         "url": "https://bs-plugins.littleservice.cn/forum-integration_4.1.1.zip",
-        "shasum": "2449753fa07c60af7bec6c7e8def4944b95cf4cb67e15d5ffd24139a2cb6ec4c"
+        "shasum": "65f1cc39c6af0833dd4bfc436ad191fb398d8c4d9dd0a4e97240f52b01c7f232"
       },
-      "mcss_patched": true
+      "mcss_patched": true,
+      "mcss_i18n": true
     },
     {
       "name": "google-adsense",
@@ -484,9 +485,10 @@
       "dist": {
         "type": "zip",
         "url": "https://bs-plugins.littleservice.cn/share-registration-link_2.0.2.zip",
-        "shasum": "7dbfc2587fa5c06054f09361736ed7afe090710429175b726dcae55bd55fb428"
+        "shasum": "2da0a32b01678a59e783bdc962a9da90525197a15827ae9ee757f859837385fb"
       },
-      "mcss_patched": true
+      "mcss_patched": true,
+      "mcss_i18n": true
     },
     {
       "name": "single-player-limit",
@@ -548,9 +550,10 @@
       "dist": {
         "type": "zip",
         "url": "https://bs-plugins.littleservice.cn/textures-aliyun-oss_2.0.6.zip",
-        "shasum": "0adeceac5c9d55a0e73054028ca7ea4e1f7c8fa3d86d6bb40c96245da229955e"
+        "shasum": "52f33e02aff73b2ffcfd7b5b9a55b884915900b984e9b0105a9a5be55e08406b"
       },
-      "mcss_patched": true
+      "mcss_patched": true,
+      "mcss_i18n": true
     },
     {
       "name": "textures-qcloud-cos",
@@ -564,9 +567,10 @@
       "dist": {
         "type": "zip",
         "url": "https://bs-plugins.littleservice.cn/textures-qcloud-cos_2.0.5.zip",
-        "shasum": "b74f73705ce3a006fa7d3246035c3dbb8f7f18e81554f6428f9cbfa6a004349c"
+        "shasum": "837e3a7d0046d005dd4fb0b31ac5b59652f333d983ad70b83da5a7447f26a9d3"
       },
-      "mcss_patched": true
+      "mcss_patched": true,
+      "mcss_i18n": true
     },
     {
       "name": "textures-qiniu-storage",
@@ -580,9 +584,10 @@
       "dist": {
         "type": "zip",
         "url": "https://bs-plugins.littleservice.cn/textures-qiniu-storage_2.0.5.zip",
-        "shasum": "467466d1040cca1ed6362c80f797022c547285beddec00bc9c5f92d1619cc030"
+        "shasum": "552d4b227774440ff2b49cefff910469f1941577edb342163bc6f02bcec3d774"
       },
-      "mcss_patched": true
+      "mcss_patched": true,
+      "mcss_i18n": true
     },
     {
       "name": "trust-proxies",

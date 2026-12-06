@@ -1,260 +1,260 @@
 {
-    "204-for-unexisted-players": {
-        "0.1.4": {
-            "sha256": "29b765854f43c366ce8bff1d1175c780cab786d885f7af02c4f2e4b1e1902857",
-            "vendor": []
-        }
-    },
-    "authme-integration": {
-        "2.4.3": {
-            "sha256": "d498a52cb5836bb484df983b80b9272a0a03adfb94e5b26a79ebdaa2d6720190",
-            "vendor": []
-        }
-    },
-    "batch-import": {
-        "4.1.2": {
-            "sha256": "64cf1b32cc9776c7e64e30fa82c0c9fff7eecf0836a961977d9bd530c7af7a29",
-            "vendor": []
-        }
-    },
-    "config-generator": {
-        "3.2.2": {
-            "sha256": "ab41ec6f88f0d4f736d72862d64cb2cb5f73a51c2e4f210eb06a16a334cf7b76",
-            "vendor": []
-        }
-    },
-    "disable-registration": {
-        "1.0.3": {
-            "sha256": "2154a02c3e2e65e006a82d1f3ac9ee03721decc0fb921711d8d070fde36fb77d",
-            "vendor": []
-        }
-    },
-    "embedded-comment": {
-        "1.0.4": {
-            "sha256": "c56d14546195bab56ca71adb8ee515d248b281c8417d74852a3f10a9816bdbb5",
-            "vendor": []
-        }
-    },
-    "eruda": {
-        "1.0.1": {
-            "sha256": "889fe31f46f249971e35805f13c5749b32dfd73901c9fb15201befb6bbc6f551",
-            "vendor": []
-        }
-    },
-    "fast-login": {
-        "0.1.3": {
-            "sha256": "cf88ab720ef2da6aaf09bffee20febdc3e6834d84d0fb1bbffbd114635b79813",
-            "vendor": []
-        }
-    },
-    "forum-integration": {
-        "4.1.1": {
-            "sha256": "2449753fa07c60af7bec6c7e8def4944b95cf4cb67e15d5ffd24139a2cb6ec4c",
-            "vendor": []
-        }
-    },
-    "google-adsense": {
-        "0.0.1": {
-            "sha256": "7583999d9ecc0f52925eeb14e89754490c1876c2f37621801a56056b11c3e0d1",
-            "vendor": []
-        }
-    },
-    "gravatar": {
-        "0.1.3": {
-            "sha256": "18ae9c6ec08057fb17629d6bd120074fb172e32846481096ea352f7b232f1181",
-            "vendor": []
-        }
-    },
-    "gtag-js": {
-        "0.1.2": {
-            "sha256": "544baccd2d35d4d1c68c3ce11b7473f53a65b8db1cd0dba43ad27e73d3a3af98",
-            "vendor": []
-        }
-    },
-    "hello-dolly": {
-        "1.3.0": {
-            "sha256": "a8358343d104b9df96643b2f55812ea26b82eed468549366552dfb2dfeced3d6",
-            "vendor": []
-        }
-    },
-    "hide-advanced-menu": {
-        "1.0.1": {
-            "sha256": "1b378d9c37a9a307a9be44f7d2733929f87df6a3153788fe3d6d08a933729b32",
-            "vendor": []
-        }
-    },
-    "hitokoto": {
-        "1.3.0": {
-            "sha256": "2adbb14d71ef8687b19cc538df01f5392a6b1748cf22b30d3dcf2c2c82a25f6b",
-            "vendor": []
-        }
-    },
-    "insane-profile-cache": {
-        "4.0.3": {
-            "sha256": "3a173c3cd59ed3dee48ed026c14ff59debbb00343181484190e0e9ed0bfbe96f",
-            "vendor": []
-        }
-    },
-    "insider": {
-        "1.0.2": {
-            "sha256": "56fc21751a4c084ec659835e4252c873b399f0e59176b219793ea92e01a48ed9",
-            "vendor": []
-        }
-    },
-    "invitation-codes": {
-        "3.1.2": {
-            "sha256": "c5031e199306401211f0132dd7aa6cb4f3603e7c98605fa5fd00b0af0ad07154",
-            "vendor": []
-        }
-    },
-    "legacy-api": {
-        "1.1.3": {
-            "sha256": "313731c9d1b7679673fc931f675a8a753367efe87279e609cc11c76d48cb289f",
-            "vendor": []
-        }
-    },
-    "mojang-verification": {
-        "2.0.0": {
-            "sha256": "c00d1901b7a6ce1219680b337868b4c1c585a50daa3b7ee2b385a2df87474cab",
-            "vendor": []
-        }
-    },
-    "oauth": {
-        "1.0.6": {
-            "sha256": "b8dc961aee8a64838b633dd7a1f47c45af7f69246f8b4189fc0f54e9e6e76b6e",
-            "vendor": []
-        }
-    },
-    "oauth-github": {
-        "0.2.5": {
-            "sha256": "2f9392ab78b12882abf57eabcd7613657e8e87289892bb76c34ad3f77af2f138",
-            "vendor": []
-        }
-    },
-    "oauth-google": {
-        "0.1.5": {
-            "sha256": "80ebdb554b808745c7dc0c0519df1676a61c13b3f8e025bd66b882aa1f629519",
-            "vendor": []
-        }
-    },
-    "oauth-littleskin": {
-        "0.2.6": {
-            "sha256": "e83a089812e61e03f428e21bb245110379b35054fe0fa2a3dc2914a6bddf5fba",
-            "vendor": []
-        }
-    },
-    "oauth-microsoft-live": {
-        "0.2.6": {
-            "sha256": "315c95fb702faa609d29d52f8c62aac84e655592379667e17f42f328687a6f92",
-            "vendor": []
-        }
-    },
-    "password-algorithm-transition": {
-        "2.2.1": {
-            "sha256": "65ecfcb52f93d656b0c85e1a6b98ef344ca738c9ff1e21038ae71ff5be6245e6",
-            "vendor": []
-        }
-    },
-    "pray-for-kyoto-animation": {
-        "1.0.3": {
-            "sha256": "c678392663fba7a24b17c2cc24a97d2c4fad2c1eec13ed1497d3c3c3558ead7f",
-            "vendor": []
-        }
-    },
-    "predis": {
-        "1.0.1": {
-            "sha256": "193526f5865f144d93ec97028fb1d9151a79050fc825ba48ad168aa4c1e7e099",
-            "vendor": []
-        }
-    },
-    "purge-azure-global-cdn": {
-        "1.1.2": {
-            "sha256": "11cbcbbe6589541a10db45ea9040aed08b3b106a9f31eaf0656eb94f32a43463",
-            "vendor": []
-        }
-    },
-    "refresh-ali-cdn": {
-        "1.0.1": {
-            "sha256": "e2bd2916539fc8e4dc4576c155678188b306b923a8b43a917a4535a79187a627",
-            "vendor": []
-        }
-    },
-    "refresh-qcloud-cdn": {
-        "2.1.3": {
-            "sha256": "ceec6efc18ac5735afc9456435afbe3ba5d3eadea89e124c23849c41870d44c4",
-            "vendor": []
-        }
-    },
-    "remote-addr": {
-        "0.1.1": {
-            "sha256": "2a3fbbb54d6663dab2acd2b45fdfd5ec6f715510cf0cf90bbf4047542a1e0f08",
-            "vendor": []
-        }
-    },
-    "restricted-email-domains": {
-        "0.3.0": {
-            "sha256": "a6c6cc2efb99ef4553a311d8cadc3d150b0ee068bb6cfdc27d4b81a804771821",
-            "vendor": []
-        }
-    },
-    "share-registration-link": {
-        "2.0.2": {
-            "sha256": "7dbfc2587fa5c06054f09361736ed7afe090710429175b726dcae55bd55fb428",
-            "vendor": []
-        }
-    },
-    "single-player-limit": {
-        "3.0.4": {
-            "sha256": "b4320c941824f34f24d03b3acd8716886cb757c0cc3bae18c57a8b7abae7945d",
-            "vendor": []
-        }
-    },
-    "texture-description": {
-        "1.3.2": {
-            "sha256": "7749b44f82e35c74d9ed08a45d3d1a56c564d02d3971c8cb41d70b804320c7cc",
-            "vendor": []
-        }
-    },
-    "texture-type-cast": {
-        "0.4.0": {
-            "sha256": "7f2cca018004cd2dc5542c60f587c73c3c60fa8be7dfc3cf6d8ddf43cdc7c485",
-            "vendor": []
-        }
-    },
-    "textures-aliyun-oss": {
-        "2.0.6": {
-            "sha256": "0adeceac5c9d55a0e73054028ca7ea4e1f7c8fa3d86d6bb40c96245da229955e",
-            "vendor": []
-        }
-    },
-    "textures-qcloud-cos": {
-        "2.0.5": {
-            "sha256": "b74f73705ce3a006fa7d3246035c3dbb8f7f18e81554f6428f9cbfa6a004349c",
-            "vendor": []
-        }
-    },
-    "textures-qiniu-storage": {
-        "2.0.5": {
-            "sha256": "467466d1040cca1ed6362c80f797022c547285beddec00bc9c5f92d1619cc030",
-            "vendor": []
-        }
-    },
-    "trust-proxies": {
-        "0.1.3": {
-            "sha256": "30771d2884adc34b090c1e77ca8b64e967e3407573081a04c67969d8d9430f96",
-            "vendor": []
-        }
-    },
-    "usm-api": {
-        "1.2.3": {
-            "sha256": "dce8d8569119dcb037cf5c36a25abe3740df1a87513e2856cb6ee71d2def7cd2",
-            "vendor": []
-        }
-    },
-    "yggdrasil-api": {
-        "5.2.1": {
-            "sha256": "70a7e56448c70c1bf3cdfd9b9db0437ff0c2b255d2d8a700a484b84b4509665c",
-            "vendor": []
-        }
+  "204-for-unexisted-players": {
+    "0.1.4": {
+      "sha256": "29b765854f43c366ce8bff1d1175c780cab786d885f7af02c4f2e4b1e1902857",
+      "vendor": []
     }
+  },
+  "authme-integration": {
+    "2.4.3": {
+      "sha256": "d498a52cb5836bb484df983b80b9272a0a03adfb94e5b26a79ebdaa2d6720190",
+      "vendor": []
+    }
+  },
+  "batch-import": {
+    "4.1.2": {
+      "sha256": "64cf1b32cc9776c7e64e30fa82c0c9fff7eecf0836a961977d9bd530c7af7a29",
+      "vendor": []
+    }
+  },
+  "config-generator": {
+    "3.2.2": {
+      "sha256": "ab41ec6f88f0d4f736d72862d64cb2cb5f73a51c2e4f210eb06a16a334cf7b76",
+      "vendor": []
+    }
+  },
+  "disable-registration": {
+    "1.0.3": {
+      "sha256": "2154a02c3e2e65e006a82d1f3ac9ee03721decc0fb921711d8d070fde36fb77d",
+      "vendor": []
+    }
+  },
+  "embedded-comment": {
+    "1.0.4": {
+      "sha256": "c56d14546195bab56ca71adb8ee515d248b281c8417d74852a3f10a9816bdbb5",
+      "vendor": []
+    }
+  },
+  "eruda": {
+    "1.0.1": {
+      "sha256": "889fe31f46f249971e35805f13c5749b32dfd73901c9fb15201befb6bbc6f551",
+      "vendor": []
+    }
+  },
+  "fast-login": {
+    "0.1.3": {
+      "sha256": "cf88ab720ef2da6aaf09bffee20febdc3e6834d84d0fb1bbffbd114635b79813",
+      "vendor": []
+    }
+  },
+  "forum-integration": {
+    "4.1.1": {
+      "sha256": "65f1cc39c6af0833dd4bfc436ad191fb398d8c4d9dd0a4e97240f52b01c7f232",
+      "vendor": []
+    }
+  },
+  "google-adsense": {
+    "0.0.1": {
+      "sha256": "7583999d9ecc0f52925eeb14e89754490c1876c2f37621801a56056b11c3e0d1",
+      "vendor": []
+    }
+  },
+  "gravatar": {
+    "0.1.3": {
+      "sha256": "18ae9c6ec08057fb17629d6bd120074fb172e32846481096ea352f7b232f1181",
+      "vendor": []
+    }
+  },
+  "gtag-js": {
+    "0.1.2": {
+      "sha256": "544baccd2d35d4d1c68c3ce11b7473f53a65b8db1cd0dba43ad27e73d3a3af98",
+      "vendor": []
+    }
+  },
+  "hello-dolly": {
+    "1.3.0": {
+      "sha256": "a8358343d104b9df96643b2f55812ea26b82eed468549366552dfb2dfeced3d6",
+      "vendor": []
+    }
+  },
+  "hide-advanced-menu": {
+    "1.0.1": {
+      "sha256": "1b378d9c37a9a307a9be44f7d2733929f87df6a3153788fe3d6d08a933729b32",
+      "vendor": []
+    }
+  },
+  "hitokoto": {
+    "1.3.0": {
+      "sha256": "2adbb14d71ef8687b19cc538df01f5392a6b1748cf22b30d3dcf2c2c82a25f6b",
+      "vendor": []
+    }
+  },
+  "insane-profile-cache": {
+    "4.0.3": {
+      "sha256": "3a173c3cd59ed3dee48ed026c14ff59debbb00343181484190e0e9ed0bfbe96f",
+      "vendor": []
+    }
+  },
+  "insider": {
+    "1.0.2": {
+      "sha256": "56fc21751a4c084ec659835e4252c873b399f0e59176b219793ea92e01a48ed9",
+      "vendor": []
+    }
+  },
+  "invitation-codes": {
+    "3.1.2": {
+      "sha256": "c5031e199306401211f0132dd7aa6cb4f3603e7c98605fa5fd00b0af0ad07154",
+      "vendor": []
+    }
+  },
+  "legacy-api": {
+    "1.1.3": {
+      "sha256": "313731c9d1b7679673fc931f675a8a753367efe87279e609cc11c76d48cb289f",
+      "vendor": []
+    }
+  },
+  "mojang-verification": {
+    "2.0.0": {
+      "sha256": "c00d1901b7a6ce1219680b337868b4c1c585a50daa3b7ee2b385a2df87474cab",
+      "vendor": []
+    }
+  },
+  "oauth": {
+    "1.0.6": {
+      "sha256": "b8dc961aee8a64838b633dd7a1f47c45af7f69246f8b4189fc0f54e9e6e76b6e",
+      "vendor": []
+    }
+  },
+  "oauth-github": {
+    "0.2.5": {
+      "sha256": "2f9392ab78b12882abf57eabcd7613657e8e87289892bb76c34ad3f77af2f138",
+      "vendor": []
+    }
+  },
+  "oauth-google": {
+    "0.1.5": {
+      "sha256": "80ebdb554b808745c7dc0c0519df1676a61c13b3f8e025bd66b882aa1f629519",
+      "vendor": []
+    }
+  },
+  "oauth-littleskin": {
+    "0.2.6": {
+      "sha256": "e83a089812e61e03f428e21bb245110379b35054fe0fa2a3dc2914a6bddf5fba",
+      "vendor": []
+    }
+  },
+  "oauth-microsoft-live": {
+    "0.2.6": {
+      "sha256": "315c95fb702faa609d29d52f8c62aac84e655592379667e17f42f328687a6f92",
+      "vendor": []
+    }
+  },
+  "password-algorithm-transition": {
+    "2.2.1": {
+      "sha256": "65ecfcb52f93d656b0c85e1a6b98ef344ca738c9ff1e21038ae71ff5be6245e6",
+      "vendor": []
+    }
+  },
+  "pray-for-kyoto-animation": {
+    "1.0.3": {
+      "sha256": "c678392663fba7a24b17c2cc24a97d2c4fad2c1eec13ed1497d3c3c3558ead7f",
+      "vendor": []
+    }
+  },
+  "predis": {
+    "1.0.1": {
+      "sha256": "193526f5865f144d93ec97028fb1d9151a79050fc825ba48ad168aa4c1e7e099",
+      "vendor": []
+    }
+  },
+  "purge-azure-global-cdn": {
+    "1.1.2": {
+      "sha256": "11cbcbbe6589541a10db45ea9040aed08b3b106a9f31eaf0656eb94f32a43463",
+      "vendor": []
+    }
+  },
+  "refresh-ali-cdn": {
+    "1.0.1": {
+      "sha256": "e2bd2916539fc8e4dc4576c155678188b306b923a8b43a917a4535a79187a627",
+      "vendor": []
+    }
+  },
+  "refresh-qcloud-cdn": {
+    "2.1.3": {
+      "sha256": "ceec6efc18ac5735afc9456435afbe3ba5d3eadea89e124c23849c41870d44c4",
+      "vendor": []
+    }
+  },
+  "remote-addr": {
+    "0.1.1": {
+      "sha256": "2a3fbbb54d6663dab2acd2b45fdfd5ec6f715510cf0cf90bbf4047542a1e0f08",
+      "vendor": []
+    }
+  },
+  "restricted-email-domains": {
+    "0.3.0": {
+      "sha256": "a6c6cc2efb99ef4553a311d8cadc3d150b0ee068bb6cfdc27d4b81a804771821",
+      "vendor": []
+    }
+  },
+  "share-registration-link": {
+    "2.0.2": {
+      "sha256": "2da0a32b01678a59e783bdc962a9da90525197a15827ae9ee757f859837385fb",
+      "vendor": []
+    }
+  },
+  "single-player-limit": {
+    "3.0.4": {
+      "sha256": "b4320c941824f34f24d03b3acd8716886cb757c0cc3bae18c57a8b7abae7945d",
+      "vendor": []
+    }
+  },
+  "texture-description": {
+    "1.3.2": {
+      "sha256": "7749b44f82e35c74d9ed08a45d3d1a56c564d02d3971c8cb41d70b804320c7cc",
+      "vendor": []
+    }
+  },
+  "texture-type-cast": {
+    "0.4.0": {
+      "sha256": "7f2cca018004cd2dc5542c60f587c73c3c60fa8be7dfc3cf6d8ddf43cdc7c485",
+      "vendor": []
+    }
+  },
+  "textures-aliyun-oss": {
+    "2.0.6": {
+      "sha256": "52f33e02aff73b2ffcfd7b5b9a55b884915900b984e9b0105a9a5be55e08406b",
+      "vendor": []
+    }
+  },
+  "textures-qcloud-cos": {
+    "2.0.5": {
+      "sha256": "837e3a7d0046d005dd4fb0b31ac5b59652f333d983ad70b83da5a7447f26a9d3",
+      "vendor": []
+    }
+  },
+  "textures-qiniu-storage": {
+    "2.0.5": {
+      "sha256": "552d4b227774440ff2b49cefff910469f1941577edb342163bc6f02bcec3d774",
+      "vendor": []
+    }
+  },
+  "trust-proxies": {
+    "0.1.3": {
+      "sha256": "30771d2884adc34b090c1e77ca8b64e967e3407573081a04c67969d8d9430f96",
+      "vendor": []
+    }
+  },
+  "usm-api": {
+    "1.2.3": {
+      "sha256": "dce8d8569119dcb037cf5c36a25abe3740df1a87513e2856cb6ee71d2def7cd2",
+      "vendor": []
+    }
+  },
+  "yggdrasil-api": {
+    "5.2.1": {
+      "sha256": "70a7e56448c70c1bf3cdfd9b9db0437ff0c2b255d2d8a700a484b84b4509665c",
+      "vendor": []
+    }
+  }
 }
