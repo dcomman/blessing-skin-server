@@ -139,7 +139,7 @@ Existing databases are safe: Passport's oauth migrations use the same file names
 | PHP | `^8.1` → **`^8.3`** |
 | Laravel | 10 → **13** |
 | `/oauth/clients` | Removed with Passport 13 in 7.0.0; **restored by the app in 7.0.1**, so in-app OAuth client management works again |
-| OAuth consent page | Now a project-owned view (English text only for now) |
+| OAuth consent page | Now a project-owned view, fully i18n'd (12 locales) |
 | Cache prefix | New installs default to `mcss_next_cache_`; an existing `.env` keeps the old prefix, so caches survive |
 | Image handling | `intervention/image` v2 → v4 with a bundled `app/Services/ImageCompat.php` adapter |
 | Dependency sources | Four packages come from `dcomman` forks, so `composer install` needs github.com access |
@@ -164,7 +164,7 @@ What 7.0.1 fixes (details in [UPGRADE-7.0.1.md](./UPGRADE-7.0.1.md)):
 
 ## Known differences from upstream
 
-1. The OAuth consent page is our own view with hard-coded English text (no i18n yet)
+1. The OAuth consent page is our own view (`resources/views/oauth/authorize.twig`); all text goes through `trans()` across 12 locales, though some scope descriptions in el_GR / it_IT / ko_KR / nl_NL / pt_PT remain upstream's untranslated English
 2. The footer credit "Powered by Blessing Skin Server" is kept (upstream attribution; change it via the `copyright_text` option)
 3. `/oauth/clients` is served by the app (since 7.0.1); Passport 13 itself no longer registers it
 4. Four dependencies are VCS repositories under `dcomman`: `laravel-search-string` / `filter` / `rejection` / `texture-renderer`; `texture-renderer` has been rewritten on native GD and no longer depends on intervention

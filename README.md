@@ -141,7 +141,7 @@ php artisan config:clear && php artisan view:clear && php artisan route:clear
 | PHP | `^8.1` → **`^8.3`** |
 | Laravel | 10 → **13** |
 | `/oauth/clients` | 7.0.0 中随 Passport 13 一并移除；**7.0.1 已由应用层补回**，站内 OAuth 应用管理恢复可用 |
-| OAuth 授权页 | 改为项目自带视图（当前为英文文案） |
+| OAuth 授权页 | 改为项目自带视图，文案已接入 i18n（12 种语言） |
 | 缓存前缀 | 新装默认 `mcss_next_cache_`；老站沿用旧 `.env` 则前缀不变，**不会掉缓存** |
 | 图片处理 | `intervention/image` v2 → v4，已内置 `app/Services/ImageCompat.php` 适配层 |
 | 依赖来源 | 4 个包改为 `dcomman` 下的 fork，`composer install` 需能访问 github.com |
@@ -166,7 +166,7 @@ php artisan config:clear && php artisan view:clear && php artisan route:clear
 
 ## 与上游的已知差异
 
-1. OAuth 授权页是自建视图，文案英文硬编码，未接 i18n
+1. OAuth 授权页是自建视图（`resources/views/oauth/authorize.twig`），文案已全部走 `trans()` 并覆盖 12 种语言；其中 el_GR / it_IT / ko_KR / nl_NL / pt_PT 的部分 scope 描述仍是上游未翻译的英文原文
 2. 页面 footer 的 “Powered by Blessing Skin Server” 保留（属上游署名；可用后台 `copyright_text` 改）
 3. `/oauth/clients` 由应用层提供（7.0.1 起），Passport 13 自身不再注册该路由
 4. 4 个依赖以 VCS 方式指向 fork：`laravel-search-string` / `filter` / `rejection` / `texture-renderer`；其中 `texture-renderer` 已用原生 GD 重写，不再依赖 intervention
