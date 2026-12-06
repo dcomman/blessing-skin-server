@@ -1,6 +1,8 @@
 **简体中文** | [English](./README-en.md)
 
-<p align="center"><img src="https://media.githubusercontent.com/media/bs-community/logo/main/logo.png" alt="Blessing Skin"></p>
+<h1 align="center">MCSS NEXT</h1>
+<p align="center"><strong>向死而生 · 满血回归</strong></p>
+<p align="center"><sub>Blessing Skin Server 6.0.3 衍生版 · Laravel 13 / PHP 8.3–8.5</sub></p>
 
 <p align="center">
 <a href="https://github.com/dcomman/blessing-skin-server/actions/workflows/CI.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/dcomman/blessing-skin-server/CI.yml?branch=dev&style=flat-square"></a>
