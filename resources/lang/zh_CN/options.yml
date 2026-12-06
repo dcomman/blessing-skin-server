@@ -101,6 +101,24 @@ general:
   max_texture_width:
     title: 最大允许材质宽度
     hint: 允许上传的材质的最大的宽度，必须是 64 的整数倍
+  audit_log_retention_days:
+    title: 审计日志保留天数
+    hint: 单位：天。默认 180，等保二级要求不少于 6 个月。更早的记录由 audit:prune 命令清理，后台不提供删除入口。
+  audit_log_syslog_enabled:
+    title: 通过 syslog 外发审计日志
+    label: 把审计记录同时发送到 syslog
+    hint: 默认关闭。开启后每条审计记录仍会写入本站数据库，另外按下方地址发送一份副本；发送失败只在日志里留一条警告，不会影响登录、上传等操作。
+  audit_log_syslog_target:
+    title: syslog 目标地址
+    hint: '支持 local（本机 syslog）、udp://主机:端口、tcp://主机:端口、udg:///dev/log；省略协议时按 UDP 处理，省略端口时用 514。连接超时为 1 秒。'
+    placeholder: udp://127.0.0.1:514
+  audit_log_syslog_facility:
+    title: syslog Facility
+    hint: 接收端通常按 facility 决定写入哪个日志文件。local0 至 local7 是留给本地自定义用途的档位。
+  audit_log_syslog_tag:
+    title: syslog 标识（APP-NAME）
+    hint: 显示在接收端的进程名一列，最多 48 个字符，只允许字母、数字、下划线、点和短横线。
+    placeholder: mcss-audit
   player_name_rule:
     title: 角色名规则
     official: 大小写字母数字下划线（Mojang 官方的用户名规则）

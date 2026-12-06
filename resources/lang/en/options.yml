@@ -114,6 +114,24 @@ general:
   max_texture_width:
     title: Max Texture Width
     hint: Maximum width of uploaded textures, must be an integer multiple of 64
+  audit_log_retention_days:
+    title: Audit log retention (days)
+    hint: Unit is days. 180 by default; six months is the minimum for level-2 classified protection. Older rows are removed by the audit:prune command; the panel offers no delete action.
+  audit_log_syslog_enabled:
+    title: Forward audit log to syslog
+    label: Send a copy of every audit record to syslog
+    hint: Off by default. When enabled, each record is still written to this site's database and a copy is sent to the address below. A failed send only leaves one warning in the log; it never blocks sign-in or uploads.
+  audit_log_syslog_target:
+    title: Syslog target
+    hint: 'Accepts local (the platform syslog), udp://host:port, tcp://host:port, or udg:///dev/log. Without a scheme it is treated as UDP; without a port it uses 514. Connect timeout is 1 second.'
+    placeholder: udp://127.0.0.1:514
+  audit_log_syslog_facility:
+    title: Syslog facility
+    hint: Receivers usually use the facility to pick a log file. local0 to local7 are the slots reserved for local use.
+  audit_log_syslog_tag:
+    title: Syslog tag (APP-NAME)
+    hint: Shown in the process name column on the receiver. Up to 48 characters; letters, digits, underscore, dot and hyphen only.
+    placeholder: mcss-audit
   player_name_rule:
     title: Player Name Rule
     official: Letters, numbers and underscores (Mojang's official rule)

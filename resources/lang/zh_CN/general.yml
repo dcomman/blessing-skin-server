@@ -19,6 +19,7 @@ oauth-manage: OAuth2 应用
 player-manage: 角色管理
 user-manage: 用户管理
 report-manage: 举报管理
+audit-log: 审计日志
 plugin-manage: 插件管理
 plugin-market: 插件市场
 plugin-configs: 插件配置

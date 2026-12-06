@@ -1,0 +1,95 @@
+title: Audit log
+description: 'Records sign-ins, account, texture and plugin operations. Append-only, kept for {days} days by default. The panel offers no delete action; expired rows are removed by the audit:prune command.'
+filter:
+  action: Action
+  any: Any
+  actor: Actor
+  actor-hint: Nickname or UID
+  ip: IP address
+  from: From
+  to: To
+  submit: Filter
+  reset: Clear filters
+  export: Export CSV
+table:
+  time: Time
+  actor: Actor
+  action: Action
+  target: Target
+  ip: IP
+  detail: Detail
+  show-detail: Expand
+  empty: No records yet
+  system: System / anonymous
+pagination:
+  prev: Previous
+  next: Next
+  total: '{total} records in total'
+syslog:
+  disabled: Syslog forwarding is off. Audit records stay in this site's database only.
+  enabled: 'Syslog forwarding is on: target {target}, facility {facility}, tag {tag}. Each record is also sent as a copy.'
+  action: Send test message
+  sending: Sending…
+  settings: Site options
+  result:
+    disabled: Syslog forwarding is not enabled, nothing was sent.
+    invalid-target: 'Target "{target}" is not valid. Use local, udp://host:port, tcp://host:port, or udg:///dev/log.'
+    connect-failed: 'Cannot connect to {target}: {detail}'
+    write-failed: 'Connected to {target}, but the write failed.'
+    sent: 'Sent to {target}.'
+    sent-unconfirmed: 'Sent to {target}. UDP gives no delivery confirmation, so check the receiver for audit.syslog.test.'
+actions:
+  auth:
+    login:
+      success: Signed in
+      failed: Sign-in failed
+    logout: Signed out
+    register: Registered
+    password:
+      reset: Password reset by email
+  user:
+    nickname:
+      change: Nickname changed
+    email:
+      change: Email changed
+    password:
+      change: Password changed
+      reset: Password reset by admin
+    avatar:
+      change: Avatar changed
+    verification:
+      change: Verification changed
+    score:
+      change: Score changed
+    permission:
+      change: Permission changed
+    ban: Account banned
+    delete: Account deleted
+    self_delete: Account self-deleted
+  texture:
+    upload: Texture uploaded
+    delete: Texture deleted
+    privacy:
+      change: Texture visibility changed
+    rename: Texture renamed
+    type:
+      change: Texture type changed
+  player:
+    add: Player added
+    delete: Player deleted
+    rename: Player renamed
+    texture:
+      change: Player texture changed
+    owner:
+      change: Player ownership transferred
+  report:
+    submit: Report submitted
+    resolve: Report resolved
+    reject: Report rejected
+  plugin:
+    enable: Plugin enabled
+    disable: Plugin disabled
+    delete: Plugin deleted
+    install: Plugin installed from market
+  option:
+    update: Site options changed

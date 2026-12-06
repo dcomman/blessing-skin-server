@@ -1,0 +1,190 @@
+{% extends 'admin.base' %}
+
+{% block title %}{{ trans('general.audit-log') }}{% endblock %}
+
+{% block content %}
+  <div class="card">
+    <div class="card-header">
+      <h3 class="card-title">{{ trans('audit.title') }}</h3>
+      <div class="card-tools">
+        <a class="btn btn-sm btn-outline-primary"
+           href="{{ url('admin/logs/export') }}{{ query ? '?' ~ query : '' }}">
+          <i class="fas fa-download mr-1"></i>{{ trans('audit.filter.export') }}
+        </a>
+      </div>
+    </div>
+    <div class="card-body">
+      <p class="text-muted small">{{ trans('audit.description', {'days': retentionDays}) }}</p>
+
+      <div class="d-flex flex-wrap justify-content-between align-items-center border rounded px-3 py-2 mb-3">
+        <div class="small mr-3">
+          <i class="fas fa-share-square mr-1 text-{{ syslog.enabled ? 'success' : 'muted' }}"></i>
+          {% if syslog.enabled %}
+            {{ trans('audit.syslog.enabled', {'target': syslog.target, 'facility': syslog.facility, 'tag': syslog.tag}) }}
+          {% else %}
+            {{ trans('audit.syslog.disabled') }}
+          {% endif %}
+        </div>
+        <div class="d-flex align-items-center">
+          {% if syslog.enabled %}
+            <button type="button" class="btn btn-sm btn-outline-primary mr-2" id="syslog-test">
+              <i class="fas fa-paper-plane mr-1"></i>{{ trans('audit.syslog.action') }}
+            </button>
+          {% endif %}
+          <a class="btn btn-sm btn-outline-secondary" href="{{ url('admin/options') }}">
+            {{ trans('audit.syslog.settings') }}
+          </a>
+        </div>
+      </div>
+      <div class="small mb-3" id="syslog-test-result"></div>
+
+      <form method="get" action="{{ url('admin/logs') }}" class="mb-3">
+        <div class="form-row">
+          <div class="form-group col-md-3">
+            <label class="small mb-1">{{ trans('audit.filter.action') }}</label>
+            <select name="action" class="form-control form-control-sm">
+              <option value="">{{ trans('audit.filter.any') }}</option>
+              {% for key, label in labels %}
+                <option value="{{ key }}" {{ filters.action == key ? 'selected' : '' }}>{{ label }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="form-group col-md-2">
+            <label class="small mb-1">{{ trans('audit.filter.actor') }}</label>
+            <input type="text" name="actor" value="{{ filters.actor }}" class="form-control form-control-sm"
+                   placeholder="{{ trans('audit.filter.actor-hint') }}">
+          </div>
+          <div class="form-group col-md-2">
+            <label class="small mb-1">{{ trans('audit.filter.ip') }}</label>
+            <input type="text" name="ip" value="{{ filters.ip }}" class="form-control form-control-sm">
+          </div>
+          <div class="form-group col-md-2">
+            <label class="small mb-1">{{ trans('audit.filter.from') }}</label>
+            <input type="date" name="from" value="{{ filters.from }}" class="form-control form-control-sm">
+          </div>
+          <div class="form-group col-md-2">
+            <label class="small mb-1">{{ trans('audit.filter.to') }}</label>
+            <input type="date" name="to" value="{{ filters.to }}" class="form-control form-control-sm">
+          </div>
+          <div class="form-group col-md-1 d-flex align-items-end">
+            <button type="submit" class="btn btn-sm btn-primary btn-block">{{ trans('audit.filter.submit') }}</button>
+          </div>
+        </div>
+        {% if filters.action or filters.actor or filters.ip or filters.from or filters.to %}
+          <a href="{{ url('admin/logs') }}" class="small">{{ trans('audit.filter.reset') }}</a>
+        {% endif %}
+      </form>
+
+      <div class="table-responsive">
+        <table class="table table-sm table-hover mb-0">
+          <thead>
+            <tr>
+              <th style="width: 150px">{{ trans('audit.table.time') }}</th>
+              <th style="width: 160px">{{ trans('audit.table.actor') }}</th>
+              <th style="width: 170px">{{ trans('audit.table.action') }}</th>
+              <th style="width: 140px">{{ trans('audit.table.target') }}</th>
+              <th style="width: 130px">{{ trans('audit.table.ip') }}</th>
+              <th>{{ trans('audit.table.detail') }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for log in rows %}
+              <tr>
+                <td class="text-nowrap">{{ log.created_at ? log.created_at.format('Y-m-d H:i:s') : '-' }}</td>
+                <td>
+                  {% if log.actor_name %}
+                    {{ log.actor_name }}<span class="text-muted small"> #{{ log.actor_id }}</span>
+                  {% else %}
+                    <span class="text-muted">{{ trans('audit.table.system') }}</span>
+                  {% endif %}
+                </td>
+                <td>{{ labels[log.action] ?? log.action }}</td>
+                <td>
+                  {% if log.target_type %}
+                    <span class="text-muted small">{{ log.target_type }}</span> #{{ log.target_id }}
+                  {% else %}
+                    -
+                  {% endif %}
+                </td>
+                <td class="text-nowrap small">{{ log.ip ?: '-' }}</td>
+                <td>
+                  {% if log.detail %}
+                    <details>
+                      <summary class="small text-muted">{{ trans('audit.table.show-detail') }}</summary>
+                      <pre class="mb-0 mt-1 small text-wrap">{{ log.detail|json_encode(constant('JSON_UNESCAPED_UNICODE')) }}</pre>
+                    </details>
+                  {% else %}
+                    -
+                  {% endif %}
+                </td>
+              </tr>
+            {% else %}
+              <tr>
+                <td colspan="6" class="text-center text-muted py-4">{{ trans('audit.table.empty') }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="d-flex justify-content-between align-items-center mt-3">
+        <span class="small text-muted">{{ trans('audit.pagination.total', {'total': pagination.total}) }}</span>
+        {% if pagination.last > 1 %}
+          <ul class="pagination pagination-sm mb-0">
+            <li class="page-item {{ pagination.prev ? '' : 'disabled' }}">
+              <a class="page-link" href="{{ pagination.prev ?: '#' }}">{{ trans('audit.pagination.prev') }}</a>
+            </li>
+            {% for page, link in pagination.range %}
+              <li class="page-item {{ page == pagination.current ? 'active' : '' }}">
+                <a class="page-link" href="{{ link }}">{{ page }}</a>
+              </li>
+            {% endfor %}
+            <li class="page-item {{ pagination.next ? '' : 'disabled' }}">
+              <a class="page-link" href="{{ pagination.next ?: '#' }}">{{ trans('audit.pagination.next') }}</a>
+            </li>
+          </ul>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  {% if syslog.enabled %}
+    <script>
+      (function () {
+        var button = document.getElementById('syslog-test');
+        var output = document.getElementById('syslog-test-result');
+
+        if (!button || !output) {
+          return;
+        }
+
+        button.addEventListener('click', function () {
+          var token = document.querySelector('meta[name="csrf-token"]');
+
+          button.disabled = true;
+          output.className = 'small mb-3 text-muted';
+          output.textContent = '{{ trans('audit.syslog.sending')|e('js') }}';
+
+          window.fetch('{{ url('admin/logs/syslog-test') }}', {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: {
+              'X-CSRF-TOKEN': token ? token.getAttribute('content') : '',
+              'Accept': 'application/json'
+            }
+          }).then(function (response) {
+            return response.json();
+          }).then(function (data) {
+            output.className = 'small mb-3 ' + (data.code === 0 ? 'text-success' : 'text-danger');
+            output.textContent = data.message;
+          }).catch(function (error) {
+            output.className = 'small mb-3 text-danger';
+            output.textContent = String(error);
+          }).then(function () {
+            button.disabled = false;
+          });
+        });
+      })();
+    </script>
+  {% endif %}
+{% endblock %}

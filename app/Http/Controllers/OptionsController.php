@@ -164,8 +164,35 @@ class OptionsController extends Controller
                     ->hint(trans('options.general.max_upload_file_size.hint', ['size' => ini_get('upload_max_filesize')]));
 
             $form->group('max_texture_width')
-                    ->text('max_texture_width')->addon('px')
-                    ->hint(trans('options.general.max_texture_width.hint'));
+                ->text('max_texture_width')->addon('px')
+                ->hint(trans('options.general.max_texture_width.hint'));
+
+            $form->group('audit_log_retention_days')
+                ->text('audit_log_retention_days')
+                ->hint();
+
+            $form->checkbox('audit_log_syslog_enabled')
+                ->label()
+                ->hint()
+                ->format(function ($value) {
+                    return filter_var($value, FILTER_VALIDATE_BOOLEAN) ? 'true' : 'false';
+                });
+
+            $form->text('audit_log_syslog_target')->hint()->placeholder();
+
+            $form->select('audit_log_syslog_facility')
+                ->option('local0', 'local0')
+                ->option('local1', 'local1')
+                ->option('local2', 'local2')
+                ->option('local3', 'local3')
+                ->option('local4', 'local4')
+                ->option('local5', 'local5')
+                ->option('local6', 'local6')
+                ->option('local7', 'local7')
+                ->option('user', 'user')
+                ->hint();
+
+            $form->text('audit_log_syslog_tag')->hint()->placeholder();
 
             $form->select('player_name_rule')
                     ->option('official', trans('options.general.player_name_rule.official'))

@@ -109,6 +109,11 @@ class AuthController extends Controller
         }
 
         if (!$user) {
+            audit('auth.login.failed', null, [
+                'identification' => $identification,
+                'reason' => 'user_not_found',
+            ]);
+
             return json(trans('auth.validation.user'), 2);
         }
 

@@ -138,6 +138,11 @@ class MarketController extends Controller
 
             $unzip->extract($path, $manager->getPluginsDirs()->first());
 
+            audit('plugin.install', null, [
+                'plugin' => $name,
+                'version' => $metadata['version'] ?? null,
+            ]);
+
             return json(trans('admin.plugins.market.install-success'), 0);
         }
 

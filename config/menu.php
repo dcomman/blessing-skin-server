@@ -28,6 +28,7 @@ $menu['admin'] = [
     ['title' => 'general.user-manage',    'link' => 'admin/users',          'icon' => 'fa-users'],
     ['title' => 'general.player-manage',  'link' => 'admin/players',        'icon' => 'fa-gamepad'],
     ['title' => 'general.report-manage',  'link' => 'admin/reports',        'icon' => 'fa-flag'],
+    ['title' => 'general.audit-log',      'link' => 'admin/logs',           'icon' => 'fa-clipboard-list'],
     ['title' => 'general.customize',      'link' => 'admin/customize',      'icon' => 'fa-paint-brush'],
     ['title' => 'general.i18n',           'link' => 'admin/i18n',           'icon' => 'fa-globe'],
     ['title' => 'general.score-options',  'link' => 'admin/score',          'icon' => 'fa-credit-card'],

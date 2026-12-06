@@ -13,6 +13,7 @@ class Kernel extends ConsoleKernel
         Commands\OptionsCacheCommand::class,
         Commands\PluginDisableCommand::class,
         Commands\PluginEnableCommand::class,
+        Commands\PruneAuditLogs::class,
         Commands\SaltRandomCommand::class,
         Commands\UpdateCommand::class,
     ];

@@ -137,10 +137,10 @@ Route::prefix('admin')
         Route::get('chart', 'AdminController@chartData')->name('chart');
         Route::post('notifications/send', 'NotificationsController@send')->name('notification.send');
 
-        Route::any('customize', 'OptionsController@customize')->name('customize');
-        Route::any('score', 'OptionsController@score')->name('score');
-        Route::any('options', 'OptionsController@options')->name('options');
-        Route::any('resource', 'OptionsController@resource')->name('resource');
+        Route::any('customize', 'OptionsController@customize')->name('customize')->middleware(Middleware\RecordOptionChange::class);
+        Route::any('score', 'OptionsController@score')->name('score')->middleware(Middleware\RecordOptionChange::class);
+        Route::any('options', 'OptionsController@options')->name('options')->middleware(Middleware\RecordOptionChange::class);
+        Route::any('resource', 'OptionsController@resource')->name('resource')->middleware(Middleware\RecordOptionChange::class);
 
         Route::get('status', 'AdminController@status')->name('status');
 
@@ -178,6 +178,14 @@ Route::prefix('admin')
             Route::view('', 'admin.reports')->name('view');
             Route::put('{report}', 'ReportController@review')->name('review');
             Route::get('list', 'ReportController@manage')->name('list');
+        });
+
+        // Append-only audit trail. No delete/edit route on purpose: records are
+        // only removable by the audit:prune command once they exceed retention.
+        Route::prefix('logs')->name('logs.')->group(function () {
+            Route::get('', 'AuditLogController@index')->name('view');
+            Route::get('export', 'AuditLogController@export')->name('export');
+            Route::post('syslog-test', 'AuditLogController@testSyslog')->name('syslog.test');
         });
 
         // Language management. The admin panel used to show a table of database

@@ -18,6 +18,7 @@ oauth-manage: OAuth2 Apps
 player-manage: Players
 user-manage: Users
 report-manage: Reports
+audit-log: Audit log
 plugin-manage: Plugins
 plugin-market: Plugin Market
 plugin-configs: Plugin Configs
