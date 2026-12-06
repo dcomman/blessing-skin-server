@@ -1,10 +1,12 @@
 name: CI
 
-# Fork note: upgrade/*, security/* and release/* are covered so release branches get verified.
+# Fork note: dev is the working line; master mirrors released stable versions.
+# upgrade/*, security/* and release/* are covered so release branches get verified.
 on:
   push:
     branches:
       - dev
+      - master
       - 'upgrade/**'
       - 'security/**'
       - 'release/**'
@@ -14,6 +16,7 @@ on:
   pull_request:
     branches:
       - dev
+      - master
       - 'upgrade/**'
       - 'release/**'
     paths-ignore:
