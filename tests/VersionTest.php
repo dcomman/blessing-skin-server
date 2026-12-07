@@ -14,10 +14,11 @@ class VersionTest extends TestCase
         $version = config('app.version');
         $package = json_decode(file_get_contents(base_path('package.json')), true);
 
+        // 预发布版本（tag 形如 7.3.0-rc.1）允许带 -rc.N 后缀，正式版必须是纯 X.Y.Z。
         $this->assertMatchesRegularExpression(
-            '/^\d+\.\d+\.\d+$/',
+            '/^\d+\.\d+\.\d+(-rc\.\d+)?$/',
             $version,
-            'config/app.php 的 version 必须是 X.Y.Z'
+            'config/app.php 的 version 必须是 X.Y.Z，预发布可带 -rc.N'
         );
 
         $this->assertSame(

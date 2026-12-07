@@ -77,10 +77,10 @@ if (!function_exists('audit')) {
     /**
      * Append a row to the audit trail. Never throws; see App\Services\AuditLogger.
      *
-     * @param  object|null  $target  Eloquent model the action was performed on
+     * @param object|null $target Eloquent model the action was performed on
      */
-    function audit(string $action, $target = null, array $detail = [], ?\App\Models\User $actor = null): void
+    function audit(string $action, $target = null, array $detail = [], ?App\Models\User $actor = null): void
     {
-        app(\App\Services\AuditLogger::class)->record($action, $target, $detail, $actor);
+        app(App\Services\AuditLogger::class)->record($action, $target, $detail, $actor);
     }
 }

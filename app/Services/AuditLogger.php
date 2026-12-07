@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\AuditLog;
 use App\Models\User;
+use Blessing\Filter;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Schema;
@@ -134,9 +135,20 @@ class AuditLogger
 
     protected function ip(): ?string
     {
-        $ip = (new Whip())->getValidIpAddress();
-        $ip = app('filter')->apply('client_ip', $ip);
+        // The `client_ip` filter is the project's extension point, but it is not
+        // always resolvable (unit tests boot a bare container). Fall back to the
+        // request so an unavailable filter never costs us the whole row.
+        try {
+            $ip = (new Whip())->getValidIpAddress();
+            $ip = app(Filter::class)->apply('client_ip', $ip);
 
-        return is_string($ip) ? $ip : null;
+            if (is_string($ip) && $ip !== '') {
+                return $ip;
+            }
+        } catch (Throwable $e) {
+            // handled by the fallback below
+        }
+
+        return request()->ip();
     }
 }

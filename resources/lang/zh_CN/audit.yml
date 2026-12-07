@@ -1,5 +1,5 @@
 title: 审计日志
-description: '记录登录、账号、材质与插件等重要操作，仅追加不修改，默认保留 {days} 天。后台不提供删除入口，过期记录由 audit:prune 命令清理。'
+description: '记录登录、账号、材质与插件等重要操作，仅追加不修改，默认保留 :days 天。后台不提供删除入口，过期记录由 audit:prune 命令清理。'
 filter:
   action: 操作类型
   any: 全部
@@ -24,20 +24,20 @@ table:
 pagination:
   prev: 上一页
   next: 下一页
-  total: 共 {total} 条记录
+  total: 共 :total 条记录
 syslog:
   disabled: 未启用 syslog 外发，审计记录目前只写入本站数据库。
-  enabled: '已启用 syslog 外发：目标 {target}，facility {facility}，标识 {tag}。每条记录会额外发送一份副本。'
+  enabled: '已启用 syslog 外发：目标 :target，facility :facility，标识 :tag。每条记录会额外发送一份副本。'
   action: 发送测试消息
   sending: 正在发送…
   settings: 站点配置
   result:
     disabled: 尚未启用 syslog 外发，未发送任何内容。
-    invalid-target: '目标地址「{target}」无效。可用写法：local、udp://主机:端口、tcp://主机:端口、udg:///dev/log。'
-    connect-failed: '无法连接 {target}：{detail}'
-    write-failed: '已连接 {target}，但写入失败。'
-    sent: '已发送到 {target}。'
-    sent-unconfirmed: '已向 {target} 发出。UDP 无法确认投递，请到接收端查看是否收到 audit.syslog.test。'
+    invalid-target: '目标地址「:target」无效。可用写法：local、udp://主机:端口、tcp://主机:端口、udg:///dev/log。'
+    connect-failed: '无法连接 :target：:detail'
+    write-failed: '已连接 :target，但写入失败。'
+    sent: '已发送到 :target。'
+    sent-unconfirmed: '已向 :target 发出。UDP 无法确认投递，请到接收端查看是否收到 audit.syslog.test。'
 actions:
   auth:
     login:
